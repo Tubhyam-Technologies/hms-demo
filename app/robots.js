@@ -1,0 +1,10 @@
+import site from "@/site.config";
+
+export const dynamic = "force-static";
+
+export default function robots() {
+  return {
+    rules: { userAgent: "*", allow: "/" },
+    sitemap: `${site.siteUrl.replace(/\/$/, "")}/sitemap.xml`,
+  };
+}
