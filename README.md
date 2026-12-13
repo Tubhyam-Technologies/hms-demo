@@ -1,7 +1,7 @@
 # Hostel Saathi — product & help website
 
 A static website for the Hostel Saathi hostel management app, built with **Next.js (React)** and exported as plain HTML.
-It has no server and no database, so it hosts free on Vercel, Netlify or Cloudflare Pages.
+It has no server and no database, and is hosted on Vercel.
 
 Pages: Home, Features (overview + 14 feature pages), Who it's for, Getting started, Guides (25 articles with search),
 Pricing, Security & privacy, FAQ, Book a demo / Contact, and a 404 page. It also has `sitemap.xml` and `robots.txt`.
@@ -38,29 +38,31 @@ Everything lives in **`site.config.js`**:
 | `phoneTel`       | Phone for `tel:` links (`+91…`)                                |
 | `whatsappNumber` | Digits only, with country code, for `wa.me` links              |
 | `email`          | Contact email                                                  |
-| `siteUrl`        | **This site's own address** (used in sitemap, canonical, Open Graph). Set it after you deploy. |
+| `siteUrl`        | Leave `""`: Vercel's address or your custom domain is used (sitemap, canonical, Open Graph). Fill it only to force another address. |
 | `logoFile`       | Leave `""` for the text logo with a bed icon, or put e.g. `"/logo.svg"` after adding the file to `public/` |
 
-Then run `npm run build` again (or just push; the host rebuilds it).
+Then run `npm run build` again (or just push; Vercel rebuilds it).
 
 Page text is in `content/` (`features.js`, `guides.js`, `faq.js`, `roles.js`) and in `app/**/page.js`.
 In content strings, `**Bold**` marks an exact app button or menu name, and `[text](/path/)` makes a link.
 
-## 3. Deploy for free
+## 3. Deploy on Vercel
 
-**Vercel:** push this folder to GitHub, then go to vercel.com → *Add New Project* → import the repo. `vercel.json` already sets the build command (`npm run build`) and the output folder (`out`).
+1. Push this folder to GitHub.
+2. Go to vercel.com → *Add New* → *Project* → import the repo.
+3. Leave the build settings as they are and click **Deploy**. `vercel.json` already sets everything.
 
-**Netlify:** go to app.netlify.com → *Add new site* → *Import from Git*. `netlify.toml` already sets the build command and publish folder.
+After that, every push to `main` goes live, and other branches get their own preview link.
 
-**Cloudflare:** go to dash.cloudflare.com → *Workers & Pages* → *Create* → connect the repo.
-Set the build command to `npm run build` and the deploy command to `npx wrangler deploy`. `wrangler.jsonc` tells Cloudflare to
-serve the `out/` folder as plain static files. Keep that file: without it Cloudflare tries a Next.js server build, which fails
-for this site. The `name` in it should match your project name in the dashboard.
-(If you made a classic *Pages* project instead, set the output directory to `out`; no deploy command is needed.)
+`vercel.json` sets:
 
-**No Git?** Run `npm run build` and drag the `out/` folder onto Netlify Drop (app.netlify.com/drop).
+- `framework: null`, `outputDirectory: out`: serve the exported files as they are, with no Next.js server. Keep both.
+- `buildCommand`: builds the site, then checks links, titles and alt text. A broken link stops the deploy, and the old version stays live.
+- Security headers, and long caching for code and font files. Screenshots are cached for one day.
 
-After the first deploy, put the real address in `siteUrl` and deploy again.
+**Change the address:** in the project, open *Settings → Domains*. You can pick another free `name.vercel.app` or add your own domain.
+Then redeploy once (*Deployments → ⋯ → Redeploy*) so the sitemap and share links use the new address.
+Keep *Automatically expose System Environment Variables* on (*Settings → Environment Variables*); the site reads its address from there.
 
 ## 4. Replace the screenshots
 
