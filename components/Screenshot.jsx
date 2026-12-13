@@ -12,7 +12,7 @@ export function Screenshot({ file, caption, frame = "phone", priority = false, s
   const size = isPhone ? { width: 360, height: 780 } : { width: 1280, height: 800 };
   const src = `/screenshots/${file}`;
   return (
-    <figure className={`grid min-w-0 justify-items-center gap-4 ${isPhone ? "" : "w-full"}`}>
+    <figure className={`grid min-w-0 justify-items-center gap-4 ${isPhone ? "shot-phone" : "w-full"}`}>
       <button
         type="button" onClick={() => dialog.current.showModal()} aria-label={`See larger: ${caption}`}
         className={`group relative block w-full cursor-zoom-in transition-transform duration-500 ease-out-soft hover:-translate-y-1.5 ${isPhone ? (small ? "max-w-[210px]" : "max-w-[250px]") : "max-w-[820px]"}`}
@@ -23,7 +23,7 @@ export function Screenshot({ file, caption, frame = "phone", priority = false, s
             <img src={src} alt={`App screen: ${caption}`} {...size} loading={priority ? "eager" : "lazy"} decoding="async" className="size-full object-cover object-top" />
           </span>
         </span>
-        <span aria-hidden="true" className="absolute right-4 bottom-4 grid size-11 place-items-center rounded-xl bg-white text-brand shadow-lg transition duration-200 group-hover:bg-lamp group-hover:text-ink"><Icon name="search" className="size-5" /></span>
+        <span aria-hidden="true" className="absolute right-3 bottom-3 grid size-9 sm:right-4 sm:bottom-4 sm:size-11 place-items-center rounded-xl bg-white text-brand shadow-lg transition duration-200 group-hover:bg-lamp group-hover:text-ink"><Icon name="search" className="size-5" /></span>
       </button>
       {showCaption && <figcaption className="max-w-[30em] text-center text-base">{caption}</figcaption>}
       <dialog

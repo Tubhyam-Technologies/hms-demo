@@ -25,9 +25,14 @@ export default function HeroPhone() {
   }, [active, auto]);
 
   return (
-    <div className="flex flex-col-reverse items-center gap-5 lg:flex-row-reverse lg:items-start lg:justify-start">
-      <div className="w-[232px] shrink-0 animate-pop rounded-[2.4rem] bg-[#05081c] p-2.5 shadow-[0_40px_70px_-20px_rgb(0_0_0/.8)] ring-1 ring-white/20 [animation-delay:.2s] lg:w-[296px]">
-        <div className="relative aspect-[360/780] overflow-hidden rounded-[1.8rem] bg-white">
+    <div className="lg:flex lg:flex-row-reverse lg:items-start lg:justify-start lg:gap-5">
+      <button
+        type="button"
+        aria-label={`App screen: ${SCREENS[active].label}. Show the next screen`}
+        onClick={() => { setActive((active + 1) % SCREENS.length); setAuto(false); }}
+        className="block w-full shrink-0 animate-pop rounded-[1.5rem] bg-[#05081c] p-1.5 shadow-[0_40px_70px_-20px_rgb(0_0_0/.8)] ring-1 ring-white/20 [animation-delay:.2s] sm:rounded-[2.2rem] sm:p-2.5 lg:w-[296px] lg:rounded-[2.4rem]"
+      >
+        <span className="relative block aspect-[360/780] overflow-hidden rounded-[1.2rem] bg-white sm:rounded-[1.7rem] lg:rounded-[1.8rem]">
           {SCREENS.map((s, i) => (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -42,9 +47,9 @@ export default function HeroPhone() {
               className={`absolute inset-0 size-full object-cover object-top transition duration-500 ease-out-soft ${i === active ? "translate-x-0 opacity-100" : i < active ? "-translate-x-8 opacity-0" : "translate-x-8 opacity-0"}`}
             />
           ))}
-        </div>
-      </div>
-      <div className="flex flex-wrap justify-center gap-1.5 lg:flex-col lg:items-end lg:pt-6" role="group" aria-label="Choose an app screen">
+        </span>
+      </button>
+      <div className="hidden gap-1.5 lg:flex lg:flex-col lg:items-end lg:pt-6" role="group" aria-label="Choose an app screen">
         {SCREENS.map((s, i) => (
           <button
             key={s.file}

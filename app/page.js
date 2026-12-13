@@ -51,22 +51,22 @@ export default function Home() {
     <>
       {/* The hostel at night: text and phone stand in front of the building */}
       <section className={`${panel} on-dark bg-night text-night-text`}>
-        <div className={`${wrap} grid lg:grid-cols-[1.35fr_1fr] lg:grid-rows-[1fr_auto]`}>
-          <div className="pt-12 pb-12 md:pt-18 lg:pb-10">
-            <h1 className="h-display text-white">Run every hostel from your phone</h1>
-            <p className={`${lead} mt-6 max-w-[32em]`}>
-              Rooms, students, rent, dues, expenses, staff, food and profit. One simple app, in English or Hindi.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link className={btn("lamp", "lg")} href="/contact/">Book a free demo</Link>
-              <a className={btn("night", "lg")} href="#try">Try the bed map</a>
+        <div className={`${wrap} grid grid-cols-[minmax(0,1fr)_8.75rem] gap-x-4 sm:grid-cols-[minmax(0,1fr)_15rem] sm:gap-x-10 lg:grid-cols-[1.35fr_1fr] sm:grid-rows-[auto_auto_1fr_auto]`}>
+          <h1 className="h-display col-span-2 pt-9 text-white md:pt-18 lg:col-span-1 lg:col-start-1 lg:row-start-1">Run every hostel from your phone</h1>
+          <p className="col-span-2 max-w-[32em] pt-4 text-[1.0625rem] leading-normal sm:col-span-1 sm:col-start-1 sm:row-start-2 sm:pt-6 sm:text-lg md:text-xl">
+            Rooms, students, rent, dues, expenses, staff, food and profit. One simple app, in English or Hindi.
+          </p>
+          <div className="pt-6 pb-8 sm:col-start-1 sm:row-start-3 sm:pt-8 lg:pb-10">
+            <div className="grid gap-2.5 sm:flex sm:flex-wrap sm:gap-3">
+              <Link className={btn("lamp", "pair")} href="/contact/">Book a free demo</Link>
+              <a className={btn("night", "pair")} href="#try">Try the bed map</a>
             </div>
-            <p className="mt-5">14-day free trial. No app to install.</p>
+            <p className="mt-4 text-base sm:mt-5 sm:text-[1.0938rem]">14-day free trial. No app to install.</p>
           </div>
-          <div className="pointer-events-none relative z-10 -mb-24 [&_button]:pointer-events-auto lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mb-0 lg:self-end lg:pb-24">
+          <div className="pointer-events-none relative z-10 -mb-20 self-end pt-6 [&_button]:pointer-events-auto sm:col-start-2 sm:row-span-2 sm:row-start-2 lg:row-span-4 lg:row-start-1 lg:mb-0 lg:pb-24">
             <HeroPhone />
           </div>
-          <div className="lg:col-span-2 lg:col-start-1 lg:row-start-2">
+          <div className="col-span-2 col-start-1 sm:row-start-4">
             <HeroBuilding />
           </div>
         </div>
@@ -130,11 +130,11 @@ export default function Home() {
             </li>
           ))}
         </ul>
-        <ul className="rise-group mt-14 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="rise-group mt-12 grid grid-cols-2 gap-x-5 gap-y-8 md:gap-x-10 lg:grid-cols-4">
           {PROMISES.map((h) => (
             <li key={h.title}>
               <Icon name={h.icon} className="size-8 text-brand" />
-              <strong className="mt-3 block text-xl">{h.title}</strong>
+              <strong className="mt-3 block text-lg leading-snug md:text-xl">{h.title}</strong>
               <span className="mt-1 block">{h.text}</span>
             </li>
           ))}

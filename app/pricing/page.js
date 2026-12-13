@@ -111,12 +111,12 @@ export default function PricingPage() {
 
       <section className={`${wrap} ${section}`} aria-labelledby="ends">
         <SectionHead id="ends" title="What happens when a plan ends">You never lose your data suddenly. Renew at any point to continue as normal.</SectionHead>
-        <ol className="rise-group grid gap-x-2 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="rise-group grid grid-cols-2 gap-x-2 gap-y-8 lg:grid-cols-4">
           {ENDS.map((e) => (
             <li key={e.title}>
               <span aria-hidden="true" className={`block h-2.5 rounded-full ${e.bar}`} />
-              <h3 className="mt-4 text-2xl">{e.title}</h3>
-              <p className="mt-1 pr-6">{e.text}</p>
+              <h3 className="mt-4 text-xl leading-tight md:text-2xl">{e.title}</h3>
+              <p className="mt-1 pr-2 md:pr-6">{e.text}</p>
             </li>
           ))}
         </ol>

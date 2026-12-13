@@ -53,16 +53,20 @@ export function SectionHead({ id, title, children, className = "" }) {
   );
 }
 
+// Keeps words like "check-in" on one line.
+const KeepHyphens = ({ children }) =>
+  children.split(/(\S+-\S+)/).map((w, i) => (i % 2 ? <span key={i} className="whitespace-nowrap">{w}</span> : w));
+
 export function FeatureLink({ href, icon, title, children }) {
   return (
     <Link
       href={href}
-      className="group/btn flex h-full flex-col rounded-2xl bg-mist p-6 transition duration-300 ease-out-soft hover:-translate-y-1 hover:bg-brand"
+      className="group/btn grid h-full grid-cols-[auto_1fr] content-start gap-x-4 rounded-2xl bg-mist p-5 transition duration-300 ease-out-soft hover:-translate-y-1 hover:bg-brand active:scale-[.98] sm:flex sm:flex-col sm:p-6"
     >
       <Icon name={icon} className="size-8 shrink-0 text-brand transition-colors duration-300 group-hover/btn:text-lamp" />
-      <h3 className="mt-5 text-[1.4rem] leading-tight transition-colors duration-300 group-hover/btn:text-white">{title}</h3>
-      <p className="mt-2 mb-5 transition-colors duration-300 group-hover/btn:text-white group-hover/btn:[&_strong]:text-white"><Md>{children}</Md></p>
-      <Icon name="arrowRight" className={`${arrow} mt-auto text-brand group-hover/btn:text-white`} />
+      <h3 className="self-center text-[1.3rem] leading-tight transition-colors sm:mt-5 sm:self-auto sm:text-[1.4rem] duration-300 group-hover/btn:text-white"><KeepHyphens>{title}</KeepHyphens></h3>
+      <p className="col-start-2 mt-1 sm:mt-2 sm:mb-5 transition-colors duration-300 group-hover/btn:text-white group-hover/btn:[&_strong]:text-white"><Md>{children}</Md></p>
+      <Icon name="arrowRight" className={`${arrow} mt-auto text-brand group-hover/btn:text-white max-sm:hidden`} />
     </Link>
   );
 }
@@ -128,12 +132,12 @@ export function CtaBand({ title = "14-day free trial with all features", text = 
   return (
     <section className={`${panel} on-dark bg-night text-night-text`}>
       <div className={`${wrap} grid items-end gap-x-12 md:grid-cols-[1.3fr_1fr]`}>
-        <div className="rise py-14 md:py-24">
+        <div className="rise pt-12 pb-6 md:py-24">
           <h2 className="h-section text-white">{title}</h2>
           <p className={`${leadCls} mt-4 max-w-[32em]`}>{text}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link className={btn("lamp", "lg")} href="/contact/">Book a free demo</Link>
-            <a className={btn("night", "lg")} href={waLink("Hi, I want to know more about Hostel Saathi.")} target="_blank" rel="noopener noreferrer">
+          <div className="mt-7 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:gap-3">
+            <Link className={btn("lamp", "pair")} href="/contact/">Book a free demo</Link>
+            <a className={btn("night", "pair")} href={waLink("Hi, I want to know more about Hostel Saathi.")} target="_blank" rel="noopener noreferrer">
               <WhatsAppIcon className="size-5" /> WhatsApp us
             </a>
           </div>
@@ -146,10 +150,10 @@ export function CtaBand({ title = "14-day free trial with all features", text = 
 
 export function BedLegend() {
   return (
-    <ul className="mt-6 grid grid-cols-1 gap-x-6 gap-y-4 min-[420px]:grid-cols-2 lg:grid-cols-3" aria-label="Bed status colours">
+    <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-4 sm:gap-x-6 lg:grid-cols-3" aria-label="Bed status colours">
       {BED_STATUSES.map((s) => (
-        <li key={s.key} className="flex items-center gap-3">
-          <span className={`grid size-11 shrink-0 place-items-center rounded-xl text-white ${BED[s.key].dot}`}><Icon name={s.icon} className="size-5" /></span>
+        <li key={s.key} className="flex items-start gap-2.5 sm:items-center sm:gap-3">
+          <span className={`grid size-9 sm:size-11 shrink-0 place-items-center rounded-xl text-white ${BED[s.key].dot}`}><Icon name={s.icon} className="size-5" /></span>
           <span className="leading-tight"><strong className="block">{s.label}</strong><span className="text-base">{s.note}</span></span>
         </li>
       ))}
@@ -160,7 +164,7 @@ export function BedLegend() {
 export function WhatsAppFloat() {
   return (
     <a
-      className="fixed right-4 bottom-4 z-40 grid size-15 place-items-center rounded-full bg-[#25d366] text-white shadow-[0_8px_24px_-6px_rgb(9_60_33/.6)] transition duration-200 hover:scale-110 active:scale-95"
+      className="fixed right-3 bottom-3 z-40 grid size-13 sm:right-4 sm:bottom-4 sm:size-15 place-items-center rounded-full bg-[#25d366] text-white shadow-[0_8px_24px_-6px_rgb(9_60_33/.6)] transition duration-200 hover:scale-110 active:scale-95"
       href={waLink("Hi, I want to know more about Hostel Saathi.")}
       target="_blank"
       rel="noopener noreferrer"

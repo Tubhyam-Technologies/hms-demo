@@ -24,12 +24,12 @@ export function Facade({ night = false, lit = 62, cols = 9, rows = 5, className 
     <div aria-hidden="true" className={className}>
       <Roof night={night} />
       <div
-        className={`grid gap-x-[3.4%] gap-y-4 rounded-t-xl p-[5%] pb-6 ${night ? "bg-night-2" : "bg-brand-soft"}`}
+        className={`grid gap-x-[3.4%] gap-y-3 rounded-t-xl md:gap-y-4 p-[5%] pb-6 ${night ? "bg-night-2" : "bg-brand-soft"}`}
         style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
       >
         {Array.from({ length: cols * rows }, (_, i) => {
           const on = isLit(i, lit);
-          return <span key={i} className={`${windowCls(on, night)} ${on ? "animate-lamp" : ""}`} style={on ? { animationDelay: `${300 + ((i * 137) % 1500)}ms` } : undefined} />;
+          return <span key={i} className={`${windowCls(on, night)} ${on ? "animate-lamp" : ""} ${i >= cols * 3 ? "max-md:hidden" : ""}`} style={on ? { animationDelay: `${300 + ((i * 137) % 1500)}ms` } : undefined} />;
         })}
       </div>
     </div>

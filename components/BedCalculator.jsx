@@ -30,7 +30,7 @@ export default function BedCalculator({ whatsappNumber }) {
         </div>
         <div className={`${seg} justify-self-start`} role="group" aria-label="Pay for">
           {PERIODS.map((x, i) => (
-            <button key={x.m} type="button" className={segBtn} aria-pressed={i === p} onClick={() => setP(i)}>{x.m}</button>
+            <button key={x.m} type="button" className={`${segBtn} whitespace-nowrap`} aria-pressed={i === p} onClick={() => setP(i)}>{x.m}</button>
           ))}
         </div>
       </div>

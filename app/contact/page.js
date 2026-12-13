@@ -26,7 +26,7 @@ const NEXT = [
 ];
 
 export default function ContactPage() {
-  const big = "text-2xl font-semibold tracking-tight text-ink underline decoration-brand/30 decoration-2 underline-offset-4 transition hover:text-brand hover:decoration-brand [overflow-wrap:anywhere] md:text-[1.7rem]";
+  const big = "text-xl font-semibold min-[400px]:text-2xl tracking-tight text-ink underline decoration-brand/30 decoration-2 underline-offset-4 transition hover:text-brand hover:decoration-brand [overflow-wrap:anywhere] md:text-[1.7rem]";
   return (
     <>
       <PageHero
@@ -50,18 +50,18 @@ export default function ContactPage() {
           </ul>
         </section>
 
-        <div className="grid content-center gap-12">
+        <div className="grid content-center gap-9 md:gap-12">
           <section aria-labelledby="call-h">
             <Icon name="phone" className="size-8 text-brand" />
             <h2 id="call-h" className="mt-3 mb-1 text-lg font-medium text-body">Call us</h2>
-            <p className="mb-4"><a className={big} href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a></p>
-            <CopyButton value={site.phoneTel} what="phone number" />
+            <div className="flex items-center justify-between gap-3 sm:block"><p className="min-w-0 sm:mb-4"><a className={big} href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a></p>
+            <CopyButton value={site.phoneTel} what="phone number" /></div>
           </section>
           <section aria-labelledby="mail-h">
             <Icon name="mail" className="size-8 text-brand" />
             <h2 id="mail-h" className="mt-3 mb-1 text-lg font-medium text-body">Email us</h2>
-            <p className="mb-4"><a className={big} href={`mailto:${site.email}?subject=${encodeURIComponent("Hostel Saathi demo")}`}>{site.email}</a></p>
-            <CopyButton value={site.email} what="email address" />
+            <div className="flex items-center justify-between gap-3 sm:block"><p className="min-w-0 sm:mb-4"><a className={big} href={`mailto:${site.email}?subject=${encodeURIComponent("Hostel Saathi demo")}`}>{site.email}</a></p>
+            <CopyButton value={site.email} what="email address" /></div>
           </section>
         </div>
       </div>

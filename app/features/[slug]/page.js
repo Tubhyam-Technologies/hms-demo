@@ -68,7 +68,7 @@ export default async function FeaturePage({ params }) {
           {f.shots.length > 1 && (
             <section aria-labelledby="screens">
               <h2 id="screens" className="h-section mb-8">More screens</h2>
-              <div className="flex flex-wrap items-start justify-center gap-x-12 gap-y-14 rounded-panel bg-brand-soft px-5 py-12 md:px-10">
+              <div className="flex flex-wrap items-start justify-center gap-x-4 gap-y-9 rounded-panel bg-brand-soft px-4 py-7 sm:gap-x-12 sm:gap-y-14 sm:py-12 md:px-10 max-sm:[&>.shot-phone]:w-[calc(50%-.5rem)]">
                 {f.shots.slice(1).map((s) => <Screenshot key={s.file} {...s} />)}
               </div>
             </section>

@@ -15,8 +15,8 @@ const item = "inline-flex min-h-11 items-center gap-3 text-ink transition-colors
 export default function Footer() {
   return (
     <footer className="bg-white pt-14 pb-24 md:pt-20 md:pb-8">
-      <div className={`${wrap} grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.4fr]`}>
-        <div className="max-w-sm">
+      <div className={`${wrap} grid grid-cols-2 gap-x-6 gap-y-9 lg:grid-cols-[1.6fr_1fr_1fr_1.4fr]`}>
+        <div className="col-span-2 max-w-sm lg:col-span-1">
           <Logo />
           <p className="mt-4">
             Hostel and PG management in one simple app: rooms, students, rent, dues, expenses, staff, food and profit.
@@ -29,7 +29,7 @@ export default function Footer() {
             <ul>{c.links.map(([href, label]) => <li key={href}><Link className={item} href={href}>{label}</Link></li>)}</ul>
           </div>
         ))}
-        <div>
+        <div className="col-span-2 lg:col-span-1">
           <h2 className="mb-2 text-lg">Contact</h2>
           <ul>
             <li><a className={item} href={`tel:${site.phoneTel}`}><Icon name="phone" className="size-5 shrink-0 text-brand" /> <span className="sr-only">Phone: </span>{site.phoneDisplay}</a></li>
