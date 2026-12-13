@@ -1,6 +1,7 @@
 import { Icon } from "@/lib/icons";
 import { Md, plain } from "@/lib/md";
 import { pageMeta } from "@/lib/seo";
+import { wrap } from "@/lib/styles";
 import { CtaBand, PageHero } from "@/components/ui";
 import { FAQ } from "@/content/faq";
 
@@ -20,15 +21,15 @@ export default function FaqPage() {
   return (
     <>
       <PageHero title="Frequently asked questions" lead="Quick answers. Tap a question to open it." crumbs={[{ label: "FAQ" }]} />
-      <div className="container narrow section">
-        <div className="faq-list">
+      <div className={`${wrap} py-10 md:py-20`}>
+        <div className="max-w-[860px] border-t border-line">
           {FAQ.map((f) => (
-            <details key={f.q}>
-              <summary>
-                <span>{f.q}</span>
-                <Icon name="chevronDown" />
+            <details key={f.q} className="group border-b border-line">
+              <summary className="flex min-h-16 list-none items-center justify-between gap-6 py-5 text-xl leading-snug font-semibold text-ink transition-colors hover:text-brand md:text-2xl [&::-webkit-details-marker]:hidden">
+                {f.q}
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-mist text-brand transition duration-300 group-open:rotate-180 group-open:bg-brand group-open:text-white"><Icon name="chevronDown" className="size-5" /></span>
               </summary>
-              <div><p><Md>{f.a}</Md></p></div>
+              <p className="max-w-[42em] pb-7 text-lg"><Md>{f.a}</Md></p>
             </details>
           ))}
         </div>

@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { Icon } from "@/lib/icons";
-import { Md } from "@/lib/md";
 import { pageMeta } from "@/lib/seo";
-import { CtaBand, PageHero, Screenshot } from "@/components/ui";
+import { wrap } from "@/lib/styles";
+import { CheckList, CtaBand, Note, PageHero, Screenshot } from "@/components/ui";
 
 export const metadata = pageMeta({
   title: "Getting started — set up your hostel step by step",
@@ -85,33 +84,28 @@ export default function GettingStarted() {
         lead="Seven simple steps from sign-in to your first bills. Most owners finish in an afternoon."
         crumbs={[{ label: "Getting started" }]}
       />
-      <div className="container section">
-        <div className="note note-blue mt-0">
-          <Icon name="clock" />
-          <p>
-            <span className="note-title">Every step can be skipped</span>
-            Do what you can now and finish the rest later. The app remembers where you stopped.
-          </p>
-        </div>
-        <ol className="gs-steps mt-40">
+      <div className={`${wrap} py-10 md:py-16`}>
+        <Note icon="clock" title="Every step can be skipped">
+          Do what you can now and finish the rest later. The app remembers where you stopped.
+        </Note>
+        <ol className="mt-12 md:mt-20">
           {STEPS.map((s, i) => (
-            <li key={s.title} className="gs-step">
-              <div>
-                <span className="gs-num" aria-hidden="true">{i + 1}</span>
-                <h2><span className="sr-only">Step {i + 1}: </span>{s.title}</h2>
-                <ul className="check-list">
-                  {s.text.map((t, j) => <li key={j}><Icon name="check" /><span><Md>{t}</Md></span></li>)}
-                </ul>
+            <li key={s.title} className="relative grid items-center gap-x-16 gap-y-8 pb-16 pl-16 not-last:before:absolute not-last:before:top-14 not-last:before:bottom-2 not-last:before:left-[23px] not-last:before:w-0.5 not-last:before:bg-line md:pb-24 md:pl-24 lg:grid-cols-[1fr_1.05fr]">
+              <span aria-hidden="true" className="absolute top-0 left-0 grid size-12 place-items-center rounded-xl bg-lamp text-2xl font-bold text-ink">{i + 1}</span>
+              <div className="min-w-0 self-start pt-1 lg:pt-0">
+                <h2 className="mb-5 text-3xl leading-tight tracking-tight md:text-4xl"><span className="sr-only">Step {i + 1}: </span>{s.title}</h2>
+                <CheckList items={s.text} />
               </div>
-              <Screenshot {...s.shot} />
+              <div className="rise relative -ml-16 rounded-panel bg-mist px-5 py-8 sm:ml-0 md:px-8 md:py-10"><Screenshot {...s.shot} small /></div>
             </li>
           ))}
         </ol>
-        <p className="mt-40">
-          Next: read the <Link href="/guides/">guides</Link> for daily tasks, or see{" "}
-          <Link href="/roles/">what each person on your team can do</Link>.
+        <p className="text-lg">
+          Next: read the <Link className="link" href="/guides/">guides</Link> for daily tasks, or see{" "}
+          <Link className="link" href="/roles/">what each person on your team can do</Link>.
         </p>
       </div>
+      <div className="h-8 md:h-16" />
       <CtaBand />
     </>
   );

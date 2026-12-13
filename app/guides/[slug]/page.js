@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { Icon } from "@/lib/icons";
 import { Md } from "@/lib/md";
 import { pageMeta } from "@/lib/seo";
-import { PageHero } from "@/components/ui";
+import { arrow, arrowLink, wrap } from "@/lib/styles";
+import { Note, PageHero } from "@/components/ui";
 import StepList from "@/components/StepList";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { GUIDE_GROUPS, GUIDES, guideBySlug } from "@/content/guides";
@@ -37,49 +38,39 @@ export default async function GuidePage({ params }) {
   return (
     <>
       <PageHero title={g.title} lead={g.purpose} crumbs={[{ label: "Guides", href: "/guides/" }, { label: g.title }]}>
-        <div className="article-meta" aria-label="Who can do this">
-          {g.roles.map((r) => <span key={r} className="pill">{r}</span>)}
-        </div>
+        <p className="mt-6 flex flex-wrap items-center gap-2">
+          <span>Who can do this:</span>
+          {g.roles.map((r) => <span key={r} className="rounded-lg bg-brand-soft px-3 py-1 font-semibold text-brand-deep">{r}</span>)}
+        </p>
       </PageHero>
 
-      <div className="container narrow section">
-        <section className="block" aria-labelledby="steps">
-          <h2 id="steps">Steps</h2>
-          <StepList steps={g.steps} />
-        </section>
-
-        <div className="note note-green">
-          <Icon name="checkCircle" />
-          <p><span className="note-title">What you'll see</span><Md>{g.result}</Md></p>
-        </div>
-        <div className="note">
-          <Icon name="alert" />
-          <p><span className="note-title">Common mistake</span><Md>{g.mistake}</Md></p>
+      <div className={`${wrap} grid gap-14 py-12 md:py-20 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-20`}>
+        <div className="min-w-0">
+          <section aria-labelledby="steps">
+            <h2 id="steps" className="h-section mb-2">Steps</h2>
+            <StepList steps={g.steps} />
+          </section>
+          <Note tone="green" icon="checkCircle" title="What you'll see" className="mt-10"><Md>{g.result}</Md></Note>
+          <Note tone="warn" icon="alert" title="Common mistake" className="mt-3"><Md>{g.mistake}</Md></Note>
         </div>
 
-        <section className="block mt-40" aria-labelledby="learn">
-          <h2 id="learn">Learn more</h2>
-          <p className="muted">More guides for {group.name}:</p>
-          <ul className="check-list">
-            <li>
-              <Icon name={feature.icon} />
-              <span>Feature: <Link href={`/features/${feature.slug}/`}>{feature.name}</Link></span>
-            </li>
-            {more.map((m) => (
-              <li key={m.slug}><Icon name="book" /><Link href={`/guides/${m.slug}/`}>{m.title}</Link></li>
+        <section aria-labelledby="learn" className="self-start lg:sticky lg:top-28">
+          <h2 id="learn" className="text-2xl">Learn more</h2>
+          <p className="mt-1 mb-3">More guides for {group.name}:</p>
+          <ul>
+            {[{ href: `/features/${feature.slug}/`, icon: feature.icon, label: feature.name }, ...more.map((m) => ({ href: `/guides/${m.slug}/`, icon: "book", label: m.title }))].map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="flex min-h-12 items-center gap-3 border-b border-line py-2 leading-snug font-medium text-ink transition-all duration-300 ease-out-soft hover:pl-2 hover:text-brand">
+                  <Icon name={l.icon} className="size-5 shrink-0 text-brand" /> {l.label}
+                </Link>
+              </li>
             ))}
           </ul>
-          <p className="mt-24">
-            <Link href="/guides/">← All guides</Link>
-          </p>
+          <Link href="/guides/" className={`${arrowLink} mt-4`}>All guides <Icon name="arrowRight" className={arrow} /></Link>
+          <Note icon={<WhatsAppIcon className="mt-0.5 size-6 shrink-0 text-wa" />} title="Still stuck?" className="mt-6">
+            <Link className="link" href="/contact/">Contact us</Link>. We reply on WhatsApp.
+          </Note>
         </section>
-
-        <div className="note note-blue">
-          <WhatsAppIcon />
-          <p>
-            Still stuck? <Link href="/contact/">Contact us</Link> — we reply on WhatsApp.
-          </p>
-        </div>
       </div>
     </>
   );

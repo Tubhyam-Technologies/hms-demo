@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import site from "@/site.config";
 import { Icon } from "@/lib/icons";
+import { btn, wrap } from "@/lib/styles";
 import { Logo } from "./Logo";
 
 export const NAV = [
@@ -15,6 +16,8 @@ export const NAV = [
   { href: "/faq/", label: "FAQ" },
 ];
 
+const iconBtn = "grid size-12 place-items-center rounded-xl bg-mist text-ink transition hover:bg-brand-soft active:scale-95";
+
 export default function Header() {
   const pathname = usePathname() || "/";
   const [open, setOpen] = useState(false);
@@ -23,13 +26,14 @@ export default function Header() {
 
   const isActive = (href) => pathname === href || pathname.startsWith(href);
 
-  // Close drawer on route change
+  // Close the menu when the page changes
   useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
     if (!open) return;
     document.body.style.overflow = "hidden";
     const panel = panelRef.current;
+    const opener = btnRef.current;
     const focusables = () => panel.querySelectorAll("a[href], button");
     focusables()[0]?.focus();
     const onKey = (e) => {
@@ -51,87 +55,81 @@ export default function Header() {
     return () => {
       document.body.style.overflow = "";
       document.removeEventListener("keydown", onKey);
-      btnRef.current?.focus();
+      opener?.focus({ preventScroll: true });
     };
   }, [open]);
 
+  const mobileLinks = [{ href: "/", label: "Home" }, ...NAV, { href: "/getting-started/", label: "Getting started" }];
+
   return (
     <>
-      <a className="skip-link" href="#main">Skip to content</a>
-      <div className="topbar">
-        <div className="container topbar-in">
-          <a className="back-link" href={site.companySite}>
-            <Icon name="arrowLeft" className="icon icon-sm" /> {site.companyName}
-          </a>
-          <a className="topbar-phone" href={`tel:${site.phoneTel}`}>
-            <Icon name="phone" className="icon icon-sm" /> {site.phoneDisplay}
-          </a>
-        </div>
-      </div>
-      <header className="site-header">
-        <div className="container header-in">
+      <a className="absolute -top-20 left-2 z-[60] rounded-xl bg-brand px-4 py-3 text-white focus:top-2" href="#main">Skip to content</a>
+      <header className="header-line sticky top-0 z-50 bg-white/90 backdrop-blur-lg">
+        <div className={`${wrap} flex min-h-19 items-center gap-6`}>
           <Logo />
-          <nav className="nav-desktop" aria-label="Main">
-            <ul>
+          <nav className="mx-auto hidden lg:block" aria-label="Main">
+            <ul className="flex gap-1">
               {NAV.map((n) => (
                 <li key={n.href}>
-                  <Link href={n.href} aria-current={isActive(n.href) ? "page" : undefined}>
+                  <Link
+                    href={n.href}
+                    aria-current={isActive(n.href) ? "page" : undefined}
+                    className="relative inline-flex min-h-11 items-center px-3 font-medium text-ink after:absolute after:inset-x-3 after:bottom-1.5 after:h-[3px] after:origin-left after:scale-x-0 after:rounded-full after:bg-lamp after:transition-transform after:duration-300 after:ease-out-soft hover:after:scale-x-100 aria-[current]:after:scale-x-100"
+                  >
                     {n.label}
                   </Link>
                 </li>
               ))}
             </ul>
           </nav>
-          <div className="header-cta">
-            <Link className="btn btn-accent btn-sm" href="/contact/">Book a demo</Link>
-            <a className="btn btn-outline btn-sm" href={site.appUrl}>Sign in</a>
+          <div className="ml-auto flex items-center gap-2 lg:ml-0">
+            <a className="hidden min-h-11 items-center gap-2 px-3 font-medium text-ink transition hover:text-brand xl:inline-flex" href={`tel:${site.phoneTel}`}>
+              <Icon name="phone" className="size-5 text-brand" /> {site.phoneDisplay}
+            </a>
+            <span className="hidden min-[430px]:block"><Link className={btn("lamp", "sm")} href="/contact/">Book a demo</Link></span>
+            <button ref={btnRef} type="button" className={`${iconBtn} lg:hidden`} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(true)}>
+              <Icon name="menu" />
+              <span className="sr-only">Open menu</span>
+            </button>
           </div>
-          <button
-            ref={btnRef}
-            type="button"
-            className="menu-btn"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            onClick={() => setOpen(true)}
-          >
-            <Icon name="menu" />
-            <span className="sr-only">Open menu</span>
-          </button>
         </div>
       </header>
 
       {open && (
-        <div className="drawer" id="mobile-menu">
-          <div className="drawer-backdrop" onClick={() => setOpen(false)} />
-          <div className="drawer-panel" role="dialog" aria-modal="true" aria-label="Menu" ref={panelRef}>
-            <div className="drawer-head">
+        <div className="fixed inset-0 z-[55]" id="mobile-menu">
+          <div className="absolute inset-0 animate-fade bg-night/60 backdrop-blur-sm" onClick={() => setOpen(false)} />
+          <div
+            className="absolute inset-y-0 right-0 flex w-[min(90vw,380px)] animate-drawer flex-col overflow-y-auto rounded-l-panel bg-white px-6 pt-3.5 pb-6"
+            role="dialog" aria-modal="true" aria-label="Menu" ref={panelRef}
+          >
+            <div className="flex items-center justify-between">
               <Logo />
-              <button type="button" className="menu-btn" onClick={() => setOpen(false)}>
+              <button type="button" className={iconBtn} onClick={() => setOpen(false)}>
                 <Icon name="x" />
                 <span className="sr-only">Close menu</span>
               </button>
             </div>
-            <nav aria-label="Mobile">
-              <ul className="drawer-nav">
-                <li><Link href="/" aria-current={pathname === "/" ? "page" : undefined}>Home</Link></li>
-                {NAV.map((n) => (
-                  <li key={n.href}>
-                    <Link href={n.href} aria-current={isActive(n.href) ? "page" : undefined}>
-                      {n.label}
-                      <Icon name="chevronRight" className="icon icon-sm" />
-                    </Link>
-                  </li>
-                ))}
-                <li><Link href="/getting-started/">Getting started<Icon name="chevronRight" className="icon icon-sm" /></Link></li>
+            <nav aria-label="Mobile" className="my-5">
+              <ul>
+                {mobileLinks.map((n, i) => {
+                  const on = n.href === "/" ? pathname === "/" : isActive(n.href);
+                  return (
+                    <li key={n.href} className="animate-pop" style={{ animationDelay: `${80 + i * 35}ms` }}>
+                      <Link href={n.href} onClick={() => setOpen(false)} aria-current={on ? "page" : undefined} className="flex min-h-13 items-center justify-between text-2xl font-semibold tracking-tight text-ink aria-[current]:text-brand">
+                        {n.label} <Icon name="chevronRight" className="size-5 text-body/60" />
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </nav>
-            <div className="drawer-cta">
-              <Link className="btn btn-accent btn-block" href="/contact/">Book a demo</Link>
-              <a className="btn btn-outline btn-block" href={site.appUrl}>Sign in</a>
+            <div className="mt-auto grid gap-2.5">
+              <Link className={btn("lamp", "lg")} href="/contact/" onClick={() => setOpen(false)}>Book a free demo</Link>
+              <a className={btn("soft")} href={`tel:${site.phoneTel}`}><Icon name="phone" className="size-5" /> {site.phoneDisplay}</a>
+              <a className="mt-1 inline-flex min-h-11 items-center gap-2" href={site.companySite}>
+                <Icon name="arrowLeft" className="size-5" /> Back to {site.companyName}
+              </a>
             </div>
-            <a className="drawer-back" href={site.companySite}>
-              <Icon name="arrowLeft" className="icon icon-sm" /> Back to {site.companyName}
-            </a>
           </div>
         </div>
       )}

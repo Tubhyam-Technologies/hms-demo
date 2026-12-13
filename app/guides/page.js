@@ -1,5 +1,6 @@
 import { plain } from "@/lib/md";
 import { pageMeta } from "@/lib/seo";
+import { wrap } from "@/lib/styles";
 import { CtaBand, PageHero } from "@/components/ui";
 import GuideSearch from "@/components/GuideSearch";
 import { GUIDE_GROUPS, GUIDES } from "@/content/guides";
@@ -26,7 +27,7 @@ export default function GuidesPage() {
         lead="Short “How do I…” guides with the exact buttons to tap. Search, or browse by role."
         crumbs={[{ label: "Guides" }]}
       />
-      <div className="container section">
+      <div className={`${wrap} py-12 md:py-20`}>
         <GuideSearch items={items} groups={GUIDE_GROUPS} />
       </div>
       <CtaBand title="Can't find what you need?" text="Message us on WhatsApp and we'll walk you through it." />

@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { Icon } from "@/lib/icons";
 import { pageMeta, waLink } from "@/lib/seo";
-import { PageHero, CtaBand } from "@/components/ui";
+import { Md } from "@/lib/md";
+import { btn, panel, section, wrap } from "@/lib/styles";
+import { CtaBand, Note, PageHero, SectionHead } from "@/components/ui";
 import BedCalculator from "@/components/BedCalculator";
 import site from "@/site.config";
 
@@ -31,126 +33,97 @@ const PLANS = [
   },
 ];
 
+const HOW = [
+  { icon: "bed", title: "Only for occupied beds", text: "You pay for the month's **average occupied beds**, with a minimum of 10 beds per hostel. Empty beds cost nothing." },
+  { icon: "coins", title: "Unused beds become credit", text: "If you prepaid for more beds than you used, the difference becomes credit for next month. Nothing is wasted." },
+  { icon: "userCheck", title: "Check-ins never blocked", text: "Even if you fill more beds than you paid for, you can always check in a new student." },
+];
+const PERIODS = [["3 months", "Normal rate"], ["6 months", "10% off"], ["1 year", "20% off"]];
+const ENDS = [
+  { title: "Plan ends", text: "Renew by UPI to carry on without a break.", bar: "bg-good" },
+  { title: "7 days grace", text: "Everything keeps working as normal.", bar: "bg-lamp" },
+  { title: "30 days read-only", text: "See everything, but you can't add anything new.", bar: "bg-orange-700" },
+  { title: "Suspended", text: "Your data is kept for 90 days and you can still download it.", bar: "bg-slate-500" },
+];
+
 export default function PricingPage() {
   const ask = waLink("Hi, please share Hostel Saathi pricing. My hostel has ___ beds.");
   return (
     <>
       <PageHero
-        title="Pricing"
-        lead="Simple and fair: you pay only for beds that are occupied. Contact us for the rate for your hostel."
+        title="Pay only for beds that are filled"
+        lead="Simple and fair. Contact us for the rate for your hostel."
         crumbs={[{ label: "Pricing" }]}
       >
-        <div className="btn-row">
-          <Link className="btn btn-accent btn-lg" href="/contact/">Contact us for pricing</Link>
-        </div>
+        <Link className={`${btn("lamp", "lg")} mt-8`} href="/contact/">Contact us for pricing</Link>
       </PageHero>
 
-      <section className="section" aria-labelledby="calc-h">
-        <div className="container">
-          <div className="section-head">
-            <h2 id="calc-h">How many beds will you pay for?</h2>
-            <p>Move the sliders to match your hostel.</p>
-          </div>
-          <BedCalculator whatsappNumber={site.whatsappNumber} />
-        </div>
+      <section className={`${wrap} ${section}`} aria-labelledby="calc-h">
+        <SectionHead id="calc-h" title="How many beds will you pay for?">Move the sliders to match your hostel.</SectionHead>
+        <BedCalculator whatsappNumber={site.whatsappNumber} />
       </section>
 
-      <section className="section section-soft" aria-labelledby="how-pay">
-        <div className="container">
-          <div className="section-head">
-            <h2 id="how-pay">How you pay</h2>
-          </div>
-          <div className="grid grid-3">
-            <div className="card">
-              <span className="card-icon"><Icon name="bed" /></span>
-              <h3>Only for occupied beds</h3>
-              <p className="card-text">
-                You pay for the month&apos;s <strong>average occupied beds</strong>, with a minimum of 10 beds per hostel.
-                Empty beds cost nothing.
-              </p>
+      <section className={`${wrap} pb-16 md:pb-28`} aria-labelledby="how-pay">
+        <SectionHead id="how-pay" title="How you pay" />
+        <ul className="rise-group grid gap-x-12 gap-y-10 md:grid-cols-3">
+          {HOW.map((h) => (
+            <li key={h.title}>
+              <Icon name={h.icon} className="size-9 text-brand" />
+              <h3 className="mt-4 text-2xl leading-tight">{h.title}</h3>
+              <p className="mt-2"><Md>{h.text}</Md></p>
+            </li>
+          ))}
+        </ul>
+        <h3 className="mt-16 mb-5 text-2xl">Pay by UPI for 3 months, 6 months or a year</h3>
+        <dl className="grid gap-3 sm:grid-cols-3">
+          {PERIODS.map(([period, off], i) => (
+            <div key={period} className={`flex flex-wrap items-baseline justify-between gap-x-4 rounded-2xl p-6 ${i === 2 ? "bg-brand text-white" : "bg-mist"}`}>
+              <dt className="text-lg">{period}</dt>
+              <dd className={`text-3xl font-semibold tracking-tight ${i === 2 ? "text-lamp" : "text-ink"}`}>{off}</dd>
             </div>
-            <div className="card">
-              <span className="card-icon"><Icon name="coins" /></span>
-              <h3>Unused beds become credit</h3>
-              <p className="card-text">
-                If you prepaid for more beds than you used, the difference becomes credit for next month. Nothing is
-                wasted.
-              </p>
-            </div>
-            <div className="card">
-              <span className="card-icon"><Icon name="userCheck" /></span>
-              <h3>Check-ins never blocked</h3>
-              <p className="card-text">
-                Even if you fill more beds than you paid for, you can always check in a new student.
-              </p>
-            </div>
-          </div>
-
-          <h3 className="mt-40">Pay for 3 months, 6 months or a year</h3>
-          <div className="table-wrap">
-            <table>
-              <caption className="sr-only">Payment periods and discounts</caption>
-              <thead>
-                <tr><th scope="col">Period</th><th scope="col">Discount</th><th scope="col">Payment</th></tr>
-              </thead>
-              <tbody>
-                <tr><th scope="row">3 months</th><td>—</td><td>UPI</td></tr>
-                <tr><th scope="row">6 months</th><td><strong>10% off</strong></td><td>UPI</td></tr>
-                <tr><th scope="row">1 year</th><td><strong>20% off</strong></td><td>UPI</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
+          ))}
+        </dl>
       </section>
 
-      <section className="section" aria-labelledby="plans">
-        <div className="container">
-          <div className="section-head">
-            <h2 id="plans">Three plans</h2>
-            <p>Start with the free trial — it has every Pro feature. Then pick the plan that fits.</p>
-          </div>
-          <div className="grid grid-3">
+      <section className={`${panel} bg-mist`} aria-labelledby="plans">
+        <div className={`${wrap} ${section}`}>
+          <SectionHead id="plans" title="Three plans">Start with the free trial. It has every Pro feature. Then pick the plan that fits.</SectionHead>
+          <div className="rise-group grid items-stretch gap-4 lg:grid-cols-3">
             {PLANS.map((p) => (
-              <div key={p.name} className={`card plan${p.featured ? " plan-featured" : ""}`}>
-                {p.featured && <span className="plan-badge">Included in the free trial</span>}
-                <h3 className="card-title" style={{ fontSize: "1.4rem" }}>{p.name}</h3>
-                <p className="card-text">{p.for}</p>
-                <ul className="check-list">
-                  {p.items.map((it) => <li key={it}><Icon name="check" /><span>{it}</span></li>)}
+              <div key={p.name} className={`flex flex-col rounded-panel p-7 md:p-9 ${p.featured ? "on-dark bg-night text-night-text" : "bg-white"}`}>
+                <h3 className={`text-4xl tracking-tight ${p.featured ? "text-white" : ""}`}>{p.name}</h3>
+                <p className="mt-2 text-lg leading-snug">{p.for}</p>
+                {p.featured && <p className="mt-2 font-semibold text-lamp">Included in the free trial</p>}
+                <ul className="mt-6 mb-8 grid gap-3">
+                  {p.items.map((it) => (
+                    <li key={it} className="flex gap-3"><Icon name="check" className={`mt-1 size-5 shrink-0 ${p.featured ? "text-lamp" : "text-good"}`} /> {it}</li>
+                  ))}
                 </ul>
-                <Link className={`btn ${p.featured ? "btn-accent" : "btn-outline"}`} href="/contact/">
-                  Contact us for pricing
-                </Link>
+                <Link className={`${btn(p.featured ? "lamp" : "soft")} mt-auto`} href="/contact/">Contact us for pricing</Link>
               </div>
             ))}
           </div>
-          <div className="note note-green">
-            <Icon name="sparkles" />
-            <p>
-              <span className="note-title">14-day free trial with all Pro features</span>
-              No payment needed to start. We set up your account and help you add your first hostel.
-            </p>
-          </div>
+          <Note tone="green" icon="sparkles" title="14-day free trial with all Pro features" className="mt-4">
+            No payment needed to start. We set up your account and help you add your first hostel.
+          </Note>
         </div>
       </section>
 
-      <section className="section section-soft" aria-labelledby="ends">
-        <div className="container">
-          <div className="section-head">
-            <h2 id="ends">What happens when a plan ends</h2>
-            <p>You never lose your data suddenly. Renew at any point to continue as normal.</p>
-          </div>
-          <ol className="timeline">
-            <li><strong>Plan ends</strong>Renew by UPI to carry on without a break.</li>
-            <li><strong>7 days grace</strong>Everything keeps working as normal.</li>
-            <li><strong>30 days read-only</strong>See everything, but you can&apos;t add anything new.</li>
-            <li><strong>Suspended</strong>Your data is kept for 90 days and you can still download it.</li>
-          </ol>
-          <p className="mt-40">
-            Questions about pricing? <Link href="/contact/">Contact us</Link> or{" "}
-            <a href={ask} target="_blank" rel="noopener noreferrer">ask on WhatsApp</a>.
-          </p>
-        </div>
+      <section className={`${wrap} ${section}`} aria-labelledby="ends">
+        <SectionHead id="ends" title="What happens when a plan ends">You never lose your data suddenly. Renew at any point to continue as normal.</SectionHead>
+        <ol className="rise-group grid gap-x-2 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+          {ENDS.map((e) => (
+            <li key={e.title}>
+              <span aria-hidden="true" className={`block h-2.5 rounded-full ${e.bar}`} />
+              <h3 className="mt-4 text-2xl">{e.title}</h3>
+              <p className="mt-1 pr-6">{e.text}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-12 text-lg">
+          Questions about pricing? <Link className="link" href="/contact/">Contact us</Link> or{" "}
+          <a className="link" href={ask} target="_blank" rel="noopener noreferrer">ask on WhatsApp</a>.
+        </p>
       </section>
       <CtaBand />
     </>

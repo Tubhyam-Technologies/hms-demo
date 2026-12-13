@@ -2,63 +2,45 @@ import Link from "next/link";
 import site from "@/site.config";
 import { Icon } from "@/lib/icons";
 import { waLink } from "@/lib/seo";
+import { wrap } from "@/lib/styles";
 import { Logo } from "./Logo";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
+const COLS = [
+  { title: "Product", links: [["/features/", "Features"], ["/roles/", "Who it's for"], ["/pricing/", "Pricing"], ["/security/", "Security & privacy"]] },
+  { title: "Help", links: [["/getting-started/", "Getting started"], ["/guides/", "Guides"], ["/faq/", "FAQ"], ["/contact/", "Book a demo"]] },
+];
+const item = "inline-flex min-h-11 items-center gap-3 text-ink transition-colors hover:text-brand";
+
 export default function Footer() {
-  const year = new Date().getFullYear();
   return (
-    <footer className="site-footer">
-      <div className="container footer-grid">
-        <div className="footer-brand">
-          <Logo light />
-          <p>
-            Hostel and PG management in one simple app — rooms, students, rent, dues, expenses, staff, food and
-            profit. A product of {site.companyName}.
+    <footer className="bg-white pt-14 pb-24 md:pt-20 md:pb-8">
+      <div className={`${wrap} grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.4fr]`}>
+        <div className="max-w-sm">
+          <Logo />
+          <p className="mt-4">
+            Hostel and PG management in one simple app: rooms, students, rent, dues, expenses, staff, food and profit.
+            A product of {site.companyName}.
           </p>
         </div>
+        {COLS.map((c) => (
+          <div key={c.title}>
+            <h2 className="mb-2 text-lg">{c.title}</h2>
+            <ul>{c.links.map(([href, label]) => <li key={href}><Link className={item} href={href}>{label}</Link></li>)}</ul>
+          </div>
+        ))}
         <div>
-          <h2 className="footer-h">Product</h2>
-          <ul className="footer-links">
-            <li><Link href="/features/">Features</Link></li>
-            <li><Link href="/roles/">Who it&apos;s for</Link></li>
-            <li><Link href="/pricing/">Pricing</Link></li>
-            <li><Link href="/security/">Security &amp; privacy</Link></li>
-          </ul>
-        </div>
-        <div>
-          <h2 className="footer-h">Help</h2>
-          <ul className="footer-links">
-            <li><Link href="/getting-started/">Getting started</Link></li>
-            <li><Link href="/guides/">Guides</Link></li>
-            <li><Link href="/faq/">FAQ</Link></li>
-            <li><Link href="/contact/">Book a demo</Link></li>
-            <li><a href={site.appUrl}>Sign in</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2 className="footer-h">Contact</h2>
-          <ul className="footer-contact">
-            <li>
-              <Icon name="phone" className="icon icon-sm" />
-              <span>Phone: <a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a></span>
-            </li>
-            <li>
-              <WhatsAppIcon className="icon icon-sm" />
-              <span>WhatsApp: <a href={waLink()} target="_blank" rel="noopener noreferrer">{site.phoneDisplay}</a></span>
-            </li>
-            <li>
-              <Icon name="mail" className="icon icon-sm" />
-              <span>Email: <a href={`mailto:${site.email}`}>{site.email}</a></span>
-            </li>
+          <h2 className="mb-2 text-lg">Contact</h2>
+          <ul>
+            <li><a className={item} href={`tel:${site.phoneTel}`}><Icon name="phone" className="size-5 shrink-0 text-brand" /> <span className="sr-only">Phone: </span>{site.phoneDisplay}</a></li>
+            <li><a className={item} href={waLink()} target="_blank" rel="noopener noreferrer"><WhatsAppIcon className="size-5 shrink-0 text-wa" /> WhatsApp chat</a></li>
+            <li><a className={`${item} min-w-0 [overflow-wrap:anywhere]`} href={`mailto:${site.email}`}><Icon name="mail" className="size-5 shrink-0 text-brand" /> <span className="sr-only">Email: </span>{site.email}</a></li>
           </ul>
         </div>
       </div>
-      <div className="container footer-bottom">
-        <p>© {year} {site.companyName}. All rights reserved.</p>
-        <a href={site.companySite}>
-          <Icon name="arrowLeft" className="icon icon-sm" /> Back to {site.companyName}
-        </a>
+      <div className={`${wrap} mt-12 flex flex-wrap items-center justify-between gap-x-8 gap-y-1 text-base md:pr-28`}>
+        <p>© {new Date().getFullYear()} {site.companyName}. All rights reserved.</p>
+        <a className={item} href={site.companySite}><Icon name="arrowLeft" className="size-5" /> Back to {site.companyName}</a>
       </div>
     </footer>
   );

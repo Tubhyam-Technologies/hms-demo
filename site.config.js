@@ -12,9 +12,6 @@ const site = {
   // "Back to company site" link
   companySite: "https://company-site.com",
 
-  // "Sign in" button → the web app
-  appUrl: "https://app-link.com",
-
   // Contact details
   phoneDisplay: "+91 95164 67095", // shown as text
   phoneTel: "+919516467095", // used in tel: links

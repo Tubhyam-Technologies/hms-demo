@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Icon } from "@/lib/icons";
+import { seg, segBtn } from "@/lib/styles";
 
 const ROWS = [
   { icon: "bed", topic: "Which bed is free?", old: "Look through the register, then walk upstairs to check.", now: "Open the bed map. Every bed shows its colour." },
@@ -12,18 +13,21 @@ const ROWS = [
 export default function OldNew() {
   const [now, setNow] = useState(false);
   return (
-    <div className="on" data-now={now}>
-      <div className="seg" role="group" aria-label="Compare">
-        <button type="button" aria-pressed={!now} onClick={() => setNow(false)}>Register and Excel</button>
-        <button type="button" aria-pressed={now} onClick={() => setNow(true)}>With Hostel Saathi</button>
+    <div>
+      <div className={seg} role="group" aria-label="Compare">
+        <button type="button" className={segBtn} aria-pressed={!now} onClick={() => setNow(false)}>Register and Excel</button>
+        <button type="button" className={segBtn} aria-pressed={now} onClick={() => setNow(true)}>With Hostel Saathi</button>
       </div>
-      <dl className="on-page">
+      {/* Old: a ruled register page. New: a clean dark screen. */}
+      <dl className={`relative mt-5 pr-6 pl-16 transition-all duration-500 ease-out-soft md:pr-10 md:pl-20 ${now ? "rounded-panel bg-night" : "-rotate-1 rounded-md bg-[#fdf5d8] shadow-[0_18px_40px_-24px_rgb(80_60_10/.6)]"}`}>
+        <span aria-hidden="true" className={`absolute inset-y-0 left-11 w-0.5 bg-[#e08f8f] transition-opacity duration-300 md:left-14 ${now ? "opacity-0" : ""}`} />
         {ROWS.map((r) => (
-          <div key={r.topic} className="on-row">
-            <dt><Icon name={r.icon} /> {r.topic}</dt>
-            <dd>
-              <span data-show={!now} aria-hidden={now}>{r.old}</span>
-              <span data-show={now} aria-hidden={!now}>{r.now}</span>
+          <div key={r.topic} className={`relative border-b py-5 transition-colors duration-500 last:border-0 ${now ? "border-white/12" : "border-[#b9cfe8]"}`}>
+            <Icon name={r.icon} className={`absolute top-6 -left-11 size-6 text-lamp transition duration-500 ease-out-soft md:-left-12 ${now ? "" : "scale-50 opacity-0"}`} />
+            <dt className={`text-xl leading-snug font-semibold transition-colors duration-500 ${now ? "text-white" : "text-ink"}`}>{r.topic}</dt>
+            <dd className="mt-1 grid *:col-start-1 *:row-start-1 *:transition *:duration-500 *:ease-out-soft">
+              <span aria-hidden={now} className={`text-[#4f4a35] ${now ? "invisible -translate-y-2 opacity-0" : ""}`}>{r.old}</span>
+              <span aria-hidden={!now} className={`text-night-text ${now ? "" : "invisible translate-y-2 opacity-0"}`}>{r.now}</span>
             </dd>
           </div>
         ))}

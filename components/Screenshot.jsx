@@ -6,39 +6,41 @@ import { Icon } from "@/lib/icons";
  * App screenshot in a phone or laptop frame. Tap it to see it large.
  * Images live in /public/screenshots/<file>.
  */
-export function Screenshot({ file, caption, frame = "phone", priority = false, showCaption = true }) {
+export function Screenshot({ file, caption, frame = "phone", priority = false, showCaption = true, small = false }) {
   const dialog = useRef(null);
   const isPhone = frame === "phone";
   const size = isPhone ? { width: 360, height: 780 } : { width: 1280, height: 800 };
   const src = `/screenshots/${file}`;
   return (
-    <figure className={`shot shot-${frame}`}>
-      <button type="button" className="shot-open" onClick={() => dialog.current.showModal()} aria-label={`See larger: ${caption}`}>
-        <span className="shot-frame">
-          <span className="shot-screen">
+    <figure className={`grid min-w-0 justify-items-center gap-4 ${isPhone ? "" : "w-full"}`}>
+      <button
+        type="button" onClick={() => dialog.current.showModal()} aria-label={`See larger: ${caption}`}
+        className={`group relative block w-full cursor-zoom-in transition-transform duration-500 ease-out-soft hover:-translate-y-1.5 ${isPhone ? (small ? "max-w-[210px]" : "max-w-[250px]") : "max-w-[820px]"}`}
+      >
+        <span className={`block bg-night shadow-[0_30px_50px_-26px_rgb(13_21_54/.65)] ${isPhone ? "rounded-[2.2rem] p-2" : "rounded-2xl p-2"}`}>
+          <span className={`block overflow-hidden bg-brand-soft ${isPhone ? "aspect-[360/780] rounded-[1.75rem]" : "aspect-[1280/800] rounded-[.65rem]"}`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={src} alt={`App screen: ${caption}`} {...size} loading={priority ? "eager" : "lazy"} decoding="async" />
+            <img src={src} alt={`App screen: ${caption}`} {...size} loading={priority ? "eager" : "lazy"} decoding="async" className="size-full object-cover object-top" />
           </span>
-          {!isPhone && <span className="shot-base" aria-hidden="true" />}
         </span>
-        <span className="shot-zoom" aria-hidden="true"><Icon name="search" className="icon icon-sm" /></span>
+        <span aria-hidden="true" className="absolute right-4 bottom-4 grid size-11 place-items-center rounded-xl bg-white text-brand shadow-lg transition duration-200 group-hover:bg-lamp group-hover:text-ink"><Icon name="search" className="size-5" /></span>
       </button>
-      {showCaption && <figcaption>{caption}</figcaption>}
+      {showCaption && <figcaption className="max-w-[30em] text-center text-base">{caption}</figcaption>}
       <dialog
         ref={dialog}
-        className={`lightbox lightbox-${frame}`}
+        className={`lightbox m-auto max-h-[94dvh] max-w-[96vw] flex-col overflow-hidden rounded-2xl bg-white text-body open:flex ${isPhone ? "w-[420px]" : "w-[1240px]"}`}
         aria-label={caption}
         onClick={(e) => e.target === dialog.current && dialog.current.close()}
       >
-        <div className="lightbox-head">
-          <p>{caption}</p>
-          <button type="button" className="menu-btn" onClick={() => dialog.current.close()}>
+        <div className="flex items-center justify-between gap-3 py-2.5 pr-2.5 pl-5">
+          <p className="font-semibold text-ink">{caption}</p>
+          <button type="button" className="grid size-12 shrink-0 place-items-center rounded-xl bg-mist text-ink hover:bg-brand-soft" onClick={() => dialog.current.close()}>
             <Icon name="x" /><span className="sr-only">Close</span>
           </button>
         </div>
-        <div className="lightbox-body" tabIndex={0}>
+        <div className="overflow-auto" tabIndex={0}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={src} alt={`App screen: ${caption}`} {...size} loading="lazy" />
+          <img src={src} alt={`App screen: ${caption}`} {...size} loading="lazy" className={`h-auto w-full max-w-none ${isPhone ? "" : "min-w-[860px]"}`} />
         </div>
       </dialog>
     </figure>

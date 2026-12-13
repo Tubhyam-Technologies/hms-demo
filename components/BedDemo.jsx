@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Icon } from "@/lib/icons";
+import { BED, btn } from "@/lib/styles";
 import { BED_STATUSES } from "@/content/bedStatuses";
 
 // A small playable copy of the bed map. Sample data only; nothing is saved.
@@ -23,7 +24,8 @@ const ACTIONS = {
 };
 const status = Object.fromEntries(BED_STATUSES.map((s) => [s.key, s]));
 
-export default function BedDemo() {
+// wide: details beside the map (full-width sections); otherwise below it.
+export default function BedDemo({ wide = false }) {
   const [beds, setBeds] = useState(START);
   const [sel, setSel] = useState("101-B");
   const [filter, setFilter] = useState(null);
@@ -46,33 +48,35 @@ export default function BedDemo() {
   const reset = () => { setBeds(START); setSel("101-B"); setFilter(null); setMsg(""); setN(0); };
 
   return (
-    <div className="bd">
-      <div className="bd-map">
-        <div className="bd-filters" role="group" aria-label="Show only one status">
+    <div className={`grid overflow-hidden rounded-panel bg-mist ${wide ? "lg:grid-cols-[1fr_340px]" : ""}`}>
+      <div className="min-w-0 p-5 md:p-8">
+        <div className="mb-7 flex flex-wrap gap-2" role="group" aria-label="Show only one status">
           {BED_STATUSES.map((s) => (
-            <button key={s.key} type="button" aria-pressed={filter === s.key} className={`bd-filter bd-${s.key}`} onClick={() => setFilter(filter === s.key ? null : s.key)}>
-              <Icon name={s.icon} className="icon icon-sm" /> {s.label} <b>{count(s.key)}</b>
+            <button
+              key={s.key} type="button" aria-pressed={filter === s.key} onClick={() => setFilter(filter === s.key ? null : s.key)}
+              className={`inline-flex min-h-11 items-center gap-2 rounded-xl px-3 py-1.5 text-base font-semibold ring-1 transition duration-200 ring-inset hover:ring-2 active:scale-95 aria-pressed:text-white ${BED[s.key].tile} ${BED[s.key].on}`}
+            >
+              <Icon name={s.icon} className="size-4.5 shrink-0" /> {s.label} <span className="tabular-nums">{count(s.key)}</span>
             </button>
           ))}
         </div>
-        <div className="bd-rooms">
+        <div className="grid gap-x-8 gap-y-6 md:grid-cols-2">
           {rooms.map((r) => (
-            <div key={r} className="bd-room" role="group" aria-label={`Room ${r}`}>
-              <span className="bd-room-name">Room {r}</span>
-              <div className="bd-beds">
+            <div key={r} role="group" aria-label={`Room ${r}`}>
+              <p className="mb-2 font-semibold text-ink">Room {r}</p>
+              <div className="grid grid-cols-3 gap-2">
                 {beds.filter((b) => b.id.startsWith(r)).map((b) => (
                   <button
                     key={b.id}
                     type="button"
-                    className={`bd-bed bd-${b.s}`}
-                    data-dim={filter !== null && filter !== b.s}
+                    className={`grid min-h-26 place-content-center justify-items-center gap-0.5 rounded-xl px-1 py-2 leading-tight ring-1 transition duration-300 ease-out-soft ring-inset hover:-translate-y-0.5 active:scale-95 aria-pressed:shadow-[0_10px_20px_-10px_rgb(13_21_54/.5)] aria-pressed:ring-[3px] aria-pressed:ring-current ${BED[b.s].tile} ${filter !== null && filter !== b.s ? "opacity-20" : ""}`}
                     aria-pressed={sel === b.id}
                     aria-label={`Bed ${b.id}, ${status[b.s].label}${b.who ? `, ${b.who}` : ""}`}
                     onClick={() => { setSel(b.id); setMsg(""); }}
                   >
-                    <Icon name={status[b.s].icon} />
-                    <b>{b.id.slice(4)}</b>
-                    <small>{b.who || (b.s === "maintenance" ? "Repair" : status[b.s].label)}</small>
+                    <Icon key={b.s} name={status[b.s].icon} className="size-6 animate-pop" />
+                    <span className="text-lg font-bold">{b.id.slice(4)}</span>
+                    <span className="max-w-full text-[.95rem] [overflow-wrap:anywhere]">{b.who || (b.s === "maintenance" ? "Repair" : status[b.s].label)}</span>
                   </button>
                 ))}
               </div>
@@ -81,21 +85,23 @@ export default function BedDemo() {
         </div>
       </div>
 
-      <div className="bd-side">
-        <h3>Bed {bed.id}</h3>
-        <p className={`bd-tag bd-${bed.s}`}><Icon name={status[bed.s].icon} className="icon icon-sm" /> {status[bed.s].label}</p>
-        <dl>
-          <div><dt>Student</dt><dd>{bed.who || "Nobody"}</dd></div>
-          <div><dt>Rent</dt><dd>₹{RENT.toLocaleString("en-IN")} a month</dd></div>
-        </dl>
-        <button type="button" className="btn btn-accent btn-block" onClick={run}>{act.label}</button>
-        <p className="bd-msg" role="status">{msg}</p>
-        <div className="bd-total">
-          <p><strong>{staying} of {beds.length}</strong> beds have a student</p>
-          <div className="bd-bar" aria-hidden="true"><span style={{ width: `${(staying / beds.length) * 100}%` }} /></div>
-          <p>Monthly rent: <strong>₹{(staying * RENT).toLocaleString("en-IN")}</strong></p>
+      <div className="on-dark bg-night p-6 text-night-text md:p-8">
+        <div key={bed.id + bed.s} className="animate-pop">
+          <h3 className="text-4xl tracking-tight text-white">Bed {bed.id}</h3>
+          <p className={`mt-3 inline-flex items-center gap-2 rounded-lg px-3 py-1 font-semibold ${BED[bed.s].tile}`}><Icon name={status[bed.s].icon} className="size-4.5" /> {status[bed.s].label}</p>
+          <dl className="mt-5 grid gap-1.5">
+            <div className="flex justify-between gap-3"><dt>Student</dt><dd className="font-semibold text-white">{bed.who || "Nobody"}</dd></div>
+            <div className="flex justify-between gap-3"><dt>Rent</dt><dd className="font-semibold text-white">₹{RENT.toLocaleString("en-IN")} a month</dd></div>
+          </dl>
         </div>
-        <button type="button" className="link-btn" onClick={reset}>Start again</button>
+        <button type="button" className={`${btn("lamp")} mt-5 w-full`} onClick={run}>{act.label}</button>
+        <p className="mt-4 min-h-[3.2em] text-white" role="status">{msg}</p>
+        <div className="mt-2">
+          <p><strong className="text-white tabular-nums">{staying} of {beds.length}</strong> beds have a student</p>
+          <div className="my-2.5 h-2.5 overflow-hidden rounded-full bg-white/12" aria-hidden="true"><span className="block h-full rounded-full bg-lamp transition-[width] duration-500 ease-out-soft" style={{ width: `${(staying / beds.length) * 100}%` }} /></div>
+          <p>Monthly rent: <strong className="text-white tabular-nums">₹{(staying * RENT).toLocaleString("en-IN")}</strong></p>
+        </div>
+        <button type="button" className="mt-3 min-h-11 font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white" onClick={reset}>Start again</button>
       </div>
     </div>
   );

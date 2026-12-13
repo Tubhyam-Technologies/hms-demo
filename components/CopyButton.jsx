@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { btn } from "@/lib/styles";
 
 export default function CopyButton({ value, what }) {
   const [label, setLabel] = useState("Copy");
@@ -13,7 +14,7 @@ export default function CopyButton({ value, what }) {
     setTimeout(() => setLabel("Copy"), 2000);
   };
   return (
-    <button type="button" className="btn btn-outline btn-sm" onClick={copy}>
+    <button type="button" className={btn("soft", "sm")} onClick={copy}>
       <span aria-live="polite">{label}</span><span className="sr-only"> {what}</span>
     </button>
   );

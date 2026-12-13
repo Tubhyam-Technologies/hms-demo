@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Icon } from "@/lib/icons";
 import { pageMeta } from "@/lib/seo";
+import { Md } from "@/lib/md";
+import { section, wrap } from "@/lib/styles";
 import { CtaBand, PageHero } from "@/components/ui";
 
 export const metadata = pageMeta({
@@ -31,21 +33,21 @@ export default function SecurityPage() {
         lead="Your hostel's money and your students' details are private. Here is how we keep them safe, in plain words."
         crumbs={[{ label: "Security" }]}
       />
-      <div className="container section">
-        <div className="sec-list">
+      <div className={`${wrap} ${section}`}>
+        <ul className="grid gap-x-16 md:grid-cols-2">
           {POINTS.map((p) => (
-            <div key={p.title} className="sec-item">
-              <span className="card-icon"><Icon name={p.icon} /></span>
-              <div>
-                <h2 className="h3" style={{ fontSize: "1.15rem" }}>{p.title}</h2>
-                <p>{p.text.split("**").map((t, i) => (i % 2 ? <strong key={i}>{t}</strong> : t))}</p>
+            <li key={p.title} className="rise flex gap-5 border-b border-line py-7">
+              <span className="grid size-13 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand"><Icon name={p.icon} className="size-7" /></span>
+              <div className="min-w-0">
+                <h2 className="text-2xl leading-tight">{p.title}</h2>
+                <p className="mt-1.5"><Md>{p.text}</Md></p>
               </div>
-            </div>
+            </li>
           ))}
-        </div>
-        <p className="mt-40">
-          Questions about privacy? <Link href="/contact/">Talk to us</Link>. See also{" "}
-          <Link href="/roles/">who can do what</Link>.
+        </ul>
+        <p className="mt-12 text-lg">
+          Questions about privacy? <Link className="link" href="/contact/">Talk to us</Link>. See also{" "}
+          <Link className="link" href="/roles/">who can do what</Link>.
         </p>
       </div>
       <CtaBand />

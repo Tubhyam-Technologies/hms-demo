@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { btn } from "@/lib/styles";
 import { PageHero } from "@/components/ui";
 
 export const metadata = {
@@ -10,14 +11,13 @@ export const metadata = {
 export default function NotFound() {
   return (
     <>
-      <PageHero title="Page not found" lead="Sorry, we couldn't find that page." />
-      <div className="container section">
-        <div className="btn-row mt-0">
-          <Link className="btn btn-accent" href="/">Go to home</Link>
-          <Link className="btn btn-outline" href="/guides/">Browse guides</Link>
-          <Link className="btn btn-outline" href="/features/">See features</Link>
+      <PageHero title="Page not found" lead="Sorry, we couldn't find that page.">
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link className={btn("lamp", "lg")} href="/">Go to home</Link>
+          <Link className={btn("soft", "lg")} href="/guides/">Browse guides</Link>
+          <Link className={btn("soft", "lg")} href="/features/">See features</Link>
         </div>
-      </div>
+      </PageHero>
     </>
   );
 }

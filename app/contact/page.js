@@ -1,7 +1,8 @@
 import site from "@/site.config";
 import { Icon } from "@/lib/icons";
 import { pageMeta, waLink } from "@/lib/seo";
-import { PageHero } from "@/components/ui";
+import { arrow, wrap } from "@/lib/styles";
+import { PageHero, Path, SectionHead } from "@/components/ui";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import CopyButton from "@/components/CopyButton";
 
@@ -25,6 +26,7 @@ const NEXT = [
 ];
 
 export default function ContactPage() {
+  const big = "text-2xl font-semibold tracking-tight text-ink underline decoration-brand/30 decoration-2 underline-offset-4 transition hover:text-brand hover:decoration-brand [overflow-wrap:anywhere] md:text-[1.7rem]";
   return (
     <>
       <PageHero
@@ -32,45 +34,42 @@ export default function ContactPage() {
         lead="Message, call or email us, whichever is easiest for you."
         crumbs={[{ label: "Book a demo" }]}
       />
-      <div className="container section">
-        <div className="contact-grid">
-          <section className="wa-card" aria-labelledby="wa-h">
-            <WhatsAppIcon className="wa-card-logo" />
-            <h2 id="wa-h">Chat on WhatsApp</h2>
-            <p>Choose what you want to ask. WhatsApp opens with the message ready, and you tap send.</p>
-            <ul>
-              {ASK.map((a) => (
-                <li key={a.label}>
-                  <a href={waLink(a.text)} target="_blank" rel="noopener noreferrer">{a.label} <Icon name="arrowRight" className="icon icon-sm" /></a>
-                </li>
-              ))}
-            </ul>
-            <p className="wa-card-num">WhatsApp: <a href={waLink()} target="_blank" rel="noopener noreferrer">{site.phoneDisplay}</a></p>
-          </section>
-
-          <div className="contact-side">
-            <section aria-labelledby="call-h">
-              <h2 id="call-h"><Icon name="phone" /> Call us</h2>
-              <p><a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a></p>
-              <CopyButton value={site.phoneTel} what="phone number" />
-            </section>
-            <section aria-labelledby="mail-h">
-              <h2 id="mail-h"><Icon name="mail" /> Email us</h2>
-              <p><a href={`mailto:${site.email}?subject=${encodeURIComponent("Hostel Saathi demo")}`}>{site.email}</a></p>
-              <CopyButton value={site.email} what="email address" />
-            </section>
-          </div>
-        </div>
-
-        <section className="mt-64" aria-labelledby="next">
-          <h2 id="next">What happens next</h2>
-          <ol className="path">
-            {NEXT.map((n) => (
-              <li key={n.title}><h3>{n.title}</h3><p>{n.text}</p></li>
+      <div className={`${wrap} grid gap-12 py-12 md:py-20 lg:grid-cols-[1.35fr_1fr] lg:gap-20`}>
+        <section className="rounded-panel bg-[#dcf8e4] p-6 text-[#1c4a2d] md:p-12" aria-labelledby="wa-h">
+          <WhatsAppIcon className="size-16 text-[#1faf54]" />
+          <h2 id="wa-h" className="h-section mt-5">Chat on WhatsApp</h2>
+          <p className="mt-3 mb-7 max-w-[30em] text-lg">Choose what you want to ask. WhatsApp opens with the message ready, and you tap send.</p>
+          <ul className="grid gap-2.5">
+            {ASK.map((a) => (
+              <li key={a.label}>
+                <a className="group/btn flex min-h-16 items-center justify-between gap-3 rounded-2xl bg-white px-5 py-3 text-xl font-semibold text-ink transition duration-300 ease-out-soft hover:bg-wa hover:text-white active:scale-[.98]" href={waLink(a.text)} target="_blank" rel="noopener noreferrer">
+                  {a.label} <Icon name="arrowRight" className={arrow} />
+                </a>
+              </li>
             ))}
-          </ol>
+          </ul>
         </section>
+
+        <div className="grid content-center gap-12">
+          <section aria-labelledby="call-h">
+            <Icon name="phone" className="size-8 text-brand" />
+            <h2 id="call-h" className="mt-3 mb-1 text-lg font-medium text-body">Call us</h2>
+            <p className="mb-4"><a className={big} href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a></p>
+            <CopyButton value={site.phoneTel} what="phone number" />
+          </section>
+          <section aria-labelledby="mail-h">
+            <Icon name="mail" className="size-8 text-brand" />
+            <h2 id="mail-h" className="mt-3 mb-1 text-lg font-medium text-body">Email us</h2>
+            <p className="mb-4"><a className={big} href={`mailto:${site.email}?subject=${encodeURIComponent("Hostel Saathi demo")}`}>{site.email}</a></p>
+            <CopyButton value={site.email} what="email address" />
+          </section>
+        </div>
       </div>
+
+      <section className={`${wrap} pt-6 pb-10 md:pb-20`} aria-labelledby="next">
+        <SectionHead id="next" title="What happens next" />
+        <Path items={NEXT} />
+      </section>
     </>
   );
 }

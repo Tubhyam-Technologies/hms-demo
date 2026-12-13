@@ -119,7 +119,7 @@ if (process.argv.includes("--overflow")) {
       await new Promise((r) => setTimeout(r, 150));
       const r = await send("Runtime.evaluate", {
         returnByValue: true,
-        expression: `(() => { const w = document.documentElement.clientWidth; const bad = [...document.querySelectorAll('body *')].filter(el => { const b = el.getBoundingClientRect(); return b.width && b.right > w + 1 && !(el.parentElement && el.parentElement.closest('.table-wrap,.tabs,.drawer,.jump')); }).slice(0,3).map(el => el.tagName + '.' + el.className); return { sw: document.documentElement.scrollWidth, w, bad, small: [...document.querySelectorAll('a,button,input,summary,textarea')].filter(el => { const b = el.getBoundingClientRect(); return b.width && b.height && b.height < 24 && !el.closest('p,li:not(.guide-item),td,figcaption,.crumbs,.footer-contact,.contact-lines'); }).slice(0,3).map(el => el.outerHTML.slice(0,90)) }; })()`,
+        expression: `(() => { const w = document.documentElement.clientWidth; const bad = [...document.querySelectorAll('body *')].filter(el => { const b = el.getBoundingClientRect(); return b.width && b.right > w + 1 && !(el.parentElement && el.parentElement.closest('[data-clip]')); }).slice(0,3).map(el => el.tagName + '.' + el.className); return { sw: document.documentElement.scrollWidth, w, bad, small: [...document.querySelectorAll('a,button,input,summary,textarea')].filter(el => { const b = el.getBoundingClientRect(); return b.width && b.height && b.height < 24 && !el.closest('p,li:not(.guide-item),td,figcaption,.crumbs,.footer-contact,.contact-lines'); }).slice(0,3).map(el => el.outerHTML.slice(0,90)) }; })()`,
       });
       const v = r.result.result.value;
       if (v.sw > v.w || v.bad.length) errors.push(`${url}: sideways scroll at 360px (scrollWidth ${v.sw} > ${v.w}) ${v.bad.join(", ")}`);
@@ -130,7 +130,7 @@ if (process.argv.includes("--overflow")) {
     ws.close();
     chrome.kill();
     server.close();
-    setTimeout(() => fs.rmSync(profile, { recursive: true, force: true }), 500);
+    setTimeout(() => { try { fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }); } catch { /* Windows may still hold the temp folder; .gitignore covers it */ } }, 500);
   }
 }
 

@@ -1,9 +1,9 @@
-import "@fontsource-variable/baloo-2";
+import "@fontsource-variable/anek-latin";
 import "./globals.css";
-import "./interactive.css";
 import site from "@/site.config";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import ScrollToTop from "@/components/ScrollToTop";
 import { WhatsAppFloat } from "@/components/ui";
 
 export const metadata = {
@@ -18,15 +18,17 @@ export const metadata = {
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#123c8c",
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en-IN">
+    // data-scroll-behavior: Next.js turns smooth scrolling off while it changes page
+    <html lang="en-IN" data-scroll-behavior="smooth">
       <body>
+        <ScrollToTop />
         <Header />
-        <main id="main" tabIndex={-1}>
+        <main id="main" tabIndex={-1} className="pt-1">
           {children}
         </main>
         <Footer />

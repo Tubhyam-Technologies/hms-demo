@@ -1,6 +1,6 @@
 # Hostel Saathi — product & help website
 
-A static website for the Hostel Saathi hostel management app, built with **Next.js (React)** and exported as plain HTML.
+A static website for the Hostel Saathi hostel management app, built with **Next.js (React)** and **Tailwind CSS**, and exported as plain HTML.
 It has no server and no database, and is hosted on Vercel.
 
 Pages: Home, Features (overview + 14 feature pages), Who it's for, Getting started, Guides (25 articles with search),
@@ -33,7 +33,6 @@ Everything lives in **`site.config.js`**:
 | ---------------- | -------------------------------------------------------------- |
 | `companyName`    | Shown in "← COMPANY NAME", the footer and the © line           |
 | `companySite`    | The "Back to company site" link                                |
-| `appUrl`         | The **Sign in** button                                         |
 | `phoneDisplay`   | Phone as shown on the page                                     |
 | `phoneTel`       | Phone for `tel:` links (`+91…`)                                |
 | `whatsappNumber` | Digits only, with country code, for `wa.me` links              |
@@ -129,9 +128,10 @@ and, if you like, `public/favicon.svg`.
 ```
 site.config.js        ← all fill-ins
 app/                  ← one folder per page (Next.js App Router)
+app/globals.css       ← theme: colours, font, animations (change a colour once, every page follows)
 components/           ← header, footer, cards, screenshot frame, role tabs, guide search, bed map demo, reminder preview, bed calculator
 content/              ← feature, guide, FAQ and role text
-lib/                  ← icons (Lucide, inlined), **bold** formatter, SEO helper
+lib/                  ← icons (Lucide, inlined), **bold** formatter, SEO helper, shared Tailwind styles (styles.js)
 public/screenshots/   ← screenshot placeholders → replace with real ones
 scripts/              ← placeholder maker and site checker
 ```

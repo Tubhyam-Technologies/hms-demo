@@ -14,9 +14,9 @@ export function Md({ children }) {
     if (m) {
       const [, text, href] = m;
       return href.startsWith("/") ? (
-        <Link key={i} href={href}>{text}</Link>
+        <Link key={i} href={href} className="link">{text}</Link>
       ) : (
-        <a key={i} href={href} target="_blank" rel="noopener noreferrer">{text}</a>
+        <a key={i} href={href} className="link" target="_blank" rel="noopener noreferrer">{text}</a>
       );
     }
     return p;
