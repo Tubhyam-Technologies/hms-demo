@@ -17,6 +17,11 @@ export default function FeaturesPage() {
         lead="Everything Hostel Saathi does, grouped by the job it helps with. Tap a card to see how it works, step by step."
         crumbs={[{ label: "Features" }]}
       />
+      <nav className="jump" aria-label="Feature groups">
+        <ul className="container">
+          {FEATURE_GROUPS.map((g) => <li key={g.id}><a href={`#g-${g.id}`}>{g.name}</a></li>)}
+        </ul>
+      </nav>
       <div className="container section">
         {FEATURE_GROUPS.map((g) => {
           const items = g.id === "business" ? BUSINESS_CARDS : FEATURES.filter((f) => f.group === g.id);

@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Icon } from "@/lib/icons";
 import { pageMeta, waLink } from "@/lib/seo";
 import { PageHero, CtaBand } from "@/components/ui";
+import BedCalculator from "@/components/BedCalculator";
+import site from "@/site.config";
 
 export const metadata = pageMeta({
   title: "Pricing — pay only for occupied beds",
@@ -43,7 +45,17 @@ export default function PricingPage() {
         </div>
       </PageHero>
 
-      <section className="section" aria-labelledby="how-pay">
+      <section className="section" aria-labelledby="calc-h">
+        <div className="container">
+          <div className="section-head">
+            <h2 id="calc-h">How many beds will you pay for?</h2>
+            <p>Move the sliders to match your hostel.</p>
+          </div>
+          <BedCalculator whatsappNumber={site.whatsappNumber} />
+        </div>
+      </section>
+
+      <section className="section section-soft" aria-labelledby="how-pay">
         <div className="container">
           <div className="section-head">
             <h2 id="how-pay">How you pay</h2>
@@ -73,14 +85,6 @@ export default function PricingPage() {
               </p>
             </div>
           </div>
-          <div className="note note-blue">
-            <Icon name="calculator" />
-            <p>
-              <span className="note-title">Example</span>
-              Your hostel had 42 beds occupied for the first half of the month and 48 for the second half. The average
-              is 45, so you pay for 45 beds. A small PG with only 6 occupied beds pays for 10 — the minimum.
-            </p>
-          </div>
 
           <h3 className="mt-40">Pay for 3 months, 6 months or a year</h3>
           <div className="table-wrap">
@@ -99,7 +103,7 @@ export default function PricingPage() {
         </div>
       </section>
 
-      <section className="section section-soft" aria-labelledby="plans">
+      <section className="section" aria-labelledby="plans">
         <div className="container">
           <div className="section-head">
             <h2 id="plans">Three plans</h2>
@@ -130,7 +134,7 @@ export default function PricingPage() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="ends">
+      <section className="section section-soft" aria-labelledby="ends">
         <div className="container">
           <div className="section-head">
             <h2 id="ends">What happens when a plan ends</h2>

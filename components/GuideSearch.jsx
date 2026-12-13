@@ -6,12 +6,13 @@ import { Icon } from "@/lib/icons";
 // items: [{ slug, title, purpose, group, search }]  groups: [{ id, name }]
 export default function GuideSearch({ items, groups }) {
   const [q, setQ] = useState("");
+  const [role, setRole] = useState(null);
   const words = q.toLowerCase().trim().split(/\s+/).filter(Boolean);
 
   const shown = useMemo(
-    () => items.filter((it) => words.every((w) => it.search.includes(w))),
+    () => items.filter((it) => (!role || it.group === role) && words.every((w) => it.search.includes(w))),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [q, items]
+    [q, role, items]
   );
 
   return (
@@ -28,8 +29,14 @@ export default function GuideSearch({ items, groups }) {
           autoComplete="off"
         />
       </div>
+      <div className="chips" role="group" aria-label="Show guides for">
+        <button type="button" aria-pressed={!role} onClick={() => setRole(null)}>All</button>
+        {groups.map((g) => (
+          <button key={g.id} type="button" aria-pressed={role === g.id} onClick={() => setRole(role === g.id ? null : g.id)}>{g.name}</button>
+        ))}
+      </div>
       <p className="result-count" aria-live="polite">
-        {words.length ? `${shown.length} guide${shown.length === 1 ? "" : "s"} found` : `${items.length} guides`}
+        {words.length || role ? `${shown.length} guide${shown.length === 1 ? "" : "s"} found` : `${items.length} guides`}
       </p>
 
       <div className="mt-24">
@@ -57,7 +64,7 @@ export default function GuideSearch({ items, groups }) {
         })}
         {words.length > 0 && shown.length === 0 && (
           <div className="note note-blue">
-            <Icon name="message" />
+            <Icon name="search" />
             <p>
               No guide matches “{q}”. Try a simpler word, or <Link href="/contact/">ask us</Link> — we&apos;re happy to help.
             </p>

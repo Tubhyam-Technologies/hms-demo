@@ -1,4 +1,6 @@
+import "@fontsource-variable/baloo-2";
 import "./globals.css";
+import "./interactive.css";
 import site from "@/site.config";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";

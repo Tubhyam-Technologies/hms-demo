@@ -4,6 +4,8 @@ import { Icon } from "@/lib/icons";
 import { Md } from "@/lib/md";
 import { pageMeta } from "@/lib/seo";
 import { BedLegend, CtaBand, PageHero, Screenshot } from "@/components/ui";
+import BedDemo from "@/components/BedDemo";
+import ReminderDemo from "@/components/ReminderDemo";
 import { FEATURES, featureBySlug } from "@/content/features";
 import { guideBySlug } from "@/content/guides";
 
@@ -27,7 +29,12 @@ export default async function FeaturePage({ params }) {
 
   return (
     <>
-      <PageHero title={f.name} lead={f.short} crumbs={[{ label: "Features", href: "/features/" }, { label: f.name }]} />
+      <PageHero
+        title={f.name}
+        lead={f.short}
+        crumbs={[{ label: "Features", href: "/features/" }, { label: f.name }]}
+        visual={<Screenshot {...f.shots[0]} showCaption={false} priority />}
+      />
 
       <div className="container section">
         <div className="feature-layout">
@@ -36,6 +43,8 @@ export default async function FeaturePage({ params }) {
               <h2 id="what"><Icon name="bulb" /> What it does</h2>
               {f.what.map((p, i) => <p key={i}><Md>{p}</Md></p>)}
               {f.showBedLegend && <BedLegend />}
+              {f.slug === "bed-map" && <div className="mt-24"><h3>Try it: tap a bed</h3><BedDemo /></div>}
+              {f.slug === "dues-reminders" && <div className="mt-24"><h3>Try it: write a reminder</h3><ReminderDemo /></div>}
             </section>
 
             <section className="block" aria-labelledby="how">
@@ -65,12 +74,14 @@ export default async function FeaturePage({ params }) {
               </ul>
             </section>
 
-            <section className="block" aria-labelledby="screens">
-              <h2 id="screens"><Icon name="smartphone" /> Screens</h2>
-              <div className="shots">
-                {f.shots.map((s) => <Screenshot key={s.file} {...s} />)}
-              </div>
-            </section>
+            {f.shots.length > 1 && (
+              <section className="block" aria-labelledby="screens">
+                <h2 id="screens"><Icon name="smartphone" /> More screens</h2>
+                <div className="shots">
+                  {f.shots.slice(1).map((s) => <Screenshot key={s.file} {...s} />)}
+                </div>
+              </section>
+            )}
 
             <section className="block" aria-labelledby="who">
               <h2 id="who"><Icon name="users" /> Who can use it</h2>

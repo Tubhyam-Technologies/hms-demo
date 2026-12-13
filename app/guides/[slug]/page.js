@@ -4,6 +4,8 @@ import { Icon } from "@/lib/icons";
 import { Md } from "@/lib/md";
 import { pageMeta } from "@/lib/seo";
 import { PageHero } from "@/components/ui";
+import StepList from "@/components/StepList";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { GUIDE_GROUPS, GUIDES, guideBySlug } from "@/content/guides";
 import { featureBySlug } from "@/content/features";
 
@@ -43,9 +45,7 @@ export default async function GuidePage({ params }) {
       <div className="container narrow section">
         <section className="block" aria-labelledby="steps">
           <h2 id="steps">Steps</h2>
-          <ol className="num-steps">
-            {g.steps.map((s, i) => <li key={i}><Md>{s}</Md></li>)}
-          </ol>
+          <StepList steps={g.steps} />
         </section>
 
         <div className="note note-green">
@@ -75,7 +75,7 @@ export default async function GuidePage({ params }) {
         </section>
 
         <div className="note note-blue">
-          <Icon name="message" />
+          <WhatsAppIcon />
           <p>
             Still stuck? <Link href="/contact/">Contact us</Link> — we reply on WhatsApp.
           </p>

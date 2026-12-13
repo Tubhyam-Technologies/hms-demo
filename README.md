@@ -127,7 +127,7 @@ and, if you like, `public/favicon.svg`.
 ```
 site.config.js        ← all fill-ins
 app/                  ← one folder per page (Next.js App Router)
-components/           ← header, footer, cards, screenshot frame, role tabs, guide search, contact form
+components/           ← header, footer, cards, screenshot frame, role tabs, guide search, bed map demo, reminder preview, bed calculator
 content/              ← feature, guide, FAQ and role text
 lib/                  ← icons (Lucide, inlined), **bold** formatter, SEO helper
 public/screenshots/   ← screenshot placeholders → replace with real ones

@@ -2,12 +2,17 @@ import Link from "next/link";
 import { Icon } from "@/lib/icons";
 import { Md } from "@/lib/md";
 import { waLink } from "@/lib/seo";
+import { BED_STATUSES } from "@/content/bedStatuses";
+import { WhatsAppIcon } from "./WhatsAppIcon";
+
+export { Screenshot } from "./Screenshot";
 
 /** Page heading band with breadcrumbs */
-export function PageHero({ title, lead, crumbs = [], children }) {
+export function PageHero({ title, lead, crumbs = [], visual, children }) {
   return (
     <section className="page-hero">
-      <div className="container">
+      <div className={`container${visual ? " page-hero-split" : ""}`}>
+        <div>
         {crumbs.length > 0 && (
           <nav aria-label="Breadcrumb" className="crumbs">
             <ol>
@@ -21,35 +26,10 @@ export function PageHero({ title, lead, crumbs = [], children }) {
         <h1>{title}</h1>
         {lead && <p className="lead"><Md>{lead}</Md></p>}
         {children}
+        </div>
+        {visual}
       </div>
     </section>
-  );
-}
-
-/**
- * Screenshot placeholder: a grey phone or laptop frame with a caption.
- * The image file lives in /public/screenshots/<file>. Replace the PNG with the real screenshot.
- */
-export function Screenshot({ file, caption, frame = "phone", priority = false }) {
-  const isPhone = frame === "phone";
-  return (
-    <figure className={`shot shot-${frame}`}>
-      <div className="shot-frame">
-        <div className="shot-screen">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={`/screenshots/${file}`}
-            alt={`Screenshot: ${caption}`}
-            width={isPhone ? 360 : 1280}
-            height={isPhone ? 780 : 800}
-            loading={priority ? "eager" : "lazy"}
-            decoding="async"
-          />
-        </div>
-        {!isPhone && <div className="shot-base" aria-hidden="true" />}
-      </div>
-      <figcaption>Screenshot: {caption}</figcaption>
-    </figure>
   );
 }
 
@@ -82,9 +62,9 @@ export function CtaBand({ title = "14-day free trial with all features", text = 
           <p>{text}</p>
         </div>
         <div className="cta-actions">
-          <Link className="btn btn-accent btn-lg" href="/contact/">Book a demo</Link>
-          <a className="btn btn-ghost-light btn-lg" href={waLink("Hi, I want to know more about Hostel Saathi.")} target="_blank" rel="noopener noreferrer">
-            <Icon name="message" className="icon icon-sm" /> WhatsApp us
+          <Link className="btn btn-primary btn-lg" href="/contact/">Book a free demo</Link>
+          <a className="btn btn-wa btn-lg" href={waLink("Hi, I want to know more about Hostel Saathi.")} target="_blank" rel="noopener noreferrer">
+            <WhatsAppIcon className="icon icon-sm" /> WhatsApp us
           </a>
         </div>
       </div>
@@ -92,14 +72,6 @@ export function CtaBand({ title = "14-day free trial with all features", text = 
   );
 }
 
-export const BED_STATUSES = [
-  { key: "vacant", label: "Vacant", icon: "bed", note: "Free to give" },
-  { key: "occupied", label: "Occupied", icon: "user", note: "A student is staying" },
-  { key: "reserved", label: "Reserved", icon: "clock", note: "Booked for a future date" },
-  { key: "leaving", label: "Leaving soon", icon: "logout", note: "Student has given notice" },
-  { key: "maintenance", label: "Under maintenance", icon: "wrench", note: "Being repaired" },
-  { key: "blocked", label: "Blocked", icon: "ban", note: "Kept aside, not for use" },
-];
 
 export function BedLegend() {
   return (
@@ -117,7 +89,7 @@ export function BedLegend() {
   );
 }
 
-export function WhatsAppFloat({ number }) {
+export function WhatsAppFloat() {
   return (
     <a
       className="wa-float"
@@ -126,7 +98,7 @@ export function WhatsAppFloat({ number }) {
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"
     >
-      <Icon name="message" />
+      <WhatsAppIcon />
     </a>
   );
 }

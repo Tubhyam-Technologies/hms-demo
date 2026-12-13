@@ -3,6 +3,7 @@ import site from "@/site.config";
 import { Icon } from "@/lib/icons";
 import { waLink } from "@/lib/seo";
 import { Logo } from "./Logo";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -43,7 +44,7 @@ export default function Footer() {
               <span>Phone: <a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a></span>
             </li>
             <li>
-              <Icon name="message" className="icon icon-sm" />
+              <WhatsAppIcon className="icon icon-sm" />
               <span>WhatsApp: <a href={waLink()} target="_blank" rel="noopener noreferrer">{site.phoneDisplay}</a></span>
             </li>
             <li>

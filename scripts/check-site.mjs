@@ -1,7 +1,7 @@
 // Checks the built site in /out:
 //  • every internal link, image and #anchor points to something that exists
 //  • every page has a <title>, a meta description (unique), Open Graph tags and exactly one <h1>
-//  • every <img> has alt text
+//  • every visible <img> has alt text
 //  • with --overflow: opens each page in headless Chrome/Edge at 360 px wide and fails if it scrolls sideways
 // Usage: npm run build && npm run check            (or: node scripts/check-site.mjs --overflow)
 import fs from "node:fs";
@@ -46,7 +46,7 @@ for (const [url, html] of pages) {
   if (!/rel="canonical"/.test(html)) errors.push(`${url}: missing canonical`);
   const h1 = (html.match(/<h1[\s>]/g) || []).length;
   if (h1 !== 1) errors.push(`${url}: has ${h1} <h1>`);
-  for (const m of html.matchAll(/<img\b[^>]*>/g)) if (!/\balt="[^"]+"/.test(m[0])) errors.push(`${url}: <img> without alt: ${m[0].slice(0, 80)}`);
+  for (const m of html.matchAll(/<img\b[^>]*>/g)) if (!/\balt="[^"]+"/.test(m[0]) && !/aria-hidden="true"/.test(m[0])) errors.push(`${url}: <img> without alt: ${m[0].slice(0, 80)}`);
 
   for (const m of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
     const link = m[1].replace(/&amp;/g, "&");
@@ -119,7 +119,7 @@ if (process.argv.includes("--overflow")) {
       await new Promise((r) => setTimeout(r, 150));
       const r = await send("Runtime.evaluate", {
         returnByValue: true,
-        expression: `(() => { const w = document.documentElement.clientWidth; const bad = [...document.querySelectorAll('body *')].filter(el => { const b = el.getBoundingClientRect(); return b.width && b.right > w + 1 && !(el.parentElement && el.parentElement.closest('.table-wrap,.tabs,.drawer')); }).slice(0,3).map(el => el.tagName + '.' + el.className); return { sw: document.documentElement.scrollWidth, w, bad, small: [...document.querySelectorAll('a,button,input,summary,textarea')].filter(el => { const b = el.getBoundingClientRect(); return b.width && b.height && b.height < 24 && !el.closest('p,li:not(.guide-item),td,figcaption,.crumbs,.footer-contact,.contact-lines'); }).slice(0,3).map(el => el.outerHTML.slice(0,90)) }; })()`,
+        expression: `(() => { const w = document.documentElement.clientWidth; const bad = [...document.querySelectorAll('body *')].filter(el => { const b = el.getBoundingClientRect(); return b.width && b.right > w + 1 && !(el.parentElement && el.parentElement.closest('.table-wrap,.tabs,.drawer,.jump')); }).slice(0,3).map(el => el.tagName + '.' + el.className); return { sw: document.documentElement.scrollWidth, w, bad, small: [...document.querySelectorAll('a,button,input,summary,textarea')].filter(el => { const b = el.getBoundingClientRect(); return b.width && b.height && b.height < 24 && !el.closest('p,li:not(.guide-item),td,figcaption,.crumbs,.footer-contact,.contact-lines'); }).slice(0,3).map(el => el.outerHTML.slice(0,90)) }; })()`,
       });
       const v = r.result.result.value;
       if (v.sw > v.w || v.bad.length) errors.push(`${url}: sideways scroll at 360px (scrollWidth ${v.sw} > ${v.w}) ${v.bad.join(", ")}`);
