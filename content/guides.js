@@ -19,7 +19,7 @@ export const GUIDES = [
     feature: "students",
     purpose: "Give a vacant bed to a new or returning student, and take their deposit and ID proof.",
     steps: [
-      "Open **Bed map** and tap a vacant (green) bed, then tap **Check in**. Or go to **Students → Check in** and pick the bed.",
+      "Open **Bed map** and tap a vacant bed, then tap **Check in**. Or go to **Students → Check in** and pick the bed.",
       "Type the student's mobile number. If they stayed before, pick their name. If not, tap **New student** and fill in the name and details.",
       "Check the **Rent** (it comes from the bed) and the **Check-in date**.",
       "Enter the **Deposit** received. A part deposit is fine; the rest shows as due.",

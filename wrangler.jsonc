@@ -1,0 +1,12 @@
+{
+  // Cloudflare: serve the static site in /out as plain files (no server code).
+  // Without this file Cloudflare detects Next.js and tries its OpenNext server build, which fails
+  // because this site is a static export.
+  "name": "hms-demo", // must match the project name in the Cloudflare dashboard
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

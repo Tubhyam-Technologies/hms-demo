@@ -75,7 +75,7 @@ export const FEATURES = [
     shots: [
       { file: "bed-map.png", caption: "Bed map with colours and filters", frame: "laptop" },
       { file: "add-rooms.png", caption: "Add many rooms at once (101 to 110)", frame: "phone" },
-      { file: "beds-free-soon.png", caption: "Beds getting free soon — next 7 / 15 / 30 days", frame: "phone" },
+      { file: "beds-free-soon.png", caption: "Beds getting free soon, above the bed map", frame: "phone" },
     ],
     roles: [
       { role: "Owner / Partner", can: "Everything, in every hostel." },
@@ -136,8 +136,8 @@ export const FEATURES = [
       "A returning student keeps one record with their full stay history.",
     ],
     shots: [
-      { file: "check-in.png", caption: "Check-in form with rent, deposit and ID proof", frame: "phone" },
-      { file: "student-profile.png", caption: "Student page: bills, payments and deposit ledger", frame: "laptop" },
+      { file: "check-in.png", caption: "Check-in form for a new student", frame: "phone" },
+      { file: "student-profile.png", caption: "Student page: stay, rent and deposit ledger", frame: "laptop" },
       { file: "check-out.png", caption: "Check out: deposit refund and bed status", frame: "phone" },
     ],
     roles: [
@@ -205,8 +205,8 @@ export const FEATURES = [
     ],
     shots: [
       { file: "generate-bills.png", caption: "Generate bills for the month", frame: "laptop" },
-      { file: "bill-pdf.png", caption: "Bill PDF with the hostel's UPI QR", frame: "phone" },
-      { file: "electricity-settings.png", caption: "Electricity settings for a hostel", frame: "phone" },
+      { file: "bill-pdf.png", caption: "Issued bill with number, PDF and share buttons", frame: "phone" },
+      { file: "electricity-settings.png", caption: "Hostel settings: late fee, electricity and UPI ID", frame: "phone" },
     ],
     roles: [
       { role: "Owner / Partner", can: "Everything, including bill and late-fee settings." },
@@ -266,8 +266,7 @@ export const FEATURES = [
     ],
     shots: [
       { file: "record-payment.png", caption: "Record a payment", frame: "phone" },
-      { file: "receipt.png", caption: "Receipt PDF with number", frame: "phone" },
-      { file: "upi-confirm.png", caption: "UPI payments to check: Confirm or Reject", frame: "laptop" },
+      { file: "upi-confirm.png", caption: "Payments page with UPI payments sent by students to check", frame: "laptop" },
     ],
     roles: [
       { role: "Owner / Partner", can: "Everything." },
@@ -442,9 +441,9 @@ export const FEATURES = [
       "Bill reading is part of the Pro plan (and the free trial).",
     ],
     shots: [
-      { file: "add-expense-photo.png", caption: "Add expense with a bill photo", frame: "phone" },
-      { file: "bill-reading.png", caption: "Bill reading: filled boxes marked \"check it\"", frame: "phone" },
-      { file: "expense-approvals.png", caption: "Expenses to approve", frame: "laptop" },
+      { file: "add-expense-photo.png", caption: "Add expense: bill photo, amount and type", frame: "phone" },
+      { file: "bill-reading.png", caption: "A saved expense with bill number and approval", frame: "phone" },
+      { file: "expense-approvals.png", caption: "Expenses list with approval status", frame: "laptop" },
     ],
     roles: [
       { role: "Owner / Partner", can: "Everything; approves any amount." },
@@ -511,7 +510,7 @@ export const FEATURES = [
     ],
     shots: [
       { file: "milk-month-grid.png", caption: "Milk month grid that works like Excel", frame: "laptop" },
-      { file: "utility-bills.png", caption: "Utility bills with due alerts", frame: "phone" },
+      { file: "utility-bills.png", caption: "Add an electricity, water, internet or gas connection", frame: "phone" },
       { file: "purchases-register.png", caption: "Purchases register with average and last rate", frame: "laptop" },
     ],
     roles: [
@@ -565,8 +564,8 @@ export const FEATURES = [
       "The app shows cost per bed and cost per occupied bed.",
     ],
     shots: [
-      { file: "building-agreement.png", caption: "Building agreement for a hostel", frame: "laptop" },
-      { file: "post-rent.png", caption: "Post rent for the month", frame: "phone" },
+      { file: "building-agreement.png", caption: "Add the building agreement", frame: "laptop" },
+      { file: "post-rent.png", caption: "Building & rent: this month's costs", frame: "phone" },
     ],
     roles: [{ role: "Owner / Partner", can: "Everything. Nobody else can see this section." }],
     related: ["reports", "expenses", "dashboard"],
@@ -618,8 +617,8 @@ export const FEATURES = [
       "The timeline records every change and who made it.",
     ],
     shots: [
-      { file: "ticket-new.png", caption: "New maintenance ticket with photos", frame: "phone" },
-      { file: "ticket-timeline.png", caption: "Ticket timeline", frame: "phone" },
+      { file: "ticket-new.png", caption: "Raise a maintenance ticket", frame: "phone" },
+      { file: "ticket-timeline.png", caption: "Ticket page: start work, mark fixed, add notes", frame: "phone" },
     ],
     roles: [
       { role: "Owner / Partner", can: "Everything." },
@@ -684,7 +683,7 @@ export const FEATURES = [
     ],
     shots: [
       { file: "attendance-mark.png", caption: "Mark attendance with one tap per person", frame: "phone" },
-      { file: "salary-run.png", caption: "Salary run for the month", frame: "laptop" },
+      { file: "salary-run.png", caption: "Staff salary: make the month's salary list", frame: "laptop" },
       { file: "leave-replacement.png", caption: "Leave with a replacement worker", frame: "phone" },
     ],
     roles: [
@@ -741,9 +740,9 @@ export const FEATURES = [
       "Old menus are kept, so you can see what was served on any date.",
     ],
     shots: [
-      { file: "weekly-menu.png", caption: "Weekly menu grid", frame: "laptop" },
-      { file: "tiffin-sheet.png", caption: "Daily tiffin sheet with − / +", frame: "phone" },
-      { file: "tiffin-bills.png", caption: "Tiffin bills for the month", frame: "phone" },
+      { file: "weekly-menu.png", caption: "Weekly menu: choose dishes for each meal", frame: "laptop" },
+      { file: "tiffin-sheet.png", caption: "Tiffin customers: today's tiffins and monthly bills", frame: "phone" },
+      { file: "tiffin-bills.png", caption: "Add a tiffin customer", frame: "phone" },
     ],
     roles: [
       { role: "Owner / Partner", can: "Everything." },
@@ -803,7 +802,7 @@ export const FEATURES = [
       "P&L, business numbers and month close are part of the Pro plan (and the free trial).",
     ],
     shots: [
-      { file: "profit-loss.png", caption: "Profit & loss compared with last year", frame: "laptop" },
+      { file: "profit-loss.png", caption: "Profit & loss, month by month", frame: "laptop" },
       { file: "business-numbers.png", caption: "Business numbers: occupancy and collection", frame: "laptop" },
       { file: "month-close.png", caption: "Month close", frame: "phone" },
     ],
@@ -840,7 +839,7 @@ export const FEATURES = [
       "Each alert is shown only to people with that right. A caretaker doesn't see expenses to approve.",
     ],
     shots: [
-      { file: "dashboard.png", caption: "Dashboard with a card per hostel and to-do list", frame: "laptop" },
+      { file: "dashboard.png", caption: "Dashboard with to-do list and this month's money", frame: "laptop" },
       { file: "notifications.png", caption: "Bell notifications", frame: "phone" },
     ],
     roles: [{ role: "Everyone who signs in", can: "Sees only their own hostels and the to-dos they have rights for." }],

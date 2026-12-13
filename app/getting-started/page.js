@@ -18,7 +18,7 @@ const STEPS = [
       "After your demo, we create your business account and send you the sign-in details.",
       "Your 14-day free trial with all features starts here.",
     ],
-    shot: { file: "gs-welcome.png", caption: "Welcome message with your sign-in details", frame: "phone" },
+    shot: { file: "gs-welcome.png", caption: "Sign-in page: use the details we send you", frame: "phone" },
   },
   {
     title: "Sign in and choose your language",
@@ -27,7 +27,7 @@ const STEPS = [
       "Sign in with **email and password**, or with your **mobile number and OTP**.",
       "Choose **English** or **हिंदी**. You can change it later in **My profile**.",
     ],
-    shot: { file: "gs-sign-in.png", caption: "Sign in with email or mobile OTP", frame: "phone" },
+    shot: { file: "gs-sign-in.png", caption: "Sign in with mobile OTP, in Hindi", frame: "phone" },
   },
   {
     title: "Set up your business: add your hostel",
@@ -73,7 +73,7 @@ const STEPS = [
       "Check a few drafts, then tap **Issue all** and send them on WhatsApp.",
       "That's it — dues, reminders and reports now run from here.",
     ],
-    shot: { file: "gs-first-bills.png", caption: "Your first month's bills", frame: "laptop" },
+    shot: { file: "gs-first-bills.png", caption: "A draft bill, ready to check and issue", frame: "laptop" },
   },
 ];
 

@@ -93,9 +93,9 @@ export function CtaBand({ title = "14-day free trial with all features", text = 
 }
 
 export const BED_STATUSES = [
-  { key: "vacant", label: "Vacant", icon: "check", note: "Free to give" },
+  { key: "vacant", label: "Vacant", icon: "bed", note: "Free to give" },
   { key: "occupied", label: "Occupied", icon: "user", note: "A student is staying" },
-  { key: "reserved", label: "Reserved", icon: "calendar", note: "Booked for a future date" },
+  { key: "reserved", label: "Reserved", icon: "clock", note: "Booked for a future date" },
   { key: "leaving", label: "Leaving soon", icon: "logout", note: "Student has given notice" },
   { key: "maintenance", label: "Under maintenance", icon: "wrench", note: "Being repaired" },
   { key: "blocked", label: "Blocked", icon: "ban", note: "Kept aside, not for use" },
