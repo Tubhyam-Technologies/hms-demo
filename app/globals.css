@@ -11,11 +11,11 @@
   --color-line: #dde3f6;
   --color-ink: #0d1536;          /* headings and strong text */
   --color-body: #465174;         /* normal text */
-  --color-night: #0b1338;        /* dark panels */
-  --color-night-2: #18235c;      /* building wall on dark panels */
-  --color-night-text: #bcc8f2;
-  --color-lamp: #ffb224;         /* lit windows and main buttons, always with ink text */
-  --color-lamp-deep: #ffa200;
+  --color-night: #2446e8;        /* blue panels with white text: page tops, sign-up band, Pro plan */
+  --color-night-2: #1833b8;      /* building wall on blue panels */
+  --color-night-text: #e2e8ff;
+  --color-lamp: #ffd046;         /* lit windows and main buttons, always with ink text */
+  --color-lamp-deep: #ffc21a;
   --color-wa: #0c7a43;
   --color-good: #14713a;
 

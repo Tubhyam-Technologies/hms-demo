@@ -30,9 +30,9 @@ export default function HeroPhone() {
         type="button"
         aria-label={`App screen: ${SCREENS[active].label}. Show the next screen`}
         onClick={() => { setActive((active + 1) % SCREENS.length); setAuto(false); }}
-        className="block w-full shrink-0 animate-pop rounded-[1.5rem] bg-[#05081c] p-1.5 shadow-[0_40px_70px_-20px_rgb(0_0_0/.8)] ring-1 ring-white/20 [animation-delay:.2s] sm:rounded-[2.2rem] sm:p-2.5 lg:w-[296px] lg:rounded-[2.4rem]"
+        className="mx-auto block w-[64%] max-w-[270px] shrink-0 animate-pop rounded-[2.2rem] bg-ink p-2 shadow-[0_24px_60px_-12px_rgb(8_16_70/.75)] ring-1 ring-white/20 [animation-delay:.2s] sm:w-full sm:max-w-none sm:p-2.5 lg:w-[296px] lg:rounded-[2.4rem]"
       >
-        <span className="relative block aspect-[360/780] overflow-hidden rounded-[1.2rem] bg-white sm:rounded-[1.7rem] lg:rounded-[1.8rem]">
+        <span className="relative block aspect-[360/780] overflow-hidden rounded-[1.75rem] bg-white lg:rounded-[1.8rem]">
           {SCREENS.map((s, i) => (
             // eslint-disable-next-line @next/next/no-img-element
             <img

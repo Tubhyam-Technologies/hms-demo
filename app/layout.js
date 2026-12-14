@@ -18,7 +18,7 @@ export const metadata = {
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#ffffff",
+  themeColor: "#2446e8",
 };
 
 export default function RootLayout({ children }) {
@@ -28,7 +28,7 @@ export default function RootLayout({ children }) {
       <body>
         <ScrollToTop />
         <Header />
-        <main id="main" tabIndex={-1} className="pt-1">
+        <main id="main" tabIndex={-1} className="lg:pt-1">
           {children}
         </main>
         <Footer />

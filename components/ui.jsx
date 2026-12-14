@@ -12,16 +12,16 @@ export { Screenshot } from "./Screenshot";
 /** Top of every inner page. Without a `visual` it shows the hostel building. */
 export function PageHero({ title, lead, crumbs = [], visual, children }) {
   return (
-    <section className={`${panel} bg-mist`}>
+    <section className={`${panel} on-dark bg-night text-night-text`}>
       <div className={`${wrap} grid items-center gap-x-12 md:grid-cols-[1.25fr_1fr]`}>
-        <div className="min-w-0 py-10 md:py-20">
+        <div className="min-w-0 pt-7 pb-10 md:py-20">
           {crumbs.length > 0 && (
             <nav aria-label="Breadcrumb" className="mb-5">
               <ol className="flex flex-wrap items-baseline gap-x-2 text-base">
                 {[{ label: "Home", href: "/" }, ...crumbs].map((c, i) => (
-                  <li key={c.label} className={i ? "before:mr-2 before:text-body/50 before:content-['/']" : ""}>
+                  <li key={c.label} className={i ? "before:mr-2 before:text-white/60 before:content-['/']" : ""}>
                     {c.href ? (
-                      <Link className="inline-block py-1 underline decoration-body/30 underline-offset-4 hover:text-brand" href={c.href}>{c.label}</Link>
+                      <Link className="inline-block py-1 underline decoration-white/40 underline-offset-4 hover:text-white" href={c.href}>{c.label}</Link>
                     ) : (
                       <span aria-current="page">{c.label}</span>
                     )}
@@ -30,8 +30,8 @@ export function PageHero({ title, lead, crumbs = [], visual, children }) {
               </ol>
             </nav>
           )}
-          <h1 className="h-page">{title}</h1>
-          {lead && <p className={`${leadCls} mt-5 max-w-[36em]`}><Md>{lead}</Md></p>}
+          <h1 className="h-page text-white">{title}</h1>
+          {lead && <p className={`${leadCls} mt-4 max-w-[36em] md:mt-5 [&_strong]:text-white`}><Md>{lead}</Md></p>}
           {children}
         </div>
         {visual ? (
@@ -142,7 +142,7 @@ export function CtaBand({ title = "14-day free trial with all features", text = 
             </a>
           </div>
         </div>
-        <Facade night lit={94} />
+        <Facade lit={94} />
       </div>
     </section>
   );

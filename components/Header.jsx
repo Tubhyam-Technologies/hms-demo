@@ -16,7 +16,7 @@ export const NAV = [
   { href: "/faq/", label: "FAQ" },
 ];
 
-const iconBtn = "grid size-12 place-items-center rounded-xl bg-mist text-ink transition hover:bg-brand-soft active:scale-95";
+const iconBtn = "grid size-12 place-items-center rounded-xl transition active:scale-95";
 
 export default function Header() {
   const pathname = usePathname() || "/";
@@ -64,9 +64,9 @@ export default function Header() {
   return (
     <>
       <a className="absolute -top-20 left-2 z-[60] rounded-xl bg-brand px-4 py-3 text-white focus:top-2" href="#main">Skip to content</a>
-      <header className="header-line sticky top-0 z-50 bg-white/90 backdrop-blur-lg">
-        <div className={`${wrap} flex min-h-19 items-center gap-6`}>
-          <Logo />
+      <header className="lg:header-line sticky top-0 z-50 bg-brand lg:bg-white/90 lg:backdrop-blur-lg">
+        <div className={`${wrap} flex min-h-16 items-center gap-6 lg:min-h-19`}>
+          <Logo onBlue />
           <nav className="mx-auto hidden lg:block" aria-label="Main">
             <ul className="flex gap-1">
               {NAV.map((n) => (
@@ -86,8 +86,8 @@ export default function Header() {
             <a className="hidden min-h-11 items-center gap-2 px-3 font-medium text-ink transition hover:text-brand xl:inline-flex" href={`tel:${site.phoneTel}`}>
               <Icon name="phone" className="size-5 text-brand" /> {site.phoneDisplay}
             </a>
-            <span className="hidden min-[430px]:block"><Link className={btn("lamp", "sm")} href="/contact/">Book a demo</Link></span>
-            <button ref={btnRef} type="button" className={`${iconBtn} lg:hidden`} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(true)}>
+            <span className="hidden sm:block"><Link className={btn("lamp", "sm")} href="/contact/">Book a demo</Link></span>
+            <button ref={btnRef} type="button" className={`${iconBtn} -mr-1.5 bg-white/15 text-white hover:bg-white/25 lg:hidden`} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(true)}>
               <Icon name="menu" />
               <span className="sr-only">Open menu</span>
             </button>
@@ -97,14 +97,14 @@ export default function Header() {
 
       {open && (
         <div className="fixed inset-0 z-[55]" id="mobile-menu">
-          <div className="absolute inset-0 animate-fade bg-night/60 backdrop-blur-sm" onClick={() => setOpen(false)} />
+          <div className="absolute inset-0 animate-fade bg-ink/60 backdrop-blur-sm" onClick={() => setOpen(false)} />
           <div
             className="absolute inset-y-0 right-0 flex w-[min(90vw,380px)] animate-drawer flex-col overflow-y-auto rounded-l-panel bg-white px-6 pt-3.5 pb-6"
             role="dialog" aria-modal="true" aria-label="Menu" ref={panelRef}
           >
             <div className="flex items-center justify-between">
               <Logo />
-              <button type="button" className={iconBtn} onClick={() => setOpen(false)}>
+              <button type="button" className={`${iconBtn} bg-mist text-ink hover:bg-brand-soft`} onClick={() => setOpen(false)}>
                 <Icon name="x" />
                 <span className="sr-only">Close menu</span>
               </button>
