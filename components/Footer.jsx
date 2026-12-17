@@ -41,7 +41,7 @@ export default function Footer() {
       <div className={`${wrap} mt-12`}>
         <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-1 border-t border-white/10 pt-6 text-sm md:pr-24">
           <p>© {new Date().getFullYear()} {site.companyName}. All rights reserved.</p>
-          <a className={item} href={site.companySite}><Icon name="arrowLeft" className="size-4.5" /> Back to {site.companyName}</a>
+          {site.companySite && <a className={item} href={site.companySite}><Icon name="arrowLeft" className="size-4.5" /> Back to {site.companyName}</a>}
         </div>
       </div>
     </footer>

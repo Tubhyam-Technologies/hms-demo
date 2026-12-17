@@ -126,9 +126,11 @@ export default function Header() {
             <div className="mt-auto grid gap-2.5">
               <Link className={btn("primary", "lg")} href="/contact/" onClick={() => setOpen(false)}>Book a free demo</Link>
               <a className={btn("outline", "lg")} href={`tel:${site.phoneTel}`}><Icon name="phone" className="size-5" /> {site.phoneDisplay}</a>
-              <a className="mt-1 inline-flex min-h-11 items-center gap-2 text-[.95rem]" href={site.companySite}>
-                <Icon name="arrowLeft" className="size-4.5" /> Back to {site.companyName}
-              </a>
+              {site.companySite && (
+                <a className="mt-1 inline-flex min-h-11 items-center gap-2 text-[.95rem]" href={site.companySite}>
+                  <Icon name="arrowLeft" className="size-4.5" /> Back to {site.companyName}
+                </a>
+              )}
             </div>
           </div>
         </div>

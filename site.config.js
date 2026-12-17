@@ -7,10 +7,10 @@ const site = {
   productName: "Hostel Saathi",
 
   // Your company (shown in "← COMPANY" link, footer and ©)
-  companyName: "COMPANY NAME",
+  companyName: "Tubhyam Technologies",
 
-  // "Back to company site" link
-  companySite: "https://company-site.com",
+  // "Back to company site" link. Leave "" to hide the link.
+  companySite: "",
 
   // Contact details
   phoneDisplay: "+91 95164 67095", // shown as text
