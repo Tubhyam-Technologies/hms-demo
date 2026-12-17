@@ -18,7 +18,7 @@ export default function FeaturesPage() {
         lead="Everything Hostel Saathi does, grouped by the job it helps with. Tap one to see how it works, step by step."
         crumbs={[{ label: "Features" }]}
       />
-      <nav aria-label="Feature groups" className="sticky top-19 z-30 bg-white/90 backdrop-blur-lg">
+      <nav aria-label="Feature groups" className="sticky top-16 z-30 border-b border-line bg-white/90 backdrop-blur-lg">
         <div data-clip className="overflow-x-auto [scrollbar-width:none]">
           <ul className={`${wrap} flex w-max gap-2 py-3 xl:w-full`}>
             {FEATURE_GROUPS.map((g) => <li key={g.id}><a className={chip} href={`#g-${g.id}`}>{g.name}</a></li>)}

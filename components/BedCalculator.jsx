@@ -18,7 +18,7 @@ export default function BedCalculator({ whatsappNumber }) {
   const per = PERIODS[p];
   const msg = `Hi, please share the Hostel Saathi price. My hostel has ${beds} beds and about ${occupied} are occupied. I want to pay for ${per.m}.`;
   return (
-    <div className="rise grid overflow-hidden rounded-panel bg-mist md:grid-cols-[1.15fr_1fr]">
+    <div className="rise grid overflow-hidden rounded-card border border-line bg-white shadow-[0_20px_50px_-30px_rgb(15_23_42/.3)] md:grid-cols-[1.15fr_1fr]">
       <div className="grid content-center gap-6 p-6 md:p-12">
         <div>
           <label htmlFor="c-beds" className="block text-xl font-semibold text-ink">Beds in your hostel: <output htmlFor="c-beds" className="text-brand tabular-nums">{beds}</output></label>
@@ -34,7 +34,7 @@ export default function BedCalculator({ whatsappNumber }) {
           ))}
         </div>
       </div>
-      <div className="on-dark bg-brand p-6 text-white md:p-12" aria-live="polite">
+      <div className="on-dark bg-brand bg-[radial-gradient(70%_80%_at_100%_0%,rgb(56_189_248/.4),transparent_60%)] p-6 text-white md:p-12" aria-live="polite">
         <p className="text-lg">You pay for</p>
         <p className="mt-1 text-[clamp(5rem,14vw,8.5rem)] leading-[.95] font-bold tracking-tighter tabular-nums">{pay}</p>
         <p className="text-2xl font-semibold">beds a month</p>
@@ -46,7 +46,7 @@ export default function BedCalculator({ whatsappNumber }) {
               : "Every bed is full. Well done!"}{" "}
           {per.off ? `Paying for ${per.m} gives you ${per.off}% off.` : "Pay for 6 months to get 10% off."}
         </p>
-        <a className={btn("lamp")} href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`} target="_blank" rel="noopener noreferrer">
+        <a className={btn("white")} href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`} target="_blank" rel="noopener noreferrer">
           <WhatsAppIcon className="size-5" /> Ask the price for {pay} beds
         </a>
       </div>

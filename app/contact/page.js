@@ -26,7 +26,7 @@ const NEXT = [
 ];
 
 export default function ContactPage() {
-  const big = "text-xl font-semibold min-[400px]:text-2xl tracking-tight text-ink underline decoration-brand/30 decoration-2 underline-offset-4 transition hover:text-brand hover:decoration-brand [overflow-wrap:anywhere] md:text-[1.7rem]";
+  const big = "text-lg font-semibold min-[400px]:text-2xl tracking-tight text-ink underline decoration-brand/30 decoration-2 underline-offset-4 transition hover:text-brand hover:decoration-brand [overflow-wrap:anywhere] md:text-[1.7rem]";
   return (
     <>
       <PageHero
@@ -35,7 +35,7 @@ export default function ContactPage() {
         crumbs={[{ label: "Book a demo" }]}
       />
       <div className={`${wrap} grid gap-12 py-12 md:py-20 lg:grid-cols-[1.35fr_1fr] lg:gap-20`}>
-        <section className="rounded-panel bg-[#dcf8e4] p-6 text-[#1c4a2d] md:p-12" aria-labelledby="wa-h">
+        <section className="rounded-card border border-green-200 bg-[#e9fbee] p-6 text-[#1c4a2d] md:p-12" aria-labelledby="wa-h">
           <WhatsAppIcon className="size-16 text-[#1faf54]" />
           <h2 id="wa-h" className="h-section mt-5">Chat on WhatsApp</h2>
           <p className="mt-3 mb-7 max-w-[30em] text-lg">Choose what you want to ask. WhatsApp opens with the message ready, and you tap send.</p>
@@ -54,13 +54,13 @@ export default function ContactPage() {
           <section aria-labelledby="call-h">
             <Icon name="phone" className="size-8 text-brand" />
             <h2 id="call-h" className="mt-3 mb-1 text-lg font-medium text-body">Call us</h2>
-            <div className="flex items-center justify-between gap-3 sm:block"><p className="min-w-0 sm:mb-4"><a className={big} href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a></p>
+            <div className="flex flex-wrap items-center justify-between gap-3 sm:block"><p className="min-w-0 sm:mb-4"><a className={big} href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a></p>
             <CopyButton value={site.phoneTel} what="phone number" /></div>
           </section>
           <section aria-labelledby="mail-h">
             <Icon name="mail" className="size-8 text-brand" />
             <h2 id="mail-h" className="mt-3 mb-1 text-lg font-medium text-body">Email us</h2>
-            <div className="flex items-center justify-between gap-3 sm:block"><p className="min-w-0 sm:mb-4"><a className={big} href={`mailto:${site.email}?subject=${encodeURIComponent("Hostel Saathi demo")}`}>{site.email}</a></p>
+            <div className="flex flex-wrap items-center justify-between gap-3 sm:block"><p className="min-w-0 sm:mb-4"><a className={big} href={`mailto:${site.email}?subject=${encodeURIComponent("Hostel Saathi demo")}`}>{site.email}</a></p>
             <CopyButton value={site.email} what="email address" /></div>
           </section>
         </div>

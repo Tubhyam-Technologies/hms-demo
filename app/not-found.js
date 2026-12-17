@@ -13,9 +13,9 @@ export default function NotFound() {
     <>
       <PageHero title="Page not found" lead="Sorry, we couldn't find that page.">
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link className={btn("lamp", "lg")} href="/">Go to home</Link>
-          <Link className={btn("soft", "lg")} href="/guides/">Browse guides</Link>
-          <Link className={btn("soft", "lg")} href="/features/">See features</Link>
+          <Link className={btn("primary", "lg")} href="/">Go to home</Link>
+          <Link className={btn("outline", "lg")} href="/guides/">Browse guides</Link>
+          <Link className={btn("outline", "lg")} href="/features/">See features</Link>
         </div>
       </PageHero>
     </>

@@ -17,13 +17,13 @@ export function Screenshot({ file, caption, frame = "phone", priority = false, s
         type="button" onClick={() => dialog.current.showModal()} aria-label={`See larger: ${caption}`}
         className={`group relative block w-full cursor-zoom-in transition-transform duration-500 ease-out-soft hover:-translate-y-1.5 ${isPhone ? (small ? "max-w-[210px]" : "max-w-[250px]") : "max-w-[820px]"}`}
       >
-        <span className={`block bg-ink shadow-[0_30px_50px_-26px_rgb(13_21_54/.65)] ${isPhone ? "rounded-[2.2rem] p-2" : "rounded-2xl p-2"}`}>
+        <span className={`block bg-slate-900 shadow-[0_30px_60px_-28px_rgb(15_23_42/.6)] ${isPhone ? "rounded-[2.2rem] p-2" : "rounded-2xl p-2"}`}>
           <span className={`block overflow-hidden bg-brand-soft ${isPhone ? "aspect-[360/780] rounded-[1.75rem]" : "aspect-[1280/800] rounded-[.65rem]"}`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={src} alt={`App screen: ${caption}`} {...size} loading={priority ? "eager" : "lazy"} decoding="async" className="size-full object-cover object-top" />
           </span>
         </span>
-        <span aria-hidden="true" className="absolute right-3 bottom-3 grid size-9 sm:right-4 sm:bottom-4 sm:size-11 place-items-center rounded-xl bg-white text-brand shadow-lg transition duration-200 group-hover:bg-lamp group-hover:text-ink"><Icon name="search" className="size-5" /></span>
+        <span aria-hidden="true" className="absolute right-3 bottom-3 grid size-9 sm:right-4 sm:bottom-4 sm:size-11 place-items-center rounded-xl bg-white text-brand shadow-lg transition duration-200 group-hover:bg-brand group-hover:text-white"><Icon name="search" className="size-5" /></span>
       </button>
       {showCaption && <figcaption className="max-w-[30em] text-center text-base">{caption}</figcaption>}
       <dialog
@@ -34,7 +34,7 @@ export function Screenshot({ file, caption, frame = "phone", priority = false, s
       >
         <div className="flex items-center justify-between gap-3 py-2.5 pr-2.5 pl-5">
           <p className="font-semibold text-ink">{caption}</p>
-          <button type="button" className="grid size-12 shrink-0 place-items-center rounded-xl bg-mist text-ink hover:bg-brand-soft" onClick={() => dialog.current.close()}>
+          <button type="button" className="grid size-12 shrink-0 place-items-center rounded-xl border border-line text-ink hover:border-brand/40" onClick={() => dialog.current.close()}>
             <Icon name="x" /><span className="sr-only">Close</span>
           </button>
         </div>

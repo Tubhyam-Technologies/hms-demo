@@ -44,7 +44,7 @@ export default async function FeaturePage({ params }) {
             <div className={`${lead} grid max-w-[38em] gap-4`}>{f.what.map((p, i) => <p key={i}><Md>{p}</Md></p>)}</div>
             {f.showBedLegend && <BedLegend />}
             {f.slug === "bed-map" && <div className="rise mt-12"><h3 className="mb-4 text-3xl tracking-tight">Try it: tap a bed</h3><BedDemo /></div>}
-            {f.slug === "dues-reminders" && <div className="rise mt-12"><h3 className="mb-4 text-3xl tracking-tight">Try it: write a reminder</h3><div className="rounded-panel bg-brand p-3 md:p-5"><ReminderDemo /></div></div>}
+            {f.slug === "dues-reminders" && <div className="rise mt-12"><h3 className="mb-4 text-3xl tracking-tight">Try it: write a reminder</h3><div className="rounded-card bg-brand p-3 md:p-5"><ReminderDemo /></div></div>}
           </section>
 
           <section aria-labelledby="how">
@@ -60,7 +60,7 @@ export default async function FeaturePage({ params }) {
             {f.example && <Note icon="calculator" title={f.example.title} className="mt-8"><Md>{f.example.text}</Md></Note>}
           </section>
 
-          <section aria-labelledby="good" className="rise rounded-panel bg-mist p-6 md:p-10">
+          <section aria-labelledby="good" className="rise rounded-card bg-mist p-6 md:p-10">
             <h2 id="good" className="mb-6 text-3xl leading-tight tracking-tight">Good to know</h2>
             <CheckList items={f.good} />
           </section>
@@ -68,7 +68,7 @@ export default async function FeaturePage({ params }) {
           {f.shots.length > 1 && (
             <section aria-labelledby="screens">
               <h2 id="screens" className="h-section mb-8">More screens</h2>
-              <div className="flex flex-wrap items-start justify-center gap-x-4 gap-y-9 rounded-panel bg-brand-soft px-4 py-7 sm:gap-x-12 sm:gap-y-14 sm:py-12 md:px-10 max-sm:[&>.shot-phone]:w-[calc(50%-.5rem)]">
+              <div className="flex flex-wrap items-start justify-center gap-x-4 gap-y-9 rounded-card bg-brand-soft px-4 py-7 sm:gap-x-12 sm:gap-y-14 sm:py-12 md:px-10 max-sm:[&>.shot-phone]:w-[calc(50%-.5rem)]">
                 {f.shots.slice(1).map((s) => <Screenshot key={s.file} {...s} />)}
               </div>
             </section>

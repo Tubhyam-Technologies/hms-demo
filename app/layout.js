@@ -1,4 +1,4 @@
-import "@fontsource-variable/anek-latin";
+import "@fontsource-variable/plus-jakarta-sans";
 import "./globals.css";
 import site from "@/site.config";
 import Header from "@/components/Header";
@@ -18,7 +18,7 @@ export const metadata = {
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#2446e8",
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({ children }) {
@@ -28,7 +28,7 @@ export default function RootLayout({ children }) {
       <body>
         <ScrollToTop />
         <Header />
-        <main id="main" tabIndex={-1} className="lg:pt-1">
+        <main id="main" tabIndex={-1} className="">
           {children}
         </main>
         <Footer />

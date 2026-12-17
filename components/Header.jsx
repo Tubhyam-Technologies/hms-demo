@@ -16,7 +16,7 @@ export const NAV = [
   { href: "/faq/", label: "FAQ" },
 ];
 
-const iconBtn = "grid size-12 place-items-center rounded-xl transition active:scale-95";
+const iconBtn = "grid size-11 place-items-center rounded-xl border border-line bg-white text-ink transition hover:border-brand/40 hover:text-brand active:scale-95";
 
 export default function Header() {
   const pathname = usePathname() || "/";
@@ -64,17 +64,17 @@ export default function Header() {
   return (
     <>
       <a className="absolute -top-20 left-2 z-[60] rounded-xl bg-brand px-4 py-3 text-white focus:top-2" href="#main">Skip to content</a>
-      <header className="lg:header-line sticky top-0 z-50 bg-brand lg:bg-white/90 lg:backdrop-blur-lg">
-        <div className={`${wrap} flex min-h-16 items-center gap-6 lg:min-h-19`}>
-          <Logo onBlue />
+      <header className="sticky top-0 z-50 border-b border-line/80 bg-white/85 backdrop-blur-lg">
+        <div className={`${wrap} flex h-16 items-center gap-6`}>
+          <Logo />
           <nav className="mx-auto hidden lg:block" aria-label="Main">
-            <ul className="flex gap-1">
+            <ul className="flex gap-0.5">
               {NAV.map((n) => (
                 <li key={n.href}>
                   <Link
                     href={n.href}
                     aria-current={isActive(n.href) ? "page" : undefined}
-                    className="relative inline-flex min-h-11 items-center px-3 font-medium text-ink after:absolute after:inset-x-3 after:bottom-1.5 after:h-[3px] after:origin-left after:scale-x-0 after:rounded-full after:bg-lamp after:transition-transform after:duration-300 after:ease-out-soft hover:after:scale-x-100 aria-[current]:after:scale-x-100"
+                    className="inline-flex min-h-10 items-center rounded-lg px-3 text-[.95rem] font-semibold text-body transition-colors hover:bg-mist hover:text-ink aria-[current]:bg-brand-soft aria-[current]:text-brand"
                   >
                     {n.label}
                   </Link>
@@ -83,12 +83,12 @@ export default function Header() {
             </ul>
           </nav>
           <div className="ml-auto flex items-center gap-2 lg:ml-0">
-            <a className="hidden min-h-11 items-center gap-2 px-3 font-medium text-ink transition hover:text-brand xl:inline-flex" href={`tel:${site.phoneTel}`}>
-              <Icon name="phone" className="size-5 text-brand" /> {site.phoneDisplay}
+            <a className="hidden min-h-11 items-center gap-2 px-2 text-[.95rem] font-semibold text-ink transition hover:text-brand xl:inline-flex" href={`tel:${site.phoneTel}`}>
+              <Icon name="phone" className="size-4.5 text-brand" /> {site.phoneDisplay}
             </a>
-            <span className="hidden sm:block"><Link className={btn("lamp", "sm")} href="/contact/">Book a demo</Link></span>
-            <button ref={btnRef} type="button" className={`${iconBtn} -mr-1.5 bg-white/15 text-white hover:bg-white/25 lg:hidden`} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(true)}>
-              <Icon name="menu" />
+            <span className="hidden sm:block"><Link className={btn("primary", "sm")} href="/contact/">Book a demo</Link></span>
+            <button ref={btnRef} type="button" className={`${iconBtn} lg:hidden`} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(true)}>
+              <Icon name="menu" className="size-5" />
               <span className="sr-only">Open menu</span>
             </button>
           </div>
@@ -97,26 +97,26 @@ export default function Header() {
 
       {open && (
         <div className="fixed inset-0 z-[55]" id="mobile-menu">
-          <div className="absolute inset-0 animate-fade bg-ink/60 backdrop-blur-sm" onClick={() => setOpen(false)} />
+          <div className="absolute inset-0 animate-fade bg-dark/50 backdrop-blur-sm" onClick={() => setOpen(false)} />
           <div
-            className="absolute inset-y-0 right-0 flex w-[min(90vw,380px)] animate-drawer flex-col overflow-y-auto rounded-l-panel bg-white px-6 pt-3.5 pb-6"
+            className="absolute inset-y-0 right-0 flex w-[min(88vw,380px)] animate-drawer flex-col overflow-y-auto rounded-l-3xl bg-white px-5 pt-3 pb-6 shadow-2xl"
             role="dialog" aria-modal="true" aria-label="Menu" ref={panelRef}
           >
             <div className="flex items-center justify-between">
               <Logo />
-              <button type="button" className={`${iconBtn} bg-mist text-ink hover:bg-brand-soft`} onClick={() => setOpen(false)}>
-                <Icon name="x" />
+              <button type="button" className={iconBtn} onClick={() => setOpen(false)}>
+                <Icon name="x" className="size-5" />
                 <span className="sr-only">Close menu</span>
               </button>
             </div>
             <nav aria-label="Mobile" className="my-5">
-              <ul>
+              <ul className="grid gap-1">
                 {mobileLinks.map((n, i) => {
                   const on = n.href === "/" ? pathname === "/" : isActive(n.href);
                   return (
-                    <li key={n.href} className="animate-pop" style={{ animationDelay: `${80 + i * 35}ms` }}>
-                      <Link href={n.href} onClick={() => setOpen(false)} aria-current={on ? "page" : undefined} className="flex min-h-13 items-center justify-between text-2xl font-semibold tracking-tight text-ink aria-[current]:text-brand">
-                        {n.label} <Icon name="chevronRight" className="size-5 text-body/60" />
+                    <li key={n.href} className="animate-pop" style={{ animationDelay: `${60 + i * 30}ms` }}>
+                      <Link href={n.href} onClick={() => setOpen(false)} aria-current={on ? "page" : undefined} className="flex min-h-12 items-center justify-between rounded-xl px-3 text-lg font-semibold text-ink transition hover:bg-mist aria-[current]:bg-brand-soft aria-[current]:text-brand">
+                        {n.label} <Icon name="chevronRight" className="size-5 text-body/50" />
                       </Link>
                     </li>
                   );
@@ -124,10 +124,10 @@ export default function Header() {
               </ul>
             </nav>
             <div className="mt-auto grid gap-2.5">
-              <Link className={btn("lamp", "lg")} href="/contact/" onClick={() => setOpen(false)}>Book a free demo</Link>
-              <a className={btn("soft")} href={`tel:${site.phoneTel}`}><Icon name="phone" className="size-5" /> {site.phoneDisplay}</a>
-              <a className="mt-1 inline-flex min-h-11 items-center gap-2" href={site.companySite}>
-                <Icon name="arrowLeft" className="size-5" /> Back to {site.companyName}
+              <Link className={btn("primary", "lg")} href="/contact/" onClick={() => setOpen(false)}>Book a free demo</Link>
+              <a className={btn("outline", "lg")} href={`tel:${site.phoneTel}`}><Icon name="phone" className="size-5" /> {site.phoneDisplay}</a>
+              <a className="mt-1 inline-flex min-h-11 items-center gap-2 text-[.95rem]" href={site.companySite}>
+                <Icon name="arrowLeft" className="size-4.5" /> Back to {site.companyName}
               </a>
             </div>
           </div>

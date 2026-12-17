@@ -2,65 +2,74 @@
 
 /* ───────── Hostel Saathi theme. Change a colour here and the whole site follows. ───────── */
 @theme {
-  --font-sans: "Anek Latin Variable", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+  --font-sans: "Plus Jakarta Sans Variable", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
 
-  --color-brand: #2446e8;        /* cobalt: links, selected items, panels */
-  --color-brand-deep: #1833b8;
-  --color-brand-soft: #e3e9ff;
-  --color-mist: #f2f5ff;         /* light panels */
-  --color-line: #dde3f6;
-  --color-ink: #0d1536;          /* headings and strong text */
-  --color-body: #465174;         /* normal text */
-  --color-night: #2446e8;        /* blue panels with white text: page tops, sign-up band, Pro plan */
-  --color-night-2: #1833b8;      /* building wall on blue panels */
-  --color-night-text: #e2e8ff;
-  --color-lamp: #ffd046;         /* lit windows and main buttons, always with ink text */
-  --color-lamp-deep: #ffc21a;
+  --color-brand: #2563eb;        /* blue: buttons, links, selected items */
+  --color-brand-deep: #1d4ed8;
+  --color-brand-soft: #eaf1ff;   /* light blue boxes behind icons */
+  --color-mist: #f5f8fd;         /* light grey-blue bands and cards */
+  --color-line: #e3e8f1;         /* borders */
+  --color-ink: #0f172a;          /* headings and strong text */
+  --color-body: #475569;         /* normal text */
+  --color-dark: #0b1220;         /* footer and dark band */
   --color-wa: #0c7a43;
-  --color-good: #14713a;
+  --color-good: #15803d;
 
-  --radius-panel: 1.75rem;
+  --radius-card: 1.25rem;
   --ease-out-soft: cubic-bezier(.2, .7, .2, 1);
 
-  --animate-page: page-in .55s var(--ease-out-soft) backwards;
+  --animate-page: page-in .45s var(--ease-out-soft) backwards;
   --animate-pop: pop-in .4s var(--ease-out-soft) backwards;
-  --animate-lamp: lamp-on .5s ease-out backwards;
   --animate-fade: fade-in .25s ease-out backwards;
   --animate-drawer: drawer-in .35s var(--ease-out-soft) backwards;
+  --animate-float: float 6s ease-in-out infinite;
 
-  @keyframes page-in { from { opacity: 0; transform: translateY(36px); } }
+  @keyframes page-in { from { opacity: 0; transform: translateY(18px); } }
   @keyframes pop-in { from { opacity: 0; transform: translateY(14px) scale(.98); } }
-  @keyframes lamp-on { from { background-color: rgb(255 255 255 / .07); } }
   @keyframes fade-in { from { opacity: 0; } }
   @keyframes drawer-in { from { transform: translateX(100%); } }
+  @keyframes float { 50% { transform: translateY(-8px); } }
 }
 
-@keyframes rise-in { from { opacity: 0; transform: translateY(56px); } }
-@keyframes bar-line { to { border-color: var(--color-line); } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(40px); } }
 
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; interpolate-size: allow-keywords; }
-  body { @apply bg-white font-sans text-[1.0938rem] leading-[1.6] text-body antialiased overflow-x-clip; }
-  h1, h2, h3 { @apply text-ink font-semibold text-balance; }
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; interpolate-size: allow-keywords; }
+  body { @apply bg-white font-sans text-[1.0625rem] leading-[1.65] text-body antialiased overflow-x-clip; }
+  h1, h2, h3 { @apply text-ink font-bold text-balance; }
   strong, b { @apply font-semibold text-ink; }
   button, summary, label:has(input[type="checkbox"]) { cursor: pointer; }
   :focus-visible { outline: 3px solid var(--color-brand); outline-offset: 3px; }
-  .on-dark :focus-visible { outline-color: var(--color-lamp); }
+  .on-dark :focus-visible { outline-color: #fff; }
   main:focus { outline: none; }
   input[type="range"] { accent-color: var(--color-brand); }
-  ::selection { background: var(--color-lamp); color: var(--color-ink); }
+  ::selection { background: var(--color-brand-soft); color: var(--color-ink); }
 }
 
 /* Headings */
-@utility h-display { font-size: clamp(2.7rem, 8.2vw, 5.6rem); line-height: .98; letter-spacing: -.035em; font-weight: 650; }
-@utility h-page { font-size: clamp(2.3rem, 6.2vw, 4.2rem); line-height: 1.02; letter-spacing: -.03em; font-weight: 650; }
-@utility h-section { font-size: clamp(1.9rem, 4.6vw, 3.25rem); line-height: 1.06; letter-spacing: -.025em; font-weight: 620; }
+@utility h-display { font-size: clamp(2.25rem, 6.4vw, 4.1rem); line-height: 1.07; letter-spacing: -.035em; font-weight: 800; }
+@utility h-page { font-size: clamp(2rem, 4.8vw, 3.2rem); line-height: 1.1; letter-spacing: -.03em; font-weight: 800; }
+@utility h-section { font-size: clamp(1.75rem, 3.8vw, 2.6rem); line-height: 1.15; letter-spacing: -.025em; font-weight: 800; }
+
+/* Soft blue glow with a faint grid: top of every page */
+@utility hero-bg {
+  background:
+    radial-gradient(60% 70% at 85% 0%, rgb(37 99 235 / .13), transparent 70%),
+    radial-gradient(45% 55% at 0% 100%, rgb(14 165 233 / .08), transparent 70%),
+    #f8faff;
+  &::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(to right, rgb(15 23 42 / .045) 1px, transparent 1px), linear-gradient(to bottom, rgb(15 23 42 / .045) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 30%, transparent 75%);
+  }
+}
 
 /* A text link inside a sentence */
 @utility link {
-  color: var(--color-brand); font-weight: 550;
-  text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px;
-  &:hover { color: var(--color-brand-deep); text-decoration-thickness: 2.5px; }
+  color: var(--color-brand); font-weight: 600;
+  text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; text-decoration-color: rgb(37 99 235 / .35);
+  &:hover { color: var(--color-brand-deep); text-decoration-color: currentColor; }
 }
 
 /* Slides up as it scrolls into view. Browsers without scroll animations just show it. */
@@ -69,7 +78,7 @@
     @supports (animation-timeline: view()) {
       animation: rise-in linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 24%;
+      animation-range: entry 0% cover 22%;
     }
   }
 }
@@ -77,17 +86,10 @@
 @utility rise-group {
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
-      & > * { animation: rise-in linear both; animation-timeline: view(); animation-range: entry 0% cover 20%; }
-      & > *:nth-child(3n + 2) { animation-range: entry 12% cover 25%; }
-      & > *:nth-child(3n) { animation-range: entry 24% cover 30%; }
+      & > * { animation: rise-in linear both; animation-timeline: view(); animation-range: entry 0% cover 18%; }
+      & > *:nth-child(3n + 2) { animation-range: entry 10% cover 22%; }
+      & > *:nth-child(3n) { animation-range: entry 20% cover 26%; }
     }
-  }
-}
-/* Header gets its bottom line only after you scroll. */
-@utility header-line {
-  border-bottom: 1px solid transparent;
-  @supports (animation-timeline: scroll()) {
-    animation: bar-line linear both; animation-timeline: scroll(); animation-range: 0 80px;
   }
 }
 
@@ -102,10 +104,10 @@ dialog.lightbox {
 }
 dialog.lightbox[open] { opacity: 1; transform: none; }
 @starting-style { dialog.lightbox[open] { opacity: 0; transform: translateY(24px) scale(.97); } }
-dialog.lightbox::backdrop { background: rgb(6 10 32 / .78); backdrop-filter: blur(4px); }
+dialog.lightbox::backdrop { background: rgb(11 18 32 / .75); backdrop-filter: blur(4px); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after, ::backdrop { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
+  *, *::before, *::after, ::backdrop { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   details::details-content { transition: none; }
 }

@@ -48,7 +48,7 @@ export default function BedDemo({ wide = false }) {
   const reset = () => { setBeds(START); setSel("101-B"); setFilter(null); setMsg(""); setN(0); };
 
   return (
-    <div className={`grid overflow-clip rounded-panel bg-mist ${wide ? "lg:grid-cols-[1fr_340px]" : ""}`}>
+    <div className={`grid overflow-clip rounded-card border border-line bg-mist ${wide ? "lg:grid-cols-[1fr_340px]" : ""}`}>
       <div className="min-w-0 p-5 md:p-8">
         <div className="mb-6 grid grid-cols-[1.2fr_1fr] gap-2 md:mb-7 md:flex md:flex-wrap" role="group" aria-label="Show only one status">
           {BED_STATUSES.map((s) => (
@@ -86,25 +86,25 @@ export default function BedDemo({ wide = false }) {
       </div>
 
       {/* On phones this first part sticks to the bottom of the screen, so a tap on any bed shows its result at once. */}
-      <div className="on-dark contents text-night-text lg:block lg:bg-night lg:p-8">
-        <div className="sticky bottom-0 z-10 bg-night px-5 pt-4 pb-3 max-lg:rounded-t-2xl lg:static lg:p-0">
+      <div className="contents lg:block lg:border-l lg:border-line lg:bg-white lg:p-8">
+        <div className="sticky bottom-0 z-10 border-t border-line bg-white px-5 pt-4 pb-3 shadow-[0_-14px_24px_-18px_rgb(15_23_42/.3)] lg:static lg:border-0 lg:p-0 lg:shadow-none">
           <div key={bed.id + bed.s} className="flex animate-pop flex-wrap items-center gap-x-3 gap-y-1 lg:block">
-            <h3 className="text-2xl tracking-tight text-white lg:text-4xl">Bed {bed.id}</h3>
+            <h3 className="text-2xl tracking-tight lg:text-3xl">Bed {bed.id}</h3>
             <p className={`inline-flex items-center gap-2 rounded-lg px-2.5 py-0.5 font-semibold lg:mt-3 lg:px-3 lg:py-1 ${BED[bed.s].tile}`}><Icon name={status[bed.s].icon} className="size-4.5" /> {status[bed.s].label}</p>
             <dl className="mt-5 hidden gap-1.5 lg:grid">
-              <div className="flex justify-between gap-3"><dt>Student</dt><dd className="font-semibold text-white">{bed.who || "Nobody"}</dd></div>
-              <div className="flex justify-between gap-3"><dt>Rent</dt><dd className="font-semibold text-white">₹{RENT.toLocaleString("en-IN")} a month</dd></div>
+              <div className="flex justify-between gap-3"><dt>Student</dt><dd className="font-semibold text-ink">{bed.who || "Nobody"}</dd></div>
+              <div className="flex justify-between gap-3"><dt>Rent</dt><dd className="font-semibold text-ink">₹{RENT.toLocaleString("en-IN")} a month</dd></div>
             </dl>
           </div>
           {/* room on the right for the WhatsApp button */}
-          <div className="max-lg:pr-17"><button type="button" className={`${btn("lamp")} mt-3 w-full lg:mt-5`} onClick={run}>{act.label}</button></div>
-          <p className="mt-2 min-h-[3em] pr-17 text-base leading-normal text-white lg:mt-4 lg:min-h-[3.2em] lg:pr-0 lg:text-[1.0938rem]" role="status">{msg || (bed.who ? `${bed.who} pays ₹${RENT.toLocaleString("en-IN")} a month.` : `Rent ₹${RENT.toLocaleString("en-IN")} a month.`)}</p>
+          <div className="max-lg:pr-17"><button type="button" className={`${btn("primary")} mt-3 w-full lg:mt-5`} onClick={run}>{act.label}</button></div>
+          <p className="mt-2 min-h-[3em] pr-17 text-base leading-normal text-body lg:mt-4 lg:min-h-[3.2em] lg:pr-0 lg:text-[1.0938rem]" role="status">{msg || (bed.who ? `${bed.who} pays ₹${RENT.toLocaleString("en-IN")} a month.` : `Rent ₹${RENT.toLocaleString("en-IN")} a month.`)}</p>
         </div>
-        <div className="-mt-px bg-night px-5 pb-5 lg:mt-2 lg:p-0">
-          <p><strong className="text-white tabular-nums">{staying} of {beds.length}</strong> beds have a student</p>
-          <div className="my-2.5 h-2.5 overflow-hidden rounded-full bg-white/12" aria-hidden="true"><span className="block h-full rounded-full bg-lamp transition-[width] duration-500 ease-out-soft" style={{ width: `${(staying / beds.length) * 100}%` }} /></div>
-          <p>Monthly rent: <strong className="text-white tabular-nums">₹{(staying * RENT).toLocaleString("en-IN")}</strong></p>
-          <button type="button" className="mt-3 min-h-11 font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white" onClick={reset}>Start again</button>
+        <div className="-mt-px bg-white px-5 pb-5 lg:mt-2 lg:p-0">
+          <p><strong className="tabular-nums">{staying} of {beds.length}</strong> beds have a student</p>
+          <div className="my-2.5 h-2.5 overflow-hidden rounded-full bg-slate-100" aria-hidden="true"><span className="block h-full rounded-full bg-brand transition-[width] duration-500 ease-out-soft" style={{ width: `${(staying / beds.length) * 100}%` }} /></div>
+          <p>Monthly rent: <strong className="tabular-nums">₹{(staying * RENT).toLocaleString("en-IN")}</strong></p>
+          <button type="button" className="mt-3 min-h-11 font-semibold text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand" onClick={reset}>Start again</button>
         </div>
       </div>
     </div>

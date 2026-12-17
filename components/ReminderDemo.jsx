@@ -15,7 +15,7 @@ export default function ReminderDemo() {
       ? `नमस्ते ${who}, सनराइज़ हॉस्टल की ओर से याद दिलाना है: आपका ${money} बाकी है (देय तारीख़ ${DUE.hi})। कृपया जल्द से जल्द भुगतान करें।`
       : `Hello ${who}, a reminder from Sunrise Hostel: ${money} is due (due date ${DUE.en}). Please pay as soon as you can.`;
   return (
-    <div className="grid overflow-hidden rounded-panel bg-white text-body sm:grid-cols-[1fr_1.1fr]">
+    <div className="grid overflow-hidden rounded-card bg-white text-body shadow-[0_30px_60px_-30px_rgb(0_0_0/.6)] sm:grid-cols-[1fr_1.1fr]">
       <div className="grid content-center gap-5 p-6 md:p-8">
         <div>
           <label htmlFor="rd-name" className="mb-1.5 block font-semibold text-ink">Student&apos;s name</label>

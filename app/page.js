@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { Icon } from "@/lib/icons";
 import { pageMeta } from "@/lib/seo";
-import { arrow, arrowLink, btn, lead, panel, section, wrap } from "@/lib/styles";
+import { arrow, arrowLink, btn, iconBox, lead, section, wrap } from "@/lib/styles";
 import { CtaBand, Path, SectionHead } from "@/components/ui";
-import HeroBuilding from "@/components/HeroBuilding";
-import HeroPhone from "@/components/HeroPhone";
+import HeroVisual from "@/components/HeroVisual";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import BedDemo from "@/components/BedDemo";
 import OldNew from "@/components/OldNew";
 import FeatureExplorer from "@/components/FeatureExplorer";
@@ -26,9 +26,20 @@ const STEPS = [
 ];
 
 const MADE_FOR = [
-  { href: "/roles/#owner", title: "One hostel or PG", text: "Replace the register and Excel with one app." },
-  { href: "/roles/#owner", title: "Many hostels and partners", text: "Every hostel separate. Partners get full owner rights." },
-  { href: "/roles/#manager", title: "Hostel staff", text: "Managers, accountants and caretakers see only what they need." },
+  { icon: "home", href: "/roles/#owner", title: "One hostel or PG", text: "Replace the register and Excel with one app." },
+  { icon: "building", href: "/roles/#owner", title: "Many hostels and partners", text: "Every hostel separate. Partners get full owner rights." },
+  { icon: "users", href: "/roles/#manager", title: "Hostel staff", text: "Managers, accountants and caretakers see only what they need." },
+];
+
+const MODULES = [
+  { icon: "bed", label: "Rooms & beds" },
+  { icon: "userCheck", label: "Check-in" },
+  { icon: "receipt", label: "Bills" },
+  { icon: "bell", label: "Dues reminders" },
+  { icon: "wallet", label: "Expenses" },
+  { icon: "users", label: "Staff & salary" },
+  { icon: "utensils", label: "Food & tiffin" },
+  { icon: "chart", label: "Reports & P&L" },
 ];
 
 const PROMISES = [
@@ -49,40 +60,51 @@ export default function Home() {
   });
   return (
     <>
-      {/* Phones: text on top, then a large app screen standing in front of the building.
-          Tablets and up: text and app screen side by side. */}
-      <section className={`${panel} on-dark bg-night text-night-text`}>
-        <div className={`${wrap} relative grid sm:grid-cols-[minmax(0,1fr)_15rem] sm:grid-rows-[auto_auto_1fr_auto] sm:gap-x-10 lg:grid-cols-[1.35fr_1fr]`}>
-          <h1 className="h-display pt-6 text-white sm:col-span-2 sm:pt-9 md:pt-18 lg:col-span-1 lg:col-start-1 lg:row-start-1">Run every hostel from your phone</h1>
-          <p className="max-w-[32em] pt-3.5 text-lg leading-snug sm:col-start-1 sm:row-start-2 sm:pt-6 sm:leading-normal md:text-xl">
-            Rooms, students, rent, dues, expenses, staff, food and profit. One simple app, in English or Hindi.
-          </p>
-          <div className="pt-5 pb-6 sm:col-start-1 sm:row-start-3 sm:pt-8 sm:pb-8 lg:pb-10">
-            <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:gap-3">
-              <Link className={btn("lamp", "pair")} href="/contact/">Book a free demo</Link>
-              <a className={btn("night", "pair")} href="#try">Try the bed map</a>
+      <section className="hero-bg relative overflow-hidden border-b border-line">
+        <div className={`${wrap} relative grid items-center gap-x-12 gap-y-10 pt-10 pb-12 md:pt-16 lg:grid-cols-[1fr_1.05fr] lg:pt-20 lg:pb-24`}>
+          <div className="min-w-0 text-center lg:text-left">
+            <p className="inline-flex items-center gap-2 rounded-full border border-brand/15 bg-white px-3.5 py-1.5 text-sm font-semibold text-brand shadow-sm">
+              <Icon name="sparkles" className="size-4" /> Hostel & PG management app
+            </p>
+            <h1 className="h-display mt-5">Run every hostel <span className="text-brand">from your phone</span></h1>
+            <p className={`${lead} mx-auto mt-5 max-w-[34em] lg:mx-0`}>
+              Rooms, students, rent, dues, expenses, staff, food and profit. One simple app, in English or हिंदी.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
+              <Link className={btn("primary", "lg")} href="/contact/">Book a free demo <Icon name="arrowRight" className={arrow} /></Link>
+              <a className={btn("outline", "lg")} href="#try"><Icon name="bed" className="size-5 text-brand" /> Try the bed map</a>
             </div>
-            <p className="mt-3 text-base sm:mt-5 sm:text-[1.0938rem]">14-day free trial. No app to install.</p>
+            <ul className="mt-7 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[.95rem] font-medium lg:justify-start">
+              {["14-day free trial", "No app to install", "Works on any phone"].map((t) => (
+                <li key={t} className="flex items-center gap-1.5"><Icon name="checkCircle" className="size-4.5 text-good" /> {t}</li>
+              ))}
+            </ul>
           </div>
-          <div className="pointer-events-none z-10 max-sm:absolute max-sm:inset-0 max-sm:col-start-1 max-sm:row-start-4 max-sm:overflow-hidden sm:relative sm:col-start-2 sm:row-span-2 sm:row-start-2 sm:-mb-20 sm:self-end sm:pt-6 lg:row-span-4 lg:row-start-1 lg:mb-0 lg:pb-24 [&_button]:pointer-events-auto">
-            <HeroPhone />
-          </div>
-          <div className="max-sm:row-start-4 max-sm:pt-5 sm:col-span-2 sm:col-start-1 sm:row-start-4">
-            <HeroBuilding />
-          </div>
+          <HeroVisual />
         </div>
       </section>
 
+      {/* Everything the app covers, at a glance */}
+      <section aria-label="What the app covers" className="border-b border-line bg-white">
+        <ul data-clip className={`${wrap} flex gap-2.5 overflow-x-auto py-5 [scrollbar-width:none] lg:justify-between`}>
+          {MODULES.map((m) => (
+            <li key={m.label} className="flex shrink-0 items-center gap-2 rounded-full bg-mist px-3.5 py-2 text-[.95rem] font-semibold text-ink">
+              <Icon name={m.icon} className="size-4.5 text-brand" /> {m.label}
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section className={`${wrap} ${section}`} id="try" aria-labelledby="try-h">
-        <SectionHead id="try-h" title="Try it: tap a bed">
+        <SectionHead id="try-h" title="Try it: tap a bed" center>
           Check in a student, give notice or finish a repair, and watch the map change. This is a sample hostel, so you
           can&apos;t break anything.
         </SectionHead>
         <div className="rise"><BedDemo wide /></div>
       </section>
 
-      <section className={`${panel} bg-brand-soft`} aria-labelledby="problems">
-        <div className={`${wrap} ${section} grid gap-x-16 lg:grid-cols-[1fr_1.35fr]`}>
+      <section className="bg-mist" aria-labelledby="problems">
+        <div className={`${wrap} ${section} grid items-center gap-x-16 lg:grid-cols-[1fr_1.25fr]`}>
           <SectionHead id="problems" title="Still running on a register?">
             Four questions every hostel owner asks. Switch to see how the answer changes.
           </SectionHead>
@@ -91,55 +113,60 @@ export default function Home() {
       </section>
 
       <section className={`${wrap} ${section}`} aria-labelledby="features">
-        <SectionHead id="features" title="Everything a hostel needs">
+        <SectionHead id="features" title="Everything a hostel needs" center>
           Choose a job to see its screen in the app. Tap the screen to make it larger.
         </SectionHead>
         <FeatureExplorer items={explorer} />
-        <p className="mt-8"><Link className={btn("soft", "lg")} href="/features/">See all features <Icon name="arrowRight" className={arrow} /></Link></p>
+        <p className="mt-10 text-center"><Link className={btn("outline", "lg")} href="/features/">See all features <Icon name="arrowRight" className={arrow} /></Link></p>
       </section>
 
-      <section className={`${panel} on-dark bg-brand text-white/85`} aria-labelledby="remind">
-        <div className={`${wrap} ${section} grid items-center gap-x-16 lg:grid-cols-[1fr_1.35fr]`}>
-          <div className="rise mb-10 lg:mb-0">
-            <h2 id="remind" className="h-section text-white">Reminders that write themselves</h2>
+      <section className="on-dark relative isolate overflow-hidden bg-dark text-slate-300" aria-labelledby="remind">
+        <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(50%_70%_at_90%_10%,rgb(37_99_235/.35),transparent_70%),radial-gradient(40%_60%_at_0%_100%,rgb(37_211_102/.14),transparent_70%)]" />
+        <div className={`${wrap} ${section} grid items-center gap-x-16 gap-y-10 lg:grid-cols-[1fr_1.25fr]`}>
+          <div className="rise">
+            <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-sm font-semibold text-white"><WhatsAppIcon className="size-4 text-[#25d366]" /> Free reminders on WhatsApp</p>
+            <h2 id="remind" className="h-section mt-5 text-white">Reminders that write themselves</h2>
             <p className={`${lead} mt-4`}>
               The name, amount and date are filled in for each student. The message opens in your own WhatsApp and you tap
               send, so it is free.
             </p>
-            <Link className={`${btn("night")} mt-6`} href="/features/dues-reminders/">See how reminders work <Icon name="arrowRight" className={arrow} /></Link>
+            <Link className={`${btn("white")} mt-7`} href="/features/dues-reminders/">See how reminders work <Icon name="arrowRight" className={arrow} /></Link>
           </div>
           <div className="rise"><ReminderDemo /></div>
         </div>
       </section>
 
       <section className={`${wrap} ${section}`} id="how-it-works" aria-labelledby="how">
-        <SectionHead id="how" title="Start in three steps" />
+        <SectionHead id="how" title="Start in three steps" center />
         <Path items={STEPS} />
-        <p className="mt-8"><Link className={arrowLink} href="/getting-started/">Read the getting-started guide <Icon name="arrowRight" className={arrow} /></Link></p>
+        <p className="mt-8 text-center"><Link className={arrowLink} href="/getting-started/">Read the getting-started guide <Icon name="arrowRight" className={arrow} /></Link></p>
       </section>
 
-      <section className={`${wrap} pb-16 md:pb-28`} aria-labelledby="made-for">
-        <SectionHead id="made-for" title="Made for owners and their teams" />
-        <ul className="border-t border-line">
-          {MADE_FOR.map((m) => (
-            <li key={m.title} className="rise border-b border-line">
-              <Link href={m.href} className="group/btn grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-1 rounded-2xl py-6 transition-all duration-300 ease-out-soft hover:bg-brand hover:px-6 md:grid-cols-[1fr_1.2fr_auto] md:py-8">
-                <h3 className="text-2xl leading-tight tracking-tight transition-colors group-hover/btn:text-white md:text-4xl">{m.title}</h3>
-                <p className="col-start-1 text-lg leading-snug transition-colors group-hover/btn:text-white md:col-start-2">{m.text}</p>
-                <Icon name="arrowRight" className={`${arrow} col-start-2 row-span-2 row-start-1 size-7 text-brand group-hover/btn:text-white md:col-start-3 md:row-span-1`} />
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <ul className="rise-group mt-12 grid grid-cols-2 gap-x-5 gap-y-8 md:gap-x-10 lg:grid-cols-4">
-          {PROMISES.map((h) => (
-            <li key={h.title}>
-              <Icon name={h.icon} className="size-8 text-brand" />
-              <strong className="mt-3 block text-lg leading-snug md:text-xl">{h.title}</strong>
-              <span className="mt-1 block">{h.text}</span>
-            </li>
-          ))}
-        </ul>
+      <section className="bg-mist" aria-labelledby="made-for">
+        <div className={`${wrap} ${section}`}>
+          <SectionHead id="made-for" title="Made for owners and their teams" center />
+          <ul className="rise-group grid gap-4 md:grid-cols-3">
+            {MADE_FOR.map((m) => (
+              <li key={m.title}>
+                <Link href={m.href} className="group/btn flex h-full flex-col rounded-card border border-line bg-white p-6 transition duration-300 hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-[0_16px_36px_-16px_rgb(37_99_235/.35)] md:p-7">
+                  <span className={iconBox}><Icon name={m.icon} className="size-5.5" /></span>
+                  <h3 className="mt-5 text-xl leading-snug">{m.title}</h3>
+                  <p className="mt-2 mb-5">{m.text}</p>
+                  <span className="mt-auto inline-flex items-center gap-1.5 font-semibold text-brand">See what they can do <Icon name="arrowRight" className={arrow} /></span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <ul className="rise-group mt-12 grid grid-cols-2 gap-x-5 gap-y-8 md:mt-16 lg:grid-cols-4">
+            {PROMISES.map((h) => (
+              <li key={h.title} className="flex flex-col items-center text-center">
+                <span className="grid size-12 place-items-center rounded-2xl bg-white text-brand shadow-sm ring-1 ring-line"><Icon name={h.icon} className="size-6" /></span>
+                <strong className="mt-4 block text-[1.05rem] leading-snug">{h.title}</strong>
+                <span className="mt-1 block text-[.95rem]">{h.text}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <CtaBand />

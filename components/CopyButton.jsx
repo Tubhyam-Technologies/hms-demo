@@ -14,7 +14,7 @@ export default function CopyButton({ value, what }) {
     setTimeout(() => setLabel("Copy"), 2000);
   };
   return (
-    <button type="button" className={btn("soft", "sm")} onClick={copy}>
+    <button type="button" className={btn("outline", "sm")} onClick={copy}>
       <span aria-live="polite">{label}</span><span className="sr-only"> {what}</span>
     </button>
   );

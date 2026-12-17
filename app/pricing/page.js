@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Icon } from "@/lib/icons";
 import { pageMeta, waLink } from "@/lib/seo";
 import { Md } from "@/lib/md";
-import { btn, panel, section, wrap } from "@/lib/styles";
+import { btn, iconBox, section, wrap } from "@/lib/styles";
 import { CtaBand, Note, PageHero, SectionHead } from "@/components/ui";
 import BedCalculator from "@/components/BedCalculator";
 import site from "@/site.config";
@@ -41,7 +41,7 @@ const HOW = [
 const PERIODS = [["3 months", "Normal rate"], ["6 months", "10% off"], ["1 year", "20% off"]];
 const ENDS = [
   { title: "Plan ends", text: "Renew by UPI to carry on without a break.", bar: "bg-good" },
-  { title: "7 days grace", text: "Everything keeps working as normal.", bar: "bg-lamp" },
+  { title: "7 days grace", text: "Everything keeps working as normal.", bar: "bg-amber-400" },
   { title: "30 days read-only", text: "See everything, but you can't add anything new.", bar: "bg-orange-700" },
   { title: "Suspended", text: "Your data is kept for 90 days and you can still download it.", bar: "bg-slate-500" },
 ];
@@ -55,7 +55,7 @@ export default function PricingPage() {
         lead="Simple and fair. Contact us for the rate for your hostel."
         crumbs={[{ label: "Pricing" }]}
       >
-        <Link className={`${btn("lamp", "lg")} mt-8`} href="/contact/">Contact us for pricing</Link>
+        <Link className={`${btn("primary", "lg")} mt-8`} href="/contact/">Contact us for pricing</Link>
       </PageHero>
 
       <section className={`${wrap} ${section}`} aria-labelledby="calc-h">
@@ -67,8 +67,8 @@ export default function PricingPage() {
         <SectionHead id="how-pay" title="How you pay" />
         <ul className="rise-group grid gap-x-12 gap-y-10 md:grid-cols-3">
           {HOW.map((h) => (
-            <li key={h.title}>
-              <Icon name={h.icon} className="size-9 text-brand" />
+            <li key={h.title} className="rounded-card border border-line bg-white p-6">
+              <span className={iconBox}><Icon name={h.icon} className="size-5.5" /></span>
               <h3 className="mt-4 text-2xl leading-tight">{h.title}</h3>
               <p className="mt-2"><Md>{h.text}</Md></p>
             </li>
@@ -77,29 +77,29 @@ export default function PricingPage() {
         <h3 className="mt-16 mb-5 text-2xl">Pay by UPI for 3 months, 6 months or a year</h3>
         <dl className="grid gap-3 sm:grid-cols-3">
           {PERIODS.map(([period, off], i) => (
-            <div key={period} className={`flex flex-wrap items-baseline justify-between gap-x-4 rounded-2xl p-6 ${i === 2 ? "bg-brand text-white" : "bg-mist"}`}>
+            <div key={period} className={`flex flex-wrap items-baseline justify-between gap-x-4 rounded-card p-6 ${i === 2 ? "bg-brand text-white shadow-[0_16px_36px_-16px_rgb(37_99_235/.6)]" : "border border-line bg-white"}`}>
               <dt className="text-lg">{period}</dt>
-              <dd className={`text-3xl font-semibold tracking-tight ${i === 2 ? "text-lamp" : "text-ink"}`}>{off}</dd>
+              <dd className={`text-3xl font-semibold tracking-tight ${i === 2 ? "text-white" : "text-ink"}`}>{off}</dd>
             </div>
           ))}
         </dl>
       </section>
 
-      <section className={`${panel} bg-mist`} aria-labelledby="plans">
+      <section className="bg-mist" aria-labelledby="plans">
         <div className={`${wrap} ${section}`}>
           <SectionHead id="plans" title="Three plans">Start with the free trial. It has every Pro feature. Then pick the plan that fits.</SectionHead>
           <div className="rise-group grid items-stretch gap-4 lg:grid-cols-3">
             {PLANS.map((p) => (
-              <div key={p.name} className={`flex flex-col rounded-panel p-7 md:p-9 ${p.featured ? "on-dark bg-night text-night-text" : "bg-white"}`}>
-                <h3 className={`text-4xl tracking-tight ${p.featured ? "text-white" : ""}`}>{p.name}</h3>
+              <div key={p.name} className={`flex flex-col rounded-card p-7 md:p-9 ${p.featured ? "on-dark bg-brand text-white/85 shadow-[0_24px_50px_-20px_rgb(37_99_235/.6)] lg:-my-3 lg:py-12" : "border border-line bg-white"}`}>
+                <h3 className={`text-3xl tracking-tight ${p.featured ? "text-white" : ""}`}>{p.name}</h3>
                 <p className="mt-2 text-lg leading-snug">{p.for}</p>
-                {p.featured && <p className="mt-2 font-semibold text-lamp">Included in the free trial</p>}
+                {p.featured && <p className="mt-3 self-start rounded-full bg-white/15 px-3 py-1 text-sm font-semibold text-white">Included in the free trial</p>}
                 <ul className="mt-6 mb-8 grid gap-3">
                   {p.items.map((it) => (
-                    <li key={it} className="flex gap-3"><Icon name="check" className={`mt-1 size-5 shrink-0 ${p.featured ? "text-lamp" : "text-good"}`} /> {it}</li>
+                    <li key={it} className="flex gap-3"><Icon name="check" className={`mt-1 size-5 shrink-0 ${p.featured ? "text-white" : "text-good"}`} /> {it}</li>
                   ))}
                 </ul>
-                <Link className={`${btn(p.featured ? "lamp" : "soft")} mt-auto`} href="/contact/">Contact us for pricing</Link>
+                <Link className={`${btn(p.featured ? "white" : "outline")} mt-auto`} href="/contact/">Contact us for pricing</Link>
               </div>
             ))}
           </div>
