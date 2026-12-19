@@ -10,9 +10,10 @@ import OldNew from "@/components/OldNew";
 import FeatureExplorer from "@/components/FeatureExplorer";
 import ReminderDemo from "@/components/ReminderDemo";
 import { featureBySlug, HOME_HIGHLIGHTS } from "@/content/features";
+import { JsonLd, softwareLd } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Hostel Saathi — Run every hostel from your phone",
+  title: "Hostel Saathi: Hostel & PG Management App for India",
   absoluteTitle: true,
   description:
     "Hostel and PG management app: rooms, bed map, students, automatic bills, dues reminders on WhatsApp, expenses, staff, food and profit — in English or Hindi.",
@@ -170,6 +171,7 @@ export default function Home() {
       </section>
 
       <CtaBand />
+      <JsonLd data={softwareLd} />
     </>
   );
 }

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Icon } from "@/lib/icons";
 import { Md } from "@/lib/md";
-import { waLink } from "@/lib/seo";
+import { breadcrumbLd, JsonLd, waLink } from "@/lib/seo";
 import { arrow, BED, btn, iconBox, lead as leadCls, wrap } from "@/lib/styles";
 import { BED_STATUSES } from "@/content/bedStatuses";
 import { WhatsAppIcon } from "./WhatsAppIcon";
@@ -36,6 +36,7 @@ export function PageHero({ title, lead, crumbs = [], visual, children }) {
         </div>
         {visual && <div className="min-w-0 animate-pop [animation-delay:.15s]">{visual}</div>}
       </div>
+      {crumbs.length > 0 && <JsonLd data={breadcrumbLd(crumbs)} />}
     </section>
   );
 }

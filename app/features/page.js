@@ -4,7 +4,7 @@ import { CtaBand, FeatureLink, PageHero } from "@/components/ui";
 import { BUSINESS_CARDS, FEATURE_GROUPS, FEATURES } from "@/content/features";
 
 export const metadata = pageMeta({
-  title: "Features",
+  title: "Features of the hostel & PG management app",
   description:
     "All Hostel Saathi features: bed map, check-in to check-out, automatic bills, payments, WhatsApp dues reminders, expenses, registers, staff salary, food, tiffin and P&L.",
   path: "/features/",

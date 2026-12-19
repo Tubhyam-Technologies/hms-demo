@@ -7,7 +7,7 @@ import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import CopyButton from "@/components/CopyButton";
 
 export const metadata = pageMeta({
-  title: "Book a free demo — contact us",
+  title: "Book a free demo: call, WhatsApp or email",
   description:
     "Book a free Hostel Saathi demo on WhatsApp, phone or email. We show you the app, set up your account and start your 14-day free trial.",
   path: "/contact/",

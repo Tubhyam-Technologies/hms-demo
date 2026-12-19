@@ -6,7 +6,7 @@ import { CtaBand, PageHero } from "@/components/ui";
 import { FAQ } from "@/content/faq";
 
 export const metadata = pageMeta({
-  title: "FAQ — common questions",
+  title: "FAQ: hostel & PG app questions answered",
   description:
     "Answers to common questions about Hostel Saathi: phones, Hindi, many hostels, staff logins, student payments, WhatsApp reminders, bills, pricing, data and safety.",
   path: "/faq/",

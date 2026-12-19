@@ -6,7 +6,7 @@ import GuideSearch from "@/components/GuideSearch";
 import { GUIDE_GROUPS, GUIDES } from "@/content/guides";
 
 export const metadata = pageMeta({
-  title: "Guides — how do I…?",
+  title: "Guides: how to use Hostel Saathi, step by step",
   description:
     "Short step-by-step Hostel Saathi guides: check in a student, generate bills, record payments, send reminders, add expenses, run salaries, close a month and more.",
   path: "/guides/",

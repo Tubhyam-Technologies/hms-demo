@@ -10,7 +10,7 @@ const site = {
   companyName: "Tubhyam Technologies",
 
   // "Back to company site" link. Leave "" to hide the link.
-  companySite: "",
+  companySite: "https://tubhyamtech.com",
 
   // Contact details
   phoneDisplay: "+91 95164 67095", // shown as text
@@ -18,10 +18,9 @@ const site = {
   whatsappNumber: "919516467095", // used in wa.me links (country code + number, digits only)
   email: "kharepiyushpk@gmail.com",
 
-  // Public address of THIS help site (used for sitemap.xml, canonical and Open Graph links).
-  // Leave it "" on Vercel: the project's own address (or your custom domain) is used automatically.
-  // To force one address, write it here, e.g. "https://help.yourcompany.com"
-  siteUrl: "",
+  // Public address of THIS site (used for sitemap.xml, canonical links, Open Graph and search data).
+  // Search engines are told this is the real address, even if the site is opened on *.vercel.app.
+  siteUrl: "https://hostel-saathi.tubhyamtech.com",
 
   // Logo: leave empty to use the text logo with a bed icon.
   // To use an image, put it in /public (e.g. /public/logo.svg) and write "/logo.svg" here.

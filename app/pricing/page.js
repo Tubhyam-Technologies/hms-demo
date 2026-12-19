@@ -8,7 +8,7 @@ import BedCalculator from "@/components/BedCalculator";
 import site from "@/site.config";
 
 export const metadata = pageMeta({
-  title: "Pricing — pay only for occupied beds",
+  title: "Pricing: pay only for occupied beds",
   description:
     "Hostel Saathi pricing: pay only for occupied beds (minimum 10 per hostel), 3, 6 or 12-month plans with up to 20% off, Basic, Standard and Pro plans, and a 14-day free trial.",
   path: "/pricing/",

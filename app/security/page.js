@@ -6,7 +6,7 @@ import { section, wrap } from "@/lib/styles";
 import { CtaBand, PageHero } from "@/components/ui";
 
 export const metadata = pageMeta({
-  title: "Security & privacy — how your data is kept safe",
+  title: "Security & privacy: how your data is kept safe",
   description:
     "How Hostel Saathi protects your data: separate data per business, role-based access, encrypted passwords, masked ID numbers, DPDP consent, nightly encrypted backups and audit log.",
   path: "/security/",

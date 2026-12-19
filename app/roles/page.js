@@ -7,7 +7,7 @@ import { PERMISSION_TABLE, ROLES } from "@/content/roles";
 import { GUIDES } from "@/content/guides";
 
 export const metadata = pageMeta({
-  title: "Who it's for — owners, managers, accountants, caretakers",
+  title: "Who it's for: owners, managers, accountants, caretakers",
   description:
     "What each person does in Hostel Saathi: owner and partners, hostel manager, accountant, caretaker, staff without sign-in, students and tiffin customers. Who can do what.",
   path: "/roles/",

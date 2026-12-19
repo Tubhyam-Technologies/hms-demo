@@ -4,7 +4,7 @@ import { wrap } from "@/lib/styles";
 import { CheckList, CtaBand, Note, PageHero, Screenshot } from "@/components/ui";
 
 export const metadata = pageMeta({
-  title: "Getting started — set up your hostel step by step",
+  title: "Getting started: set up your hostel step by step",
   description:
     "Set up Hostel Saathi in an afternoon: sign in, choose English or Hindi, add your hostel, add rooms and beds in bulk, add staff, check in students and make your first bills.",
   path: "/getting-started/",
