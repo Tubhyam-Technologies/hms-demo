@@ -6,7 +6,7 @@ import { arrow, arrowLink } from "@/lib/styles";
 import { Screenshot } from "./Screenshot";
 
 // items: [{ slug, name, icon, short, shot: { file, caption, frame } }]
-// Wide screens: list on the left, screen on the right. Phones: an accordion.
+// Wide screens: list on the left, screen on the right. Phones: an accordion..
 export default function FeatureExplorer({ items }) {
   const [open, setOpen] = useState(items[0].slug);
 
