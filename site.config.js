@@ -13,10 +13,10 @@ const site = {
   companySite: "https://tubhyamtech.com",
 
   // Contact details
-  phoneDisplay: "+91 95164 67095", // shown as text
+  phoneDisplay: "+91 95164 67095", // not shown on the site (buttons say "Call us"), kept for reference
   phoneTel: "+919516467095", // used in tel: links
   whatsappNumber: "919516467095", // used in wa.me links (country code + number, digits only)
-  email: "kharepiyushpk@gmail.com",
+  email: "tubhyamtech@gmail.com",
 
   // Public address of THIS site (used for sitemap.xml, canonical links, Open Graph and search data).
   // Search engines are told this is the real address, even if the site is opened on *.vercel.app.

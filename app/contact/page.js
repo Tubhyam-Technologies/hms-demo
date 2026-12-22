@@ -1,10 +1,9 @@
 import site from "@/site.config";
 import { Icon } from "@/lib/icons";
 import { pageMeta, waLink } from "@/lib/seo";
-import { arrow, wrap } from "@/lib/styles";
+import { arrow, btn, wrap } from "@/lib/styles";
 import { PageHero, Path, SectionHead } from "@/components/ui";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
-import CopyButton from "@/components/CopyButton";
 
 export const metadata = pageMeta({
   title: "Book a free demo: call, WhatsApp or email",
@@ -26,7 +25,6 @@ const NEXT = [
 ];
 
 export default function ContactPage() {
-  const big = "text-lg font-semibold min-[400px]:text-2xl tracking-tight text-ink underline decoration-brand/30 decoration-2 underline-offset-4 transition hover:text-brand hover:decoration-brand [overflow-wrap:anywhere] md:text-[1.7rem]";
   return (
     <>
       <PageHero
@@ -53,15 +51,15 @@ export default function ContactPage() {
         <div className="grid content-center gap-9 md:gap-12">
           <section aria-labelledby="call-h">
             <Icon name="phone" className="size-8 text-brand" />
-            <h2 id="call-h" className="mt-3 mb-1 text-lg font-medium text-body">Call us</h2>
-            <div className="flex flex-wrap items-center justify-between gap-3 sm:block"><p className="min-w-0 sm:mb-4"><a className={big} href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a></p>
-            <CopyButton value={site.phoneTel} what="phone number" /></div>
+            <h2 id="call-h" className="mt-3 text-2xl font-bold text-ink">Call us</h2>
+            <p className="mt-1 mb-5 text-lg">Best for anything urgent.</p>
+            <a className={btn("primary", "lg")} href={`tel:${site.phoneTel}`}><Icon name="phone" className="size-5" /> Call now</a>
           </section>
           <section aria-labelledby="mail-h">
             <Icon name="mail" className="size-8 text-brand" />
-            <h2 id="mail-h" className="mt-3 mb-1 text-lg font-medium text-body">Email us</h2>
-            <div className="flex flex-wrap items-center justify-between gap-3 sm:block"><p className="min-w-0 sm:mb-4"><a className={big} href={`mailto:${site.email}?subject=${encodeURIComponent("Hostel Saathi demo")}`}>{site.email}</a></p>
-            <CopyButton value={site.email} what="email address" /></div>
+            <h2 id="mail-h" className="mt-3 text-2xl font-bold text-ink">Email us</h2>
+            <p className="mt-1 mb-5 text-lg">For details, files or documents.</p>
+            <a className={btn("outline", "lg")} href={`mailto:${site.email}?subject=${encodeURIComponent("Hostel Saathi demo")}`}><Icon name="mail" className="size-5" /> Send email</a>
           </section>
         </div>
       </div>

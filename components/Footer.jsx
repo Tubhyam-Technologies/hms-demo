@@ -2,7 +2,7 @@ import Link from "next/link";
 import site from "@/site.config";
 import { Icon } from "@/lib/icons";
 import { waLink } from "@/lib/seo";
-import { wrap } from "@/lib/styles";
+import { btn, wrap } from "@/lib/styles";
 import { Logo } from "./Logo";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
@@ -30,12 +30,13 @@ export default function Footer() {
           </div>
         ))}
         <div className="col-span-2 lg:col-span-1">
-          <h2 className="mb-2 text-sm font-semibold tracking-wide text-white">Contact</h2>
-          <ul>
-            <li><a className={item} href={`tel:${site.phoneTel}`}><Icon name="phone" className="size-5 shrink-0 text-accent" /> <span className="sr-only">Phone: </span>{site.phoneDisplay}</a></li>
-            <li><a className={item} href={waLink()} target="_blank" rel="noopener noreferrer"><WhatsAppIcon className="size-5 shrink-0 text-[#25d366]" /> WhatsApp chat</a></li>
-            <li><a className={`${item} min-w-0 [overflow-wrap:anywhere]`} href={`mailto:${site.email}`}><Icon name="mail" className="size-5 shrink-0 text-accent" /> <span className="sr-only">Email: </span>{site.email}</a></li>
-          </ul>
+          <h2 className="mb-2 text-sm font-semibold tracking-wide text-white">Get in touch</h2>
+          <p className="mb-4 text-[.95rem]">WhatsApp, call or email us, in Hindi or English.</p>
+          <div className="flex flex-wrap gap-2.5">
+            <a className={btn("white", "sm")} href={waLink()} target="_blank" rel="noopener noreferrer"><WhatsAppIcon className="size-4.5" /> WhatsApp us</a>
+            <a className={btn("glass", "sm")} href={`tel:${site.phoneTel}`}><Icon name="phone" className="size-4.5" /> Call us</a>
+            <a className={btn("glass", "sm")} href={`mailto:${site.email}`}><Icon name="mail" className="size-4.5" /> Email us</a>
+          </div>
         </div>
       </div>
       <div className={`${wrap} mt-12`}>

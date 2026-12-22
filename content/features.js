@@ -25,11 +25,11 @@ export const FEATURES = [
   {
     slug: "bed-map",
     name: "Rooms & bed map",
-    short: "Add rooms in bulk and see every bed on one colour map: vacant, occupied, reserved, leaving soon.",
+    short: "Add rooms floor by floor or from Excel, and see every bed on one colour map: vacant, occupied, reserved, leaving soon.",
     icon: "bed",
     group: "rooms-students",
     title: "Rooms & bed map — see every bed at a glance",
-    description: "Add one room or many at once, set rent per room or per bed, and see every bed on a colour bed map with vacant, occupied, reserved and leaving-soon status.",
+    description: "Add one room, many rooms on several floors, or all rooms from Excel. Set rent per room or per bed, and see every bed on a colour bed map with vacant, occupied, reserved and leaving-soon status.",
     what: [
       "Add all your rooms in a few minutes. Hostel Saathi creates the beds for you.",
       "Then see every bed on one colour map. You know at once which beds are free, taken, booked or getting free soon.",
@@ -37,13 +37,22 @@ export const FEATURES = [
     showBedLegend: true,
     how: [
       {
-        heading: "Add rooms",
+        heading: "Add many rooms, floor by floor",
         steps: [
-          "Go to **Rooms → Add rooms**.",
-          "Choose **One room** or **Many rooms**. For many rooms, type the first and last number — for example 101 to 110.",
-          "Pick the **Floor**, the number of **Beds in each room** (1 to 20) and **AC** or **Non-AC**.",
-          "Enter the rent and choose **Per room** or **Per bed**.",
-          "Tap **Save**. The beds are created automatically (101-A, 101-B and so on).",
+          "Go to **Rooms & beds** and tap **Add many rooms**.",
+          "For the first floor, type the **First room number** and **Last room number** — for example 101 to 110.",
+          "Tap **Add another floor**. The next line fills in by itself (201 to 210). Add as many floors as you need.",
+          "Set **Beds in room** (1 to 20), the rent, and **Rent is charged**: **Per bed (shared room)** or **For the whole room**.",
+          "Check the line under the form — for example \"30 rooms on 3 floors, 90 beds\" — and tap **Add rooms**. The beds are made for you (101-A, 101-B and so on).",
+        ],
+      },
+      {
+        heading: "Add all rooms from Excel",
+        steps: [
+          "Go to **Rooms & beds → Add from Excel**.",
+          "Download the Excel template. Fill one room per line: room number, floor, beds and rent.",
+          "Choose your file and tap **Check**. Any line with a mistake is shown, so you can fix it.",
+          "Tap **Add rooms** (the button shows how many). The beds are made for you.",
         ],
       },
       {
@@ -57,16 +66,17 @@ export const FEATURES = [
       {
         heading: "Use the bed map",
         steps: [
-          "Open **Bed map**. Each bed shows a colour and an icon for its status.",
+          "Open **Rooms & beds** and pick the hostel to see its bed map. Each bed shows a colour and an icon for its status.",
           "Use the filters at the top: **Floor**, **Sharing**, **AC** and **Status**.",
           "Tap an occupied bed to see the student and their \"until\" date.",
-          "Tap a vacant bed and choose **Check in** to give it to a student.",
+          "Tap a vacant bed and choose **Check in a student** to give it to a student.",
           "Open **Beds getting free soon** and pick **7 days**, **15 days** or **30 days** to plan new admissions.",
         ],
       },
     ],
     good: [
       "A room can have 1 to 20 beds.",
+      "The same room number is never added twice. If some rooms already exist, the app names them and offers **Leave them out and add the other rooms**.",
       "Six bed statuses: **Vacant**, **Occupied**, **Reserved**, **Leaving soon**, **Under maintenance** and **Blocked**. Each has its own colour and icon, so it is easy to read for everyone.",
       "Use **Blocked** for a bed you don't want to give to anyone for now.",
       "A new rent applies only from its start date. Old bills and records never change.",
@@ -84,14 +94,14 @@ export const FEATURES = [
       { role: "Accountant", can: "See rooms and beds, but not change them." },
     ],
     related: ["students", "maintenance", "bills", "dashboard"],
-    guides: ["check-in-a-student", "move-a-student-to-another-bed"],
+    guides: ["add-rooms-from-excel", "check-in-a-student", "move-a-student-to-another-bed"],
   },
 
   // ───────────────────────── b) Students
   {
     slug: "students",
     name: "Students: check-in to check-out",
-    short: "Check in, reserve, give notice, move bed and check out — with deposit, ID proof and full history.",
+    short: "Check in, reserve, give notice, move bed and check out — or add all students from Excel at once.",
     icon: "userCheck",
     group: "rooms-students",
     title: "Students — check-in to check-out",
@@ -104,7 +114,7 @@ export const FEATURES = [
       {
         heading: "Check in a student",
         steps: [
-          "Tap a vacant bed on the **Bed map**, or go to **Students → Check in**.",
+          "Tap a vacant bed in **Rooms & beds**, or go to **Students → Check in a student**.",
           "Type the student's mobile number. If they stayed with you before, pick their name and their details fill in. If not, tap **New student**.",
           "Check the rent — it is filled in from the bed. Enter the **Deposit** (a part payment is fine) and choose **Mess**: **Yes** or **No**.",
           "Tick the **Privacy consent** box and add at least one ID proof photo (up to 6).",
@@ -127,6 +137,24 @@ export const FEATURES = [
           "**Check out**: choose to keep or refund the deposit (fully or in part), and set the bed to **Vacant** or **Under maintenance**.",
         ],
       },
+      {
+        heading: "Add all your students from Excel",
+        steps: [
+          "Add your rooms first. Then go to **Students → Add from Excel**.",
+          "Download the Excel template and fill one student per line, with the bed written as 101-A, 101-B and so on.",
+          "Students who have already left: fill their **Check-out date**. They are saved as past students, the bed stays free and no bills are made.",
+          "Choose your file and tap **Check**. If a bed is not made yet, tap **Make rooms / beds** and the app makes it.",
+          "Tap **Add students** (the button shows how many).",
+        ],
+      },
+      {
+        heading: "Delete students who have left (owner)",
+        steps: [
+          "Open **Students** and choose **Checked out**.",
+          "Tick the students you want to remove.",
+          "Tap **Delete selected**.",
+        ],
+      },
     ],
     good: [
       "Only the **last 4 digits** of Aadhaar or any other ID number are stored. ID photos are private.",
@@ -134,6 +162,8 @@ export const FEATURES = [
       "**Appliances** (cooler, heater and so on) come from the hostel's rate list and are added to the monthly bill.",
       "Search students by name, mobile, student code, room or bed.",
       "A returning student keeps one record with their full stay history.",
+      "Delete is safe: a student with no bills, payments or deposit is deleted for good. If they had bills or payments, their personal details are erased and the bills stay for your accounts.",
+      "Students still staying, owing money or with a deposit held are never deleted.",
     ],
     shots: [
       { file: "check-in.png", caption: "Check-in form for a new student", frame: "phone" },
@@ -141,13 +171,13 @@ export const FEATURES = [
       { file: "check-out.png", caption: "Check out: deposit refund and bed status", frame: "phone" },
     ],
     roles: [
-      { role: "Owner / Partner", can: "Everything." },
+      { role: "Owner / Partner", can: "Everything, including deleting students who have left." },
       { role: "Hostel Manager", can: "Check in, notice, move bed, check out — in their own hostels." },
       { role: "Caretaker", can: "Check in, check out and bed status." },
       { role: "Accountant", can: "See students, but not change them." },
     ],
     related: ["bed-map", "bills", "payments", "food"],
-    guides: ["check-in-a-student", "give-notice-and-check-out", "move-a-student-to-another-bed"],
+    guides: ["check-in-a-student", "add-students-from-excel", "give-notice-and-check-out", "delete-students-who-have-left"],
   },
 
   // ───────────────────────── c) Bills
@@ -179,6 +209,15 @@ export const FEATURES = [
           "Open the bill.",
           "Tap **PDF** to download it, or **Share link**.",
           "Tap **Send on WhatsApp**. Your WhatsApp opens with the link ready to send.",
+        ],
+      },
+      {
+        heading: "Your own bill and receipt look",
+        steps: [
+          "Go to **Hostels**, open the hostel and tap **Bill format**.",
+          "Add your **Logo**, pick a **Colour**, and write the **Title**, the lines under the hostel name and the footer.",
+          "See the **Preview**, or download a **Sample PDF**.",
+          "Tap **Save format**. New bills and receipts of this hostel use it.",
         ],
       },
       {
@@ -437,6 +476,7 @@ export const FEATURES = [
       "Reject or cancel always needs a reason.",
       "Money paid from a staff member's own pocket shows in **Staff repayments** until it is repaid.",
       "Petty cash is kept per hostel, with a running balance.",
+      "Choose an electricity, water, internet or gas category and a **Utility bill** box shows. Pick the connection and the period, and the bill is saved in **Utilities** too, with its due date and a reminder.",
       "Download any list as Excel.",
       "Bill reading is part of the Pro plan (and the free trial).",
     ],
@@ -698,7 +738,7 @@ export const FEATURES = [
   {
     slug: "food",
     name: "Food: menu, special meals & tiffin",
-    short: "Weekly menu, special meal costs, extra meals, and outside tiffin customers with bills.",
+    short: "Weekly menu, special meal costs, extra meals, and outside tiffin customers with bills. Add them from Excel.",
     icon: "utensils",
     group: "food",
     title: "Food — weekly menu, special meals & tiffin customers",
@@ -731,6 +771,15 @@ export const FEATURES = [
           "Each day, use the **Tiffin sheet** and tap − / + for each customer.",
           "At month end, tap **Make bills for the month**, then **Send** by WhatsApp or SMS.",
           "Record payments as they come. Dues show per customer.",
+        ],
+      },
+      {
+        heading: "Add from Excel",
+        steps: [
+          "Go to **Food → Add from Excel**.",
+          "Choose what to add: dishes, the weekly menu, tiffin customers or extra meals.",
+          "Download the Excel template and fill it in. For the menu, one line per day with the dishes of each meal.",
+          "Choose your file and tap **Check**, then add. New dishes in the menu are added to the dish list by themselves.",
         ],
       },
     ],
@@ -815,11 +864,11 @@ export const FEATURES = [
   {
     slug: "dashboard",
     name: "Dashboard & notifications",
-    short: "A card per hostel and a to-do list of what needs doing today. Alerts only for the right people.",
+    short: "A card per hostel, a to-do list for today, and alerts on your phone like any app.",
     icon: "dashboard",
     group: "reports",
     title: "Dashboard & notifications",
-    description: "See a card per hostel with beds, occupancy and dues, a to-do list of bills, approvals, repairs and arrivals, and daily bell alerts for the right people.",
+    description: "See a card per hostel with beds, occupancy and dues, a to-do list of bills, approvals, repairs and arrivals, and get alerts on your phone, in English or Hindi.",
     what: [
       "Open the app and see what needs your attention today, across all your hostels.",
     ],
@@ -832,10 +881,21 @@ export const FEATURES = [
           "Tap the **bell** to see notifications.",
         ],
       },
+      {
+        heading: "Get alerts on your phone",
+        steps: [
+          "Add Hostel Saathi to your home screen. On Android, Chrome offers to install it. On iPhone, tap **Share**, then **Add to Home Screen**.",
+          "Open the app from the home screen and go to **My profile → Phone notifications**.",
+          "Tap **Turn on for this device**, then **Send a test**. The test shows in a few seconds.",
+        ],
+      },
     ],
     good: [
       "To-do items: bills past due, expenses to approve, repairs, students arriving or leaving within 7 days, milk not entered, leave without a replacement, and UPI payments to check.",
-      "Daily alerts come in the bell.",
+      "Phone alerts come right after the save: expenses to approve, approval decisions, UPI payments sent by students, and more.",
+      "Every morning you get a short summary of what to look at today.",
+      "Alerts come in your own language — Hindi if you use the app in Hindi.",
+      "Turn alerts on or off for each phone or computer, from **My profile**.",
       "Each alert is shown only to people with that right. A caretaker doesn't see expenses to approve.",
     ],
     shots: [
@@ -844,7 +904,7 @@ export const FEATURES = [
     ],
     roles: [{ role: "Everyone who signs in", can: "Sees only their own hostels and the to-dos they have rights for." }],
     related: ["reports", "bed-map", "dues-reminders"],
-    guides: ["confirm-a-upi-payment", "approve-or-reject-an-expense"],
+    guides: ["turn-on-phone-notifications", "confirm-a-upi-payment", "approve-or-reject-an-expense"],
   },
 ];
 

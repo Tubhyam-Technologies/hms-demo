@@ -6,7 +6,7 @@ import { CheckList, CtaBand, Note, PageHero, Screenshot } from "@/components/ui"
 export const metadata = pageMeta({
   title: "Getting started: set up your hostel step by step",
   description:
-    "Set up Hostel Saathi in an afternoon: sign in, choose English or Hindi, add your hostel, add rooms and beds in bulk, add staff, check in students and make your first bills.",
+    "Set up Hostel Saathi in an afternoon: sign in, choose English or Hindi, add your hostel, add rooms and students from Excel, add staff, make your first bills and get alerts on your phone.",
   path: "/getting-started/",
 });
 
@@ -23,10 +23,10 @@ const STEPS = [
     title: "Sign in and choose your language",
     text: [
       "Open the sign-in page on your phone or computer.",
-      "Sign in with **email and password**, or with your **mobile number and OTP**.",
+      "Type your **email or mobile number** and your **Password**, then tap **Sign in**.",
       "Choose **English** or **हिंदी**. You can change it later in **My profile**.",
     ],
-    shot: { file: "gs-sign-in.png", caption: "Sign in with mobile OTP, in Hindi", frame: "phone" },
+    shot: { file: "gs-sign-in.png", caption: "Sign-in page, in Hindi", frame: "phone" },
   },
   {
     title: "Set up your business: add your hostel",
@@ -41,9 +41,10 @@ const STEPS = [
   {
     title: "Add rooms and beds in bulk",
     text: [
-      "Go to **Rooms → Add rooms → Many rooms**.",
-      "Type the first and last room number (for example 101 to 110), the floor, beds per room, AC or non-AC, and the rent.",
-      "Tap **Save**. All beds are created at once. Repeat for each floor.",
+      "Go to **Rooms & beds → Add many rooms**.",
+      "Type the first and last room number (for example 101 to 110), beds per room and the rent. Tap **Add another floor** for the next floor.",
+      "Tap **Add rooms**. All beds are made at once.",
+      "Already have a list in Excel? Use **Rooms & beds → Add from Excel** instead.",
     ],
     shot: { file: "gs-add-rooms.png", caption: "Add rooms 101 to 110 in one go", frame: "phone" },
   },
@@ -59,9 +60,9 @@ const STEPS = [
   {
     title: "Check in your students",
     text: [
-      "Open the **Bed map**, tap a bed and tap **Check in**.",
+      "Open **Rooms & beds**, tap a vacant bed and tap **Check in a student**.",
       "Rent fills in from the bed. Enter the deposit, tick consent and add the ID proof.",
-      "Move existing students in the same way — use their real check-in date.",
+      "Have many students already? Use **Students → Add from Excel** to add them all at once, past students too.",
     ],
     shot: { file: "gs-check-in.png", caption: "Check in a student from the bed map", frame: "phone" },
   },
@@ -74,6 +75,15 @@ const STEPS = [
     ],
     shot: { file: "gs-first-bills.png", caption: "A draft bill, ready to check and issue", frame: "laptop" },
   },
+  {
+    title: "Put it on your home screen",
+    text: [
+      "Add Hostel Saathi to your phone's home screen. It opens like any other app.",
+      "Go to **My profile → Phone notifications** and tap **Turn on for this device**.",
+      "You get alerts for approvals and payments, and a summary every morning.",
+    ],
+    shot: { file: "notifications.png", caption: "Alerts for what needs your attention", frame: "phone" },
+  },
 ];
 
 export default function GettingStarted() {
@@ -81,7 +91,7 @@ export default function GettingStarted() {
     <>
       <PageHero
         title="Getting started"
-        lead="Seven simple steps from sign-in to your first bills. Most owners finish in an afternoon."
+        lead="Eight simple steps from sign-in to alerts on your phone. Most owners finish in an afternoon."
         crumbs={[{ label: "Getting started" }]}
       />
       <div className={`${wrap} py-10 md:py-16`}>

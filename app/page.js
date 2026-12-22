@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Icon } from "@/lib/icons";
 import { pageMeta } from "@/lib/seo";
 import { arrow, arrowLink, btn, iconBox, lead, section, wrap } from "@/lib/styles";
-import { CtaBand, Path, SectionHead } from "@/components/ui";
+import { CtaBand, FeatureLink, Path, SectionHead } from "@/components/ui";
 import HeroVisual from "@/components/HeroVisual";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import BedDemo from "@/components/BedDemo";
@@ -43,8 +43,17 @@ const MODULES = [
   { icon: "chart", label: "Reports & P&L" },
 ];
 
+const NEW_IN_APP = [
+  { icon: "sheet", title: "Rooms and students from Excel", text: "Already have a list? Add every room, bed and student, past students too, from one Excel file.", href: "/guides/add-rooms-from-excel/" },
+  { icon: "building", title: "Many floors in one go", text: "Type 101 to 110, tap **Add another floor**, and the next floor fills in by itself.", href: "/features/bed-map/" },
+  { icon: "bell", title: "Alerts on your phone", text: "Approvals, payments sent by students and a morning summary, in English or Hindi.", href: "/guides/turn-on-phone-notifications/" },
+  { icon: "receipt", title: "Your logo on bills", text: "Add your logo, colour and footer to each hostel's bills and receipts.", href: "/guides/set-your-bill-format/" },
+  { icon: "trash", title: "Clean up old students", text: "Delete students who left long ago. Their bills stay safe for your accounts.", href: "/guides/delete-students-who-have-left/" },
+  { icon: "utensils", title: "Food from Excel", text: "Add dishes, the weekly menu, tiffin customers and extra meals from Excel.", href: "/features/food/" },
+];
+
 const PROMISES = [
-  { icon: "smartphone", title: "Works on any phone", text: "Open it in the browser. No app to install." },
+  { icon: "smartphone", title: "Works on any phone", text: "Put it on your home screen. It opens like an app and sends alerts." },
   { icon: "languages", title: "हिंदी and English", text: "Each person picks their own language." },
   { icon: "building", title: "Every hostel separate", text: "Own rooms, bills and staff, on one dashboard." },
   { icon: "database", title: "Your data backed up", text: "Encrypted backup every night. Download it all in Excel." },
@@ -74,7 +83,7 @@ export default function Home() {
               <a className={btn("outline", "lg")} href="#try"><Icon name="bed" className="size-5" /> Try the bed map</a>
             </div>
             <ul className="mt-7 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[.95rem] font-medium lg:justify-start">
-              {["14-day free trial", "No app to install", "Works on any phone"].map((t) => (
+              {["14-day free trial", "Works on any phone"].map((t) => (
                 <li key={t} className="flex items-center gap-1.5"><Icon name="checkCircle" className="size-4.5 text-accent" /> {t}</li>
               ))}
             </ul>
@@ -117,6 +126,17 @@ export default function Home() {
         </SectionHead>
         <FeatureExplorer items={explorer} />
         <p className="mt-10 text-center"><Link className={btn("outline", "lg")} href="/features/">See all features <Icon name="arrowRight" className={arrow} /></Link></p>
+      </section>
+
+      <section className={`${wrap} pb-16 md:pb-24`} aria-labelledby="new-h">
+        <SectionHead id="new-h" title="New in Hostel Saathi" center>
+          We keep adding what hostel owners ask for. These came in December.
+        </SectionHead>
+        <ul className="rise-group grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {NEW_IN_APP.map((n) => (
+            <li key={n.title}><FeatureLink href={n.href} icon={n.icon} title={n.title}>{n.text}</FeatureLink></li>
+          ))}
+        </ul>
       </section>
 
       <section className="on-dark relative isolate overflow-hidden bg-dark text-[#cfcabb]" aria-labelledby="remind">

@@ -55,7 +55,7 @@ export const softwareLd = {
   url: absUrl("/"),
   applicationCategory: "BusinessApplication",
   applicationSubCategory: "Hostel and PG management",
-  operatingSystem: "Web browser (Android, iPhone, Windows, Mac)",
+  operatingSystem: "Android, iOS",
   inLanguage: ["en", "hi"],
   description:
     "Hostel and PG management app for India: bed map, student check-in and check-out, automatic monthly bills, payments, WhatsApp dues reminders, expenses, staff attendance and salary, food and tiffin, and profit and loss reports.",

@@ -1,7 +1,15 @@
 export const FAQ = [
   {
-    q: "Does it work on a phone? Do I need to install anything?",
-    a: "Yes, it works on any smartphone, tablet or computer. Nothing to install — open it in your phone's browser (Chrome, Safari) and sign in. You can add it to your home screen like an app.",
+    q: "Does it work on my phone?",
+    a: "Yes. It works on Android phones, iPhones, tablets and computers. Add it to your home screen and it opens like any other app, with alerts on your phone.",
+  },
+  {
+    q: "I already keep my rooms and students in Excel. Do I have to type everything again?",
+    a: "No. Use **Rooms & beds → Add from Excel**, then **Students → Add from Excel**. Download our template, paste your data and tap **Check**. Past students can be added too. Staff and food (dishes, menu, tiffin customers) can also be added from Excel.",
+  },
+  {
+    q: "Will I get alerts on my phone?",
+    a: "Yes. Open **My profile → Phone notifications** and tap **Turn on for this device**. You get alerts for approvals and payments sent by students, and a short summary every morning — in English or Hindi.",
   },
   {
     q: "Is it in Hindi?",

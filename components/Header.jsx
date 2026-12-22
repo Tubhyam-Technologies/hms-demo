@@ -84,7 +84,7 @@ export default function Header() {
           </nav>
           <div className="ml-auto flex items-center gap-2 lg:ml-0">
             <a className="hidden min-h-11 items-center gap-2 px-2 text-[.95rem] font-semibold text-ink transition hover:text-accent xl:inline-flex" href={`tel:${site.phoneTel}`}>
-              <Icon name="phone" className="size-4.5 text-accent" /> {site.phoneDisplay}
+              <Icon name="phone" className="size-4.5 text-accent" /> Call us
             </a>
             <span className="hidden sm:block"><Link className={btn("primary", "sm")} href="/contact/">Book a demo</Link></span>
             <button ref={btnRef} type="button" className={`${iconBtn} lg:hidden`} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(true)}>
@@ -125,7 +125,7 @@ export default function Header() {
             </nav>
             <div className="mt-auto grid gap-2.5">
               <Link className={btn("primary", "lg")} href="/contact/" onClick={() => setOpen(false)}>Book a free demo</Link>
-              <a className={btn("outline", "lg")} href={`tel:${site.phoneTel}`}><Icon name="phone" className="size-5" /> {site.phoneDisplay}</a>
+              <a className={btn("outline", "lg")} href={`tel:${site.phoneTel}`}><Icon name="phone" className="size-5" /> Call us</a>
               {site.companySite && (
                 <a className="mt-1 inline-flex min-h-11 items-center gap-2 text-[.95rem]" href={site.companySite}>
                   <Icon name="arrowLeft" className="size-4.5" /> Back to {site.companyName}
