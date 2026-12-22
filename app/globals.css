@@ -1,21 +1,30 @@
 @import "tailwindcss";
 
-/* ───────── Hostel Saathi theme. Change a colour here and the whole site follows. ───────── */
+/* ───────── Hostel Saathi theme: the same palette and fonts as tubhyamtech.com.
+   Change a colour here and the whole site follows. ───────── */
 @theme {
-  --font-sans: "Plus Jakarta Sans Variable", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Inter Variable", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
 
-  --color-brand: #2563eb;        /* blue: buttons, links, selected items */
-  --color-brand-deep: #1d4ed8;
-  --color-brand-soft: #eaf1ff;   /* light blue boxes behind icons */
-  --color-mist: #f5f8fd;         /* light grey-blue bands and cards */
-  --color-line: #e3e8f1;         /* borders */
-  --color-ink: #0f172a;          /* headings and strong text */
-  --color-body: #475569;         /* normal text */
-  --color-dark: #0b1220;         /* footer and dark band */
+  --color-paper: #f4f1ea;        /* page background (warm paper) */
+  --color-white: #fffdf9;        /* cards */
+  --color-mist: #ebe6dc;         /* darker paper bands */
+  --color-line: #ddd6c8;         /* borders */
+  --color-ink: #15140f;          /* headings, main buttons */
+  --color-body: #5d594f;         /* normal text */
+  --color-dark: #15140f;         /* footer and dark bands */
+  --color-accent: #e8501c;       /* company orange: hover, highlights */
+  --color-accent-ink: #b83a0e;
+  --color-accent-soft: #fbe3d6;
+  --color-brand: #2b4acb;        /* Hostel Saathi indigo: icons, links, selected items */
+  --color-brand-deep: #2139a3;
+  --color-brand-soft: #e2e7f8;
   --color-wa: #0c7a43;
-  --color-good: #15803d;
+  --color-good: #1f6b45;
 
-  --radius-card: 1.25rem;
+  --radius-card: 1rem;
   --ease-out-soft: cubic-bezier(.2, .7, .2, 1);
 
   --animate-page: page-in .45s var(--ease-out-soft) backwards;
@@ -35,31 +44,41 @@
 
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; interpolate-size: allow-keywords; }
-  body { @apply bg-white font-sans text-[1.0625rem] leading-[1.65] text-body antialiased overflow-x-clip; }
-  h1, h2, h3 { @apply text-ink font-bold text-balance; }
+  body { @apply bg-paper font-sans text-[1.0625rem] leading-[1.65] text-body antialiased overflow-x-clip; }
+  h1, h2, h3 { @apply font-display text-ink font-bold text-balance; }
   strong, b { @apply font-semibold text-ink; }
   button, summary, label:has(input[type="checkbox"]) { cursor: pointer; }
-  :focus-visible { outline: 3px solid var(--color-brand); outline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
   .on-dark :focus-visible { outline-color: #fff; }
   main:focus { outline: none; }
   input[type="range"] { accent-color: var(--color-brand); }
-  ::selection { background: var(--color-brand-soft); color: var(--color-ink); }
+  ::selection { background: var(--color-accent); color: #fff; }
 }
 
 /* Headings */
-@utility h-display { font-size: clamp(2.25rem, 6.4vw, 4.1rem); line-height: 1.07; letter-spacing: -.035em; font-weight: 800; }
-@utility h-page { font-size: clamp(2rem, 4.8vw, 3.2rem); line-height: 1.1; letter-spacing: -.03em; font-weight: 800; }
-@utility h-section { font-size: clamp(1.75rem, 3.8vw, 2.6rem); line-height: 1.15; letter-spacing: -.025em; font-weight: 800; }
+@utility h-display { font-size: clamp(2.4rem, 5.4vw, 3.9rem); line-height: 1.05; letter-spacing: -.035em; font-weight: 700; }
+@utility h-page { font-size: clamp(2.1rem, 4.8vw, 3.4rem); line-height: 1.08; letter-spacing: -.03em; font-weight: 700; }
+@utility h-section { font-size: clamp(1.8rem, 3.8vw, 2.75rem); line-height: 1.1; letter-spacing: -.025em; font-weight: 700; }
+
+/* Highlighted words in a heading: italic serif in orange, as on tubhyamtech.com */
+@utility hl { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; color: var(--color-accent-ink); }
+
+/* Small label above a heading, with an orange dash */
+@utility eyebrow {
+  display: inline-flex; align-items: center; gap: .6rem;
+  font: 500 .76rem/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--color-body);
+  &::before { content: ""; width: 22px; height: 2px; background: var(--color-accent); }
+}
 
 /* Soft blue glow with a faint grid: top of every page */
 @utility hero-bg {
   background:
-    radial-gradient(60% 70% at 85% 0%, rgb(37 99 235 / .13), transparent 70%),
-    radial-gradient(45% 55% at 0% 100%, rgb(14 165 233 / .08), transparent 70%),
-    #f8faff;
+    radial-gradient(55% 65% at 90% 0%, rgb(43 74 203 / .10), transparent 70%),
+    radial-gradient(45% 55% at 0% 100%, rgb(232 80 28 / .07), transparent 70%),
+    var(--color-paper);
   &::before {
     content: ""; position: absolute; inset: 0; pointer-events: none;
-    background-image: linear-gradient(to right, rgb(15 23 42 / .045) 1px, transparent 1px), linear-gradient(to bottom, rgb(15 23 42 / .045) 1px, transparent 1px);
+    background-image: linear-gradient(to right, rgb(21 20 15 / .05) 1px, transparent 1px), linear-gradient(to bottom, rgb(21 20 15 / .05) 1px, transparent 1px);
     background-size: 44px 44px;
     mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 30%, transparent 75%);
   }
@@ -68,7 +87,7 @@
 /* A text link inside a sentence */
 @utility link {
   color: var(--color-brand); font-weight: 600;
-  text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; text-decoration-color: rgb(37 99 235 / .35);
+  text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; text-decoration-color: rgb(43 74 203 / .35);
   &:hover { color: var(--color-brand-deep); text-decoration-color: currentColor; }
 }
 
@@ -104,7 +123,7 @@ dialog.lightbox {
 }
 dialog.lightbox[open] { opacity: 1; transform: none; }
 @starting-style { dialog.lightbox[open] { opacity: 0; transform: translateY(24px) scale(.97); } }
-dialog.lightbox::backdrop { background: rgb(11 18 32 / .75); backdrop-filter: blur(4px); }
+dialog.lightbox::backdrop { background: rgb(21 20 15 / .75); backdrop-filter: blur(4px); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

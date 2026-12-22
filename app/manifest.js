@@ -9,8 +9,8 @@ export default function manifest() {
     description: "Hostel and PG management app: rooms, students, rent, dues, expenses, staff, food and profit.",
     start_url: "/",
     display: "standalone",
-    background_color: "#ffffff",
-    theme_color: "#2563eb",
+    background_color: "#f4f1ea",
+    theme_color: "#f4f1ea",
     lang: "en-IN",
     icons: [
       { src: "/icon-192.png", sizes: "192x192", type: "image/png" },

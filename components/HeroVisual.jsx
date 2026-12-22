@@ -34,11 +34,11 @@ export default function HeroVisual() {
 
       {/* laptop */}
       <div className="hidden sm:block sm:pl-14 lg:pl-16">
-        <div className="rounded-[1.1rem] bg-slate-900 p-2 shadow-[0_40px_80px_-30px_rgb(15_23_42/.55)] ring-1 ring-slate-900/10">
+        <div className="rounded-[1.1rem] bg-ink p-2 shadow-[0_40px_80px_-30px_rgb(21_20_15/.55)] ring-1 ring-slate-900/10">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/screenshots/dashboard.png" alt="App on a computer: dashboard" width={1280} height={800} fetchPriority="high" className="block aspect-[1280/800] w-full rounded-[.6rem] bg-white object-cover object-top" />
         </div>
-        <div aria-hidden="true" className="mx-auto h-3 w-[108%] -translate-x-[3.7%] rounded-b-2xl bg-gradient-to-b from-slate-300 to-slate-400" />
+        <div aria-hidden="true" className="mx-auto h-3 w-[108%] -translate-x-[3.7%] rounded-b-2xl bg-gradient-to-b from-[#d6cfc0] to-[#bdb5a4]" />
       </div>
 
       {/* phone */}
@@ -47,7 +47,7 @@ export default function HeroVisual() {
           type="button"
           onClick={() => pick((active + 1) % SCREENS.length)}
           aria-label={`App screen: ${SCREENS[active].label}. Show the next screen`}
-          className="block w-full animate-pop rounded-[2.4rem] bg-slate-900 p-2 shadow-[0_30px_60px_-20px_rgb(15_23_42/.6)] ring-1 ring-white/10 [animation-delay:.2s] sm:rounded-[1.8rem] sm:p-1.5"
+          className="block w-full animate-pop rounded-[2.4rem] bg-ink p-2 shadow-[0_30px_60px_-20px_rgb(21_20_15/.6)] ring-1 ring-white/10 [animation-delay:.2s] sm:rounded-[1.8rem] sm:p-1.5"
         >
           <span className="relative block aspect-[360/780] overflow-hidden rounded-[1.95rem] bg-white sm:rounded-[1.4rem]">
             {SCREENS.map((s, i) => (
@@ -69,11 +69,11 @@ export default function HeroVisual() {
       </div>
 
       {/* floating note, wide screens */}
-      <div aria-hidden="true" className="absolute top-[8%] -right-2 hidden animate-float items-center gap-3 rounded-2xl border border-line bg-white/95 px-4 py-3 shadow-[0_18px_40px_-18px_rgb(15_23_42/.35)] backdrop-blur lg:flex">
+      <div aria-hidden="true" className="absolute top-[8%] -right-2 hidden animate-float items-center gap-3 rounded-2xl border border-line bg-white/95 px-4 py-3 shadow-[0_18px_40px_-18px_rgb(21_20_15/.35)] backdrop-blur lg:flex">
         <span className="grid size-10 place-items-center rounded-xl bg-[#25d366] text-white"><WhatsAppIcon className="size-6" /></span>
         <span className="leading-tight"><strong className="block text-[.95rem]">Rent reminder ready</strong><span className="text-sm">Opens in your WhatsApp</span></span>
       </div>
-      <div aria-hidden="true" className="absolute right-[6%] -bottom-6 hidden animate-float items-center gap-3 rounded-2xl border border-line bg-white/95 px-4 py-3 shadow-[0_18px_40px_-18px_rgb(15_23_42/.35)] backdrop-blur [animation-delay:-3s] lg:flex">
+      <div aria-hidden="true" className="absolute right-[6%] -bottom-6 hidden animate-float items-center gap-3 rounded-2xl border border-line bg-white/95 px-4 py-3 shadow-[0_18px_40px_-18px_rgb(21_20_15/.35)] backdrop-blur [animation-delay:-3s] lg:flex">
         <span className="grid size-10 place-items-center rounded-xl bg-green-100 text-good"><Icon name="checkCircle" className="size-5.5" /></span>
         <span className="leading-tight"><strong className="block text-[.95rem]">Bed 204-B checked in</strong><span className="text-sm">Rent starts today</span></span>
       </div>
@@ -82,7 +82,7 @@ export default function HeroVisual() {
       <div className="mt-5 flex items-center justify-center gap-2 sm:mt-14 lg:hidden" role="group" aria-label="Choose an app screen">
         {SCREENS.map((s, i) => (
           <button key={s.file} type="button" aria-pressed={i === active} onClick={() => pick(i)} className="group grid h-11 place-items-center px-0.5" title={s.label}>
-            <span className={`block h-2 rounded-full transition-all duration-300 ${i === active ? "w-7 bg-brand" : "w-2 bg-slate-300 group-hover:bg-slate-400"}`} />
+            <span className={`block h-2 rounded-full transition-all duration-300 ${i === active ? "w-7 bg-brand" : "w-2 bg-line group-hover:bg-body/40"}`} />
             <span className="sr-only">{s.label}</span>
           </button>
         ))}

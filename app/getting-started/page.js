@@ -91,7 +91,7 @@ export default function GettingStarted() {
         <ol className="mt-12 md:mt-20">
           {STEPS.map((s, i) => (
             <li key={s.title} className="relative grid items-center gap-x-16 gap-y-8 pb-16 pl-16 not-last:before:absolute not-last:before:top-14 not-last:before:bottom-2 not-last:before:left-[23px] not-last:before:w-0.5 not-last:before:bg-line md:pb-24 md:pl-24 lg:grid-cols-[1fr_1.05fr]">
-              <span aria-hidden="true" className="absolute top-0 left-0 grid size-12 place-items-center rounded-xl bg-brand text-2xl font-bold text-white shadow-[0_8px_18px_-8px_rgb(37_99_235/.7)]">{i + 1}</span>
+              <span aria-hidden="true" className="absolute top-0 left-0 grid size-12 place-items-center rounded-xl bg-brand text-2xl font-bold text-white shadow-[0_8px_18px_-8px_rgb(43_74_203/.7)]">{i + 1}</span>
               <div className="min-w-0 self-start pt-1 lg:pt-0">
                 <h2 className="mb-5 text-3xl leading-tight tracking-tight md:text-4xl"><span className="sr-only">Step {i + 1}: </span>{s.title}</h2>
                 <CheckList items={s.text} />

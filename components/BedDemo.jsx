@@ -87,7 +87,7 @@ export default function BedDemo({ wide = false }) {
 
       {/* On phones this first part sticks to the bottom of the screen, so a tap on any bed shows its result at once. */}
       <div className="contents lg:block lg:border-l lg:border-line lg:bg-white lg:p-8">
-        <div className="sticky bottom-0 z-10 border-t border-line bg-white px-5 pt-4 pb-3 shadow-[0_-14px_24px_-18px_rgb(15_23_42/.3)] lg:static lg:border-0 lg:p-0 lg:shadow-none">
+        <div className="sticky bottom-0 z-10 border-t border-line bg-white px-5 pt-4 pb-3 shadow-[0_-14px_24px_-18px_rgb(21_20_15/.3)] lg:static lg:border-0 lg:p-0 lg:shadow-none">
           <div key={bed.id + bed.s} className="flex animate-pop flex-wrap items-center gap-x-3 gap-y-1 lg:block">
             <h3 className="text-2xl tracking-tight lg:text-3xl">Bed {bed.id}</h3>
             <p className={`inline-flex items-center gap-2 rounded-lg px-2.5 py-0.5 font-semibold lg:mt-3 lg:px-3 lg:py-1 ${BED[bed.s].tile}`}><Icon name={status[bed.s].icon} className="size-4.5" /> {status[bed.s].label}</p>
@@ -102,7 +102,7 @@ export default function BedDemo({ wide = false }) {
         </div>
         <div className="-mt-px bg-white px-5 pb-5 lg:mt-2 lg:p-0">
           <p><strong className="tabular-nums">{staying} of {beds.length}</strong> beds have a student</p>
-          <div className="my-2.5 h-2.5 overflow-hidden rounded-full bg-slate-100" aria-hidden="true"><span className="block h-full rounded-full bg-brand transition-[width] duration-500 ease-out-soft" style={{ width: `${(staying / beds.length) * 100}%` }} /></div>
+          <div className="my-2.5 h-2.5 overflow-hidden rounded-full bg-mist" aria-hidden="true"><span className="block h-full rounded-full bg-brand transition-[width] duration-500 ease-out-soft" style={{ width: `${(staying / beds.length) * 100}%` }} /></div>
           <p>Monthly rent: <strong className="tabular-nums">₹{(staying * RENT).toLocaleString("en-IN")}</strong></p>
           <button type="button" className="mt-3 min-h-11 font-semibold text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand" onClick={reset}>Start again</button>
         </div>

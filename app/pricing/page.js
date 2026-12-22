@@ -77,7 +77,7 @@ export default function PricingPage() {
         <h3 className="mt-16 mb-5 text-2xl">Pay by UPI for 3 months, 6 months or a year</h3>
         <dl className="grid gap-3 sm:grid-cols-3">
           {PERIODS.map(([period, off], i) => (
-            <div key={period} className={`flex flex-wrap items-baseline justify-between gap-x-4 rounded-card p-6 ${i === 2 ? "bg-brand text-white shadow-[0_16px_36px_-16px_rgb(37_99_235/.6)]" : "border border-line bg-white"}`}>
+            <div key={period} className={`flex flex-wrap items-baseline justify-between gap-x-4 rounded-card p-6 ${i === 2 ? "bg-brand text-white shadow-[0_16px_36px_-16px_rgb(43_74_203/.6)]" : "border border-line bg-white"}`}>
               <dt className="text-lg">{period}</dt>
               <dd className={`text-3xl font-semibold tracking-tight ${i === 2 ? "text-white" : "text-ink"}`}>{off}</dd>
             </div>
@@ -90,7 +90,7 @@ export default function PricingPage() {
           <SectionHead id="plans" title="Three plans">Start with the free trial. It has every Pro feature. Then pick the plan that fits.</SectionHead>
           <div className="rise-group grid items-stretch gap-4 lg:grid-cols-3">
             {PLANS.map((p) => (
-              <div key={p.name} className={`flex flex-col rounded-card p-7 md:p-9 ${p.featured ? "on-dark bg-brand text-white/85 shadow-[0_24px_50px_-20px_rgb(37_99_235/.6)] lg:-my-3 lg:py-12" : "border border-line bg-white"}`}>
+              <div key={p.name} className={`flex flex-col rounded-card p-7 md:p-9 ${p.featured ? "on-dark bg-brand text-white/85 shadow-[0_24px_50px_-20px_rgb(43_74_203/.6)] lg:-my-3 lg:py-12" : "border border-line bg-white"}`}>
                 <h3 className={`text-3xl tracking-tight ${p.featured ? "text-white" : ""}`}>{p.name}</h3>
                 <p className="mt-2 text-lg leading-snug">{p.for}</p>
                 {p.featured && <p className="mt-3 self-start rounded-full bg-white/15 px-3 py-1 text-sm font-semibold text-white">Included in the free trial</p>}

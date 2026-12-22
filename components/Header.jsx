@@ -16,7 +16,7 @@ export const NAV = [
   { href: "/faq/", label: "FAQ" },
 ];
 
-const iconBtn = "grid size-11 place-items-center rounded-xl border border-line bg-white text-ink transition hover:border-brand/40 hover:text-brand active:scale-95";
+const iconBtn = "grid size-11 place-items-center rounded-xl border border-line bg-white text-ink transition hover:border-ink active:scale-95";
 
 export default function Header() {
   const pathname = usePathname() || "/";
@@ -64,7 +64,7 @@ export default function Header() {
   return (
     <>
       <a className="absolute -top-20 left-2 z-[60] rounded-xl bg-brand px-4 py-3 text-white focus:top-2" href="#main">Skip to content</a>
-      <header className="sticky top-0 z-50 border-b border-line/80 bg-white/85 backdrop-blur-lg">
+      <header className="sticky top-0 z-50 border-b border-line bg-paper/85 backdrop-blur-lg">
         <div className={`${wrap} flex h-16 items-center gap-6`}>
           <Logo />
           <nav className="mx-auto hidden lg:block" aria-label="Main">
@@ -74,7 +74,7 @@ export default function Header() {
                   <Link
                     href={n.href}
                     aria-current={isActive(n.href) ? "page" : undefined}
-                    className="inline-flex min-h-10 items-center rounded-lg px-3 text-[.95rem] font-semibold text-body transition-colors hover:bg-mist hover:text-ink aria-[current]:bg-brand-soft aria-[current]:text-brand"
+                    className="relative inline-flex min-h-10 items-center px-3 text-[.95rem] font-medium text-body transition-colors after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 hover:text-ink hover:after:scale-x-100 aria-[current]:text-ink aria-[current]:after:scale-x-100"
                   >
                     {n.label}
                   </Link>
@@ -83,8 +83,8 @@ export default function Header() {
             </ul>
           </nav>
           <div className="ml-auto flex items-center gap-2 lg:ml-0">
-            <a className="hidden min-h-11 items-center gap-2 px-2 text-[.95rem] font-semibold text-ink transition hover:text-brand xl:inline-flex" href={`tel:${site.phoneTel}`}>
-              <Icon name="phone" className="size-4.5 text-brand" /> {site.phoneDisplay}
+            <a className="hidden min-h-11 items-center gap-2 px-2 text-[.95rem] font-semibold text-ink transition hover:text-accent xl:inline-flex" href={`tel:${site.phoneTel}`}>
+              <Icon name="phone" className="size-4.5 text-accent" /> {site.phoneDisplay}
             </a>
             <span className="hidden sm:block"><Link className={btn("primary", "sm")} href="/contact/">Book a demo</Link></span>
             <button ref={btnRef} type="button" className={`${iconBtn} lg:hidden`} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(true)}>
@@ -99,7 +99,7 @@ export default function Header() {
         <div className="fixed inset-0 z-[55]" id="mobile-menu">
           <div className="absolute inset-0 animate-fade bg-dark/50 backdrop-blur-sm" onClick={() => setOpen(false)} />
           <div
-            className="absolute inset-y-0 right-0 flex w-[min(88vw,380px)] animate-drawer flex-col overflow-y-auto rounded-l-3xl bg-white px-5 pt-3 pb-6 shadow-2xl"
+            className="absolute inset-y-0 right-0 flex w-[min(88vw,380px)] animate-drawer flex-col overflow-y-auto rounded-l-3xl bg-paper px-5 pt-3 pb-6 shadow-2xl"
             role="dialog" aria-modal="true" aria-label="Menu" ref={panelRef}
           >
             <div className="flex items-center justify-between">
@@ -115,7 +115,7 @@ export default function Header() {
                   const on = n.href === "/" ? pathname === "/" : isActive(n.href);
                   return (
                     <li key={n.href} className="animate-pop" style={{ animationDelay: `${60 + i * 30}ms` }}>
-                      <Link href={n.href} onClick={() => setOpen(false)} aria-current={on ? "page" : undefined} className="flex min-h-12 items-center justify-between rounded-xl px-3 text-lg font-semibold text-ink transition hover:bg-mist aria-[current]:bg-brand-soft aria-[current]:text-brand">
+                      <Link href={n.href} onClick={() => setOpen(false)} aria-current={on ? "page" : undefined} className="flex min-h-12 items-center justify-between rounded-xl px-3 text-lg font-semibold text-ink transition hover:bg-mist aria-[current]:bg-mist aria-[current]:text-accent-ink">
                         {n.label} <Icon name="chevronRight" className="size-5 text-body/50" />
                       </Link>
                     </li>

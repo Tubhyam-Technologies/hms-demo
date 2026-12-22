@@ -19,7 +19,7 @@ export default function OldNew() {
         <button type="button" className={segBtn} aria-pressed={now} onClick={() => setNow(true)}>With Hostel Saathi</button>
       </div>
       {/* Old: a ruled register page. New: a clean dark screen. */}
-      <dl className={`relative mt-5 pr-6 pl-16 transition-all duration-500 ease-out-soft md:pr-10 md:pl-20 ${now ? "rounded-card bg-brand shadow-[0_24px_50px_-24px_rgb(37_99_235/.6)]" : "-rotate-1 rounded-md bg-[#fdf5d8] shadow-[0_18px_40px_-24px_rgb(80_60_10/.6)]"}`}>
+      <dl className={`relative mt-5 pr-6 pl-16 transition-all duration-500 ease-out-soft md:pr-10 md:pl-20 ${now ? "rounded-card bg-brand shadow-[0_24px_50px_-24px_rgb(43_74_203/.6)]" : "-rotate-1 rounded-md bg-[#fdf5d8] shadow-[0_18px_40px_-24px_rgb(80_60_10/.6)]"}`}>
         <span aria-hidden="true" className={`absolute inset-y-0 left-11 w-0.5 bg-[#e08f8f] transition-opacity duration-300 md:left-14 ${now ? "opacity-0" : ""}`} />
         {ROWS.map((r) => (
           <div key={r.topic} className={`relative border-b py-5 transition-colors duration-500 last:border-0 ${now ? "border-white/20" : "border-[#b9cfe8]"}`}>

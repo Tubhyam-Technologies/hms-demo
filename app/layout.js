@@ -1,4 +1,7 @@
-import "@fontsource-variable/plus-jakarta-sans";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource/instrument-serif/latin-400-italic.css";
+import "@fontsource/jetbrains-mono/latin-500.css";
 import "./globals.css";
 import site from "@/site.config";
 import Header from "@/components/Header";
@@ -31,7 +34,7 @@ export const metadata = {
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#ffffff",
+  themeColor: "#f4f1ea",
 };
 
 export default function RootLayout({ children }) {

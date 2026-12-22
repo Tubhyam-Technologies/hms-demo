@@ -9,9 +9,9 @@ export default function StepList({ steps }) {
   const n = done.filter(Boolean).length;
   return (
     <>
-      <div className="sticky top-16 z-10 bg-white py-3">
+      <div className="sticky top-16 z-10 bg-paper py-3">
         <p aria-live="polite" className="font-semibold text-ink">{n === 0 ? "Tick each step as you do it." : n === steps.length ? "All steps done." : `${n} of ${steps.length} steps done`}</p>
-        <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-slate-100" aria-hidden="true"><span className="block h-full rounded-full bg-brand transition-[width] duration-500 ease-out-soft" style={{ width: `${(n / steps.length) * 100}%` }} /></div>
+        <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-mist" aria-hidden="true"><span className="block h-full rounded-full bg-brand transition-[width] duration-500 ease-out-soft" style={{ width: `${(n / steps.length) * 100}%` }} /></div>
       </div>
       <ol className="mt-3 grid gap-2.5">
         {steps.map((s, i) => (

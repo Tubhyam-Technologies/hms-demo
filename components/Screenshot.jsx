@@ -17,7 +17,7 @@ export function Screenshot({ file, caption, frame = "phone", priority = false, s
         type="button" onClick={() => dialog.current.showModal()} aria-label={`See larger: ${caption}`}
         className={`group relative block w-full cursor-zoom-in transition-transform duration-500 ease-out-soft hover:-translate-y-1.5 ${isPhone ? (small ? "max-w-[210px]" : "max-w-[250px]") : "max-w-[820px]"}`}
       >
-        <span className={`block bg-slate-900 shadow-[0_30px_60px_-28px_rgb(15_23_42/.6)] ${isPhone ? "rounded-[2.2rem] p-2" : "rounded-2xl p-2"}`}>
+        <span className={`block bg-ink shadow-[0_30px_60px_-28px_rgb(21_20_15/.6)] ${isPhone ? "rounded-[2.2rem] p-2" : "rounded-2xl p-2"}`}>
           <span className={`block overflow-hidden bg-brand-soft ${isPhone ? "aspect-[360/780] rounded-[1.75rem]" : "aspect-[1280/800] rounded-[.65rem]"}`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={src} alt={`App screen: ${caption}`} {...size} loading={priority ? "eager" : "lazy"} decoding="async" className="size-full object-cover object-top" />

@@ -21,9 +21,9 @@ export function PageHero({ title, lead, crumbs = [], visual, children }) {
                   <li key={c.label} className="flex items-center gap-1.5">
                     {i > 0 && <Icon name="chevronRight" className="size-3.5 text-body/50" />}
                     {c.href ? (
-                      <Link className="inline-block py-1 text-body transition hover:text-brand" href={c.href}>{c.label}</Link>
+                      <Link className="inline-block py-1 text-body transition hover:text-accent" href={c.href}>{c.label}</Link>
                     ) : (
-                      <span aria-current="page" className="text-brand">{c.label}</span>
+                      <span aria-current="page" className="text-accent-ink">{c.label}</span>
                     )}
                   </li>
                 ))}
@@ -58,7 +58,7 @@ export function FeatureLink({ href, icon, title, children }) {
   return (
     <Link
       href={href}
-      className="group/btn grid h-full grid-cols-[auto_1fr] content-start gap-x-4 rounded-card border border-line bg-white p-5 transition duration-300 ease-out-soft hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-[0_16px_36px_-16px_rgb(37_99_235/.35)] sm:flex sm:flex-col sm:p-6"
+      className="group/btn grid h-full grid-cols-[auto_1fr] content-start gap-x-4 rounded-card border border-line bg-white p-5 transition duration-300 ease-out-soft hover:-translate-y-0.5 hover:border-ink/30 hover:shadow-[0_16px_36px_-18px_rgb(21_20_15/.3)] sm:flex sm:flex-col sm:p-6"
     >
       <span className={`${iconBox} transition-colors duration-300 group-hover/btn:bg-brand group-hover/btn:text-white`}><Icon name={icon} className="size-5.5" /></span>
       <h3 className="self-center text-lg leading-snug sm:mt-4 sm:self-auto"><KeepHyphens>{title}</KeepHyphens></h3>
@@ -115,7 +115,7 @@ export function Path({ items }) {
     <ol className="rise-group grid gap-4 md:grid-cols-3">
       {items.map((s, i) => (
         <li key={s.title} className="relative rounded-card border border-line bg-white p-6 md:p-7">
-          <span aria-hidden="true" className="grid size-11 place-items-center rounded-xl bg-brand text-lg font-bold text-white shadow-[0_8px_18px_-8px_rgb(37_99_235/.7)]">{i + 1}</span>
+          <span aria-hidden="true" className="grid size-11 place-items-center rounded-xl bg-brand text-lg font-bold text-white shadow-[0_8px_18px_-8px_rgb(43_74_203/.7)]">{i + 1}</span>
           <h3 className="mt-5 text-xl leading-snug">{s.title}</h3>
           <p className="mt-2">{s.text}</p>
         </li>
@@ -127,13 +127,13 @@ export function Path({ items }) {
 export function CtaBand({ title = "Start your 14-day free trial", text = "We set up your account and show you around. No payment needed to start." }) {
   return (
     <section className={`${wrap} py-16 md:py-24`}>
-      <div className="on-dark rise relative isolate overflow-hidden rounded-[1.75rem] bg-brand px-6 py-12 text-center text-white md:px-16 md:py-18">
-        <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(60%_90%_at_100%_0%,rgb(56_189_248/.45),transparent_60%),radial-gradient(50%_80%_at_0%_100%,rgb(79_70_229/.6),transparent_60%)]" />
+      <div className="on-dark rise relative isolate overflow-hidden rounded-[1.75rem] bg-ink px-6 py-12 text-center text-white md:px-16 md:py-18">
+        <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(55%_90%_at_100%_0%,rgb(232_80_28/.32),transparent_60%),radial-gradient(50%_80%_at_0%_100%,rgb(43_74_203/.45),transparent_60%)]" />
         <span aria-hidden="true" className="absolute -top-24 -left-24 -z-10 size-72 rounded-full border-[40px] border-white/6" />
         <h2 className="h-section mx-auto max-w-2xl text-white"><KeepHyphens>{title}</KeepHyphens></h2>
-        <p className="mx-auto mt-4 max-w-xl text-lg text-white/85">{text}</p>
+        <p className="mx-auto mt-4 max-w-xl text-lg text-[#cfcabb]">{text}</p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          <Link className={btn("white", "lg")} href="/contact/">Book a free demo <Icon name="arrowRight" className={arrow} /></Link>
+          <Link className={btn("accent", "lg")} href="/contact/">Book a free demo <Icon name="arrowRight" className={arrow} /></Link>
           <a className={btn("glass", "lg")} href={waLink("Hi, I want to know more about Hostel Saathi.")} target="_blank" rel="noopener noreferrer">
             <WhatsAppIcon className="size-5" /> WhatsApp us
           </a>

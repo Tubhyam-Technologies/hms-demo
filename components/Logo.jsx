@@ -14,7 +14,7 @@ export function Logo({ light = false }) {
         <img src={site.logoFile} alt={site.productName} height="36" />
       ) : (
         <>
-          <span className="grid size-9 place-items-center rounded-xl bg-brand text-white shadow-[0_6px_14px_-6px_rgb(37_99_235/.8)] transition-transform duration-300 group-hover:-rotate-6">
+          <span className="grid size-9 place-items-center rounded-xl bg-brand text-white shadow-[0_6px_14px_-6px_rgb(43_74_203/.8)] transition-transform duration-300 group-hover:-rotate-6">
             <Icon name="bed" className="size-5" />
           </span>
           {site.productName}

@@ -64,20 +64,18 @@ export default function Home() {
       <section className="hero-bg relative overflow-hidden border-b border-line">
         <div className={`${wrap} relative grid items-center gap-x-12 gap-y-10 pt-10 pb-12 md:pt-16 lg:grid-cols-[1fr_1.05fr] lg:pt-20 lg:pb-24`}>
           <div className="min-w-0 text-center lg:text-left">
-            <p className="inline-flex items-center gap-2 rounded-full border border-brand/15 bg-white px-3.5 py-1.5 text-sm font-semibold text-brand shadow-sm">
-              <Icon name="sparkles" className="size-4" /> Hostel & PG management app
-            </p>
-            <h1 className="h-display mt-5">Run every hostel <span className="text-brand">from your phone</span></h1>
+            <p className="eyebrow">Hostel & PG management app</p>
+            <h1 className="h-display mt-5">Run every hostel <span className="hl">from your phone</span></h1>
             <p className={`${lead} mx-auto mt-5 max-w-[34em] lg:mx-0`}>
               Rooms, students, rent, dues, expenses, staff, food and profit. One simple app, in English or हिंदी.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
               <Link className={btn("primary", "lg")} href="/contact/">Book a free demo <Icon name="arrowRight" className={arrow} /></Link>
-              <a className={btn("outline", "lg")} href="#try"><Icon name="bed" className="size-5 text-brand" /> Try the bed map</a>
+              <a className={btn("outline", "lg")} href="#try"><Icon name="bed" className="size-5" /> Try the bed map</a>
             </div>
             <ul className="mt-7 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[.95rem] font-medium lg:justify-start">
               {["14-day free trial", "No app to install", "Works on any phone"].map((t) => (
-                <li key={t} className="flex items-center gap-1.5"><Icon name="checkCircle" className="size-4.5 text-good" /> {t}</li>
+                <li key={t} className="flex items-center gap-1.5"><Icon name="checkCircle" className="size-4.5 text-accent" /> {t}</li>
               ))}
             </ul>
           </div>
@@ -121,8 +119,8 @@ export default function Home() {
         <p className="mt-10 text-center"><Link className={btn("outline", "lg")} href="/features/">See all features <Icon name="arrowRight" className={arrow} /></Link></p>
       </section>
 
-      <section className="on-dark relative isolate overflow-hidden bg-dark text-slate-300" aria-labelledby="remind">
-        <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(50%_70%_at_90%_10%,rgb(37_99_235/.35),transparent_70%),radial-gradient(40%_60%_at_0%_100%,rgb(37_211_102/.14),transparent_70%)]" />
+      <section className="on-dark relative isolate overflow-hidden bg-dark text-[#cfcabb]" aria-labelledby="remind">
+        <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(50%_70%_at_90%_10%,rgb(43_74_203/.35),transparent_70%),radial-gradient(40%_60%_at_0%_100%,rgb(37_211_102/.14),transparent_70%)]" />
         <div className={`${wrap} ${section} grid items-center gap-x-16 gap-y-10 lg:grid-cols-[1fr_1.25fr]`}>
           <div className="rise">
             <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-sm font-semibold text-white"><WhatsAppIcon className="size-4 text-[#25d366]" /> Free reminders on WhatsApp</p>
@@ -149,7 +147,7 @@ export default function Home() {
           <ul className="rise-group grid gap-4 md:grid-cols-3">
             {MADE_FOR.map((m) => (
               <li key={m.title}>
-                <Link href={m.href} className="group/btn flex h-full flex-col rounded-card border border-line bg-white p-6 transition duration-300 hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-[0_16px_36px_-16px_rgb(37_99_235/.35)] md:p-7">
+                <Link href={m.href} className="group/btn flex h-full flex-col rounded-card border border-line bg-white p-6 transition duration-300 hover:-translate-y-0.5 hover:border-ink/30 hover:shadow-[0_16px_36px_-18px_rgb(21_20_15/.3)] md:p-7">
                   <span className={iconBox}><Icon name={m.icon} className="size-5.5" /></span>
                   <h3 className="mt-5 text-xl leading-snug">{m.title}</h3>
                   <p className="mt-2 mb-5">{m.text}</p>
@@ -161,7 +159,7 @@ export default function Home() {
           <ul className="rise-group mt-12 grid grid-cols-2 gap-x-5 gap-y-8 md:mt-16 lg:grid-cols-4">
             {PROMISES.map((h) => (
               <li key={h.title} className="flex flex-col items-center text-center">
-                <span className="grid size-12 place-items-center rounded-2xl bg-white text-brand shadow-sm ring-1 ring-line"><Icon name={h.icon} className="size-6" /></span>
+                <span className="grid size-12 place-items-center rounded-2xl bg-white text-brand ring-1 ring-line"><Icon name={h.icon} className="size-6" /></span>
                 <strong className="mt-4 block text-[1.05rem] leading-snug">{h.title}</strong>
                 <span className="mt-1 block text-[.95rem]">{h.text}</span>
               </li>

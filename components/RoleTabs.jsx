@@ -69,14 +69,14 @@ export default function RoleTabs({ roles, guideTitles }) {
           role="tabpanel"
           aria-labelledby={`tab-${r.id}`}
           hidden={active !== r.id}
-          className="mt-3 animate-pop rounded-card border border-line bg-white p-6 shadow-[0_20px_50px_-34px_rgb(15_23_42/.35)] md:p-12"
+          className="mt-3 animate-pop rounded-card border border-line bg-white p-6 shadow-[0_20px_50px_-34px_rgb(21_20_15/.35)] md:p-12"
           tabIndex={0}
         >
           {/* anchor target for /roles/#<id> links */}
           <span id={r.id} className="block scroll-mt-40" />
           <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
             <div>
-              <span className="grid size-16 place-items-center rounded-2xl bg-brand text-white shadow-[0_10px_22px_-10px_rgb(37_99_235/.7)]"><Icon name={r.icon} className="size-8" /></span>
+              <span className="grid size-16 place-items-center rounded-2xl bg-brand text-white shadow-[0_10px_22px_-10px_rgb(43_74_203/.7)]"><Icon name={r.icon} className="size-8" /></span>
               <h2 className="h-section mt-5">{r.name}</h2>
               <p className="mt-3 text-lg leading-snug md:text-xl">{r.summary}</p>
               <p className={`mt-5 inline-block rounded-lg px-3 py-1 font-semibold ${r.signsIn ? "bg-brand-soft text-brand-deep" : "bg-slate-200 text-slate-800"}`}>{r.signsIn ? "Signs in to the app" : "No sign-in needed"}</p>
