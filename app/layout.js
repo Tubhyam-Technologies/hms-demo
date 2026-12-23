@@ -27,7 +27,8 @@ export const metadata = {
   ],
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
   formatDetection: { telephone: false, email: false, address: false },
-  icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }, { url: "/icon-192.png", sizes: "192x192", type: "image/png" }], apple: "/apple-touch-icon.png" },
+  // ?v= makes browsers fetch the new icon after it changes (they keep favicons for a long time).
+  icons: { icon: [{ url: "/favicon.svg?v=2", type: "image/svg+xml" }, { url: "/icon-192.png?v=2", sizes: "192x192", type: "image/png" }], apple: "/apple-touch-icon.png?v=2" },
   openGraph: { siteName: site.productName, locale: "en_IN", type: "website", images: ["/og-image.png"] },
 };
 
