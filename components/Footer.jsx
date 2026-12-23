@@ -3,7 +3,7 @@ import site from "@/site.config";
 import { Icon } from "@/lib/icons";
 import { waLink } from "@/lib/seo";
 import { btn, wrap } from "@/lib/styles";
-import { Logo } from "./Logo";
+import { Logo, TubhyamMark } from "./Logo";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
 const COLS = [
@@ -20,8 +20,15 @@ export default function Footer() {
           <Logo light />
           <p className="mt-4 text-[.95rem]">
             Hostel and PG management in one simple app: rooms, students, rent, dues, expenses, staff, food and profit.
-            A product of {site.companyName}.
           </p>
+          {site.companySite ? (
+            <a className="group mt-5 inline-flex min-h-11 items-center gap-3 text-[#cfcabb] transition-colors hover:text-accent" href={site.companySite}>
+              <TubhyamMark className="size-9 shrink-0 text-[#f4f1ea]" />
+              <span className="text-sm leading-tight">A product of<br /><span className="font-display text-base font-bold text-[#f4f1ea] group-hover:text-accent">{site.companyName}</span></span>
+            </a>
+          ) : (
+            <p className="mt-4 text-[.95rem]">A product of {site.companyName}.</p>
+          )}
         </div>
         {COLS.map((c) => (
           <div key={c.title}>
